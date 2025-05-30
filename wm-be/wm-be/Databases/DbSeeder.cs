@@ -8,185 +8,115 @@ namespace wm_be.Databases
     {
         public static void Seed(this ModelBuilder modelBuilder)
         {
-            var users = Enumerable.Range(1, 5).Select(i => new User
-            { 
-                Id = GenGuid("00000000", i),
-                Username = $"user{i}",
-                Email = $"user{i}@warehouse.com",
-                Password = "hashed123",
-                FirstName = "User",
-                LastName = $"{i}",
-                Phone = $"090000000{i}",
-                Role = UserRole.Admin,
-                Status = UserStatus.Active,
-                Avatar = "",
-                CreatedAt = new DateTime(2024, 1, i),
-                UpdatedAt = new DateTime(2024, 1, i)
-            }).ToList();
-            modelBuilder.Entity<User>().HasData(users);
-
-            var warehouses = Enumerable.Range(1, 3).Select(i => new Warehouse
-            {
-                Id = GenGuid("10000000", i + 1),
-                Name = $"Kho Vùng {i}",
-                Address = $"Địa chỉ kho {i}",
-                TotalCapacity = 10000,
-                CurrentCapacity = 5000,
-                Status = RecordStatus.Active,
-                ManageById = users[i % users.Count].Id,
-                CreatedAt = new DateTime(2024, 1, i),
-                UpdatedAt = new DateTime(2024, 1, i)
-            }).ToList();
-            modelBuilder.Entity<Warehouse>().HasData(warehouses);
-
-            var zones = warehouses.SelectMany((w, wi) => Enumerable.Range(1, 2).Select(z => new Zone
-            {
-                Id = GenGuid("20000000", wi * 2 + z),
-                WarehouseId = w.Id,
-                Name = $"Zone {z} - {w.Name}",
-                TempMin = -18,
-                TempMax = -5,
-                TotalCapacity = 4000,
-                CurrentCapacity = 2000,
-                Status = RecordStatus.Active
-            })).ToList();
-            modelBuilder.Entity<Zone>().HasData(zones);
-
-            var categories = new[] { "Thịt", "Rau củ", "Đồ khô", "Đồ đông lạnh", "Gia vị" }.Select((name, i) => new Category
-            {
-                Id = GenGuid("30000000", i + 1),
-                Name = name,
-                Status = RecordStatus.Active,
-                Reason = "Seed",
-                IsApproved = true,
-                CreatedById = users[0].Id,
-                UpdatedById = users[0].Id
-            }).ToList();
-            modelBuilder.Entity<Category>().HasData(categories);
-
-            var products = Enumerable.Range(1, 10).Select(i => new Product
-            {
-                Id = GenGuid("40000000", i),
-                Name = $"Sản phẩm {i}",
-                CategoryId = categories[i % categories.Count].Id,
-                TempMin = -2,
-                TempMax = 2,
-                Image = "default.jpg",
-                CreatedById = users[0].Id,
-                UpdatedById = users[0].Id
-            }).ToList();
-            modelBuilder.Entity<Product>().HasData(products);
-
-            var items = products.Select((p, i) => new Item
-            {
-                Id = GenGuid("50000000", i + 1),
-                ProductId = p.Id,
-                ExpiredDate = new DateTime(2024, 12, 31).AddDays(i),
-                Status = RecordStatus.Active
-            }).ToList();
-            modelBuilder.Entity<Item>().HasData(items);
-
-            var zoneItems = items.Take(5).Select((item, i) => new ZoneItem
-            {
-                Id = GenGuid("60000000", i),
-                ZoneId = zones[i].Id,
-                ItemId = item.Id,
-                Quantity = 100 + i * 10
-            }).ToList();
-            modelBuilder.Entity<ZoneItem>().HasData(zoneItems);
-
-            var suppliers = Enumerable.Range(1, 5).Select(i => new Supplier
-            {
-                Id = GenGuid("70000000", i + 1),
-                Name = $"Nhà cung cấp {i}",
-                Phone = $"09123456{i:D2}",
-                Email = $"supplier{i}@mail.com",
-                Address = $"Địa chỉ NCC {i}",
-                TaxCode = $"TAX{i:D4}",
-                Status = RecordStatus.Active,
-                IsApproved = true
-            }).ToList();
-            modelBuilder.Entity<Supplier>().HasData(suppliers);
-
-            var customers = Enumerable.Range(1, 5).Select(i => new Customer
-            {
-                Id = GenGuid("80000000", i),
-                Name = $"Khách hàng {i}",
-                Phone = $"09988888{i:D2}",
-                Address = $"Địa chỉ KH {i}",
-                Status = RecordStatus.Active,
-                IsApproved = true
-            }).ToList();
-            modelBuilder.Entity<Customer>().HasData(customers);
-
-            var inboundOrders = Enumerable.Range(1, 5).Select(i => new InboundOrder
-            {
-                Id = GenGuid("90000000", i + 1),
-                SupplierId = suppliers[i % suppliers.Count].Id,
-                ZoneId = zones[i % zones.Count].Id,
-                Signed = $"Người nhận {i}",
-                CreatedAt = new DateTime(2024, 2, i),
-                CreatedById = users[0].Id
-            }).ToList();
-            modelBuilder.Entity<InboundOrder>().HasData(inboundOrders);
-
-            var inboundItems = inboundOrders.Select((order, i) => new InboundOrderItem
-            {
-                Id = GenGuid("91000000", i),
-                InboundOrderId = order.Id,
-                ProductId = products[i % products.Count].Id,
-                Quantity = 50 + i * 5,
-                ExpiredDate = new DateTime(2025, 1, i + 1)
-            }).ToList();
-            modelBuilder.Entity<InboundOrderItem>().HasData(inboundItems);
-
-            var outboundOrders = Enumerable.Range(1, 5).Select(i => new OutboundOrder
-            {
-                Id = GenGuid("92000000", i + 1),
-                CustomerId = customers[i % customers.Count].Id,
-                Signed = $"Người xuất {i}",
-                Quantity = 30 + i * 10,
-                CreatedAt = new DateTime(2024, 3, i),
-                CreatedById = users[1].Id
-            }).ToList();
-            modelBuilder.Entity<OutboundOrder>().HasData(outboundOrders);
-
-            var outboundItems = outboundOrders.Select((order, i) => new OutboundOrderItem
-            {
-                Id = GenGuid("93000000", i),
-                OutboundOrderId = order.Id,
-                ZoneItemId = zoneItems[i % zoneItems.Count].Id,
-                Quantity = 20 + i
-            }).ToList();
-            modelBuilder.Entity<OutboundOrderItem>().HasData(outboundItems);
-
-            var transfers = Enumerable.Range(1, 5).Select(i => new InternalTransfer
-            {
-                Id = GenGuid("94000000", i + 1),
-                ZoneItemId = zoneItems[i % zoneItems.Count].Id,
-                SourceWarehouseId = warehouses[0].Id,
-                ReceiverWarehouseId = warehouses[1].Id,
-                ReceiverZoneId = zones[1].Id,
-                Quantity = 10 + i * 2,
-                Reason = "Luân chuyển định kỳ",
-                Status = TransferStatus.Approved,
-                CreatedAt = new DateTime(2024, 4, i)
-            }).ToList();
-            modelBuilder.Entity<InternalTransfer>().HasData(transfers);
-
-            var expiredItems = zoneItems.Select((zi, i) => new ExpiredItemHistory
-            {
-                Id = GenGuid("95000000", i),
-                ZoneItemId = zi.Id,
-                Note = $"Hết hạn đợt {i + 1}"
-            }).ToList();
-            modelBuilder.Entity<ExpiredItemHistory>().HasData(expiredItems);
-        }
-
-        private static Guid GenGuid(string prefix, int index)
-        {
-            return Guid.Parse($"{prefix}-0000-0000-0000-{index.ToString("D12")}");
+            var baseDate = new DateTime(2024, 1, 1);
+            modelBuilder.Entity<User>().HasData(
+                new User { Id = Guid.Parse("00000001-0001-0000-0000-000000000000"), Username = "user1", Email = "user1@mail.com", Password = "hashed123", FirstName = "First1", LastName = "Last1", Phone = "0900000001", Role = UserRole.Admin, Status = UserStatus.Active, Avatar = "", CreatedAt = baseDate, UpdatedAt = baseDate },
+                new User { Id = Guid.Parse("00000001-0002-0000-0000-000000000000"), Username = "user2", Email = "user2@mail.com", Password = "hashed123", FirstName = "First2", LastName = "Last2", Phone = "0900000002", Role = UserRole.Admin, Status = UserStatus.Active, Avatar = "", CreatedAt = baseDate, UpdatedAt = baseDate },
+                new User { Id = Guid.Parse("00000001-0003-0000-0000-000000000000"), Username = "user3", Email = "user3@mail.com", Password = "hashed123", FirstName = "First3", LastName = "Last3", Phone = "0900000003", Role = UserRole.Admin, Status = UserStatus.Active, Avatar = "", CreatedAt = baseDate, UpdatedAt = baseDate },
+                new User { Id = Guid.Parse("00000001-0004-0000-0000-000000000000"), Username = "user4", Email = "user4@mail.com", Password = "hashed123", FirstName = "First4", LastName = "Last4", Phone = "0900000004", Role = UserRole.Admin, Status = UserStatus.Active, Avatar = "", CreatedAt = baseDate, UpdatedAt = baseDate },
+                new User { Id = Guid.Parse("00000001-0005-0000-0000-000000000000"), Username = "user5", Email = "user5@mail.com", Password = "hashed123", FirstName = "First5", LastName = "Last5", Phone = "0900000005", Role = UserRole.Admin, Status = UserStatus.Active, Avatar = "", CreatedAt = baseDate, UpdatedAt = baseDate },
+                new User { Id = Guid.Parse("00000001-0006-0000-0000-000000000000"), Username = "user6", Email = "user6@mail.com", Password = "hashed123", FirstName = "First6", LastName = "Last6", Phone = "0900000006", Role = UserRole.Admin, Status = UserStatus.Active, Avatar = "", CreatedAt = baseDate, UpdatedAt = baseDate },
+                new User { Id = Guid.Parse("00000001-0007-0000-0000-000000000000"), Username = "user7", Email = "user7@mail.com", Password = "hashed123", FirstName = "First7", LastName = "Last7", Phone = "0900000007", Role = UserRole.Admin, Status = UserStatus.Active, Avatar = "", CreatedAt = baseDate, UpdatedAt = baseDate },
+                new User { Id = Guid.Parse("00000001-0008-0000-0000-000000000000"), Username = "user8", Email = "user8@mail.com", Password = "hashed123", FirstName = "First8", LastName = "Last8", Phone = "0900000008", Role = UserRole.Admin, Status = UserStatus.Active, Avatar = "", CreatedAt = baseDate, UpdatedAt = baseDate },
+                new User { Id = Guid.Parse("00000001-0009-0000-0000-000000000000"), Username = "user9", Email = "user9@mail.com", Password = "hashed123", FirstName = "First9", LastName = "Last9", Phone = "0900000009", Role = UserRole.Admin, Status = UserStatus.Active, Avatar = "", CreatedAt = baseDate, UpdatedAt = baseDate },
+                new User { Id = Guid.Parse("00000001-000a-0000-0000-000000000000"), Username = "user10", Email = "user10@mail.com", Password = "hashed123", FirstName = "First10", LastName = "Last10", Phone = "0900000010", Role = UserRole.Admin, Status = UserStatus.Active, Avatar = "", CreatedAt = baseDate, UpdatedAt = baseDate }
+            );
+            modelBuilder.Entity<Warehouse>().HasData(
+                new Warehouse { Id = Guid.Parse("000003e9-0001-0000-0000-000000000000"), Name = "Kho 1", Address = "Địa chỉ kho 1", TotalCapacity = 1000, CurrentCapacity = 500, ManageById = Guid.Parse("00000001-0001-0000-0000-000000000000"), Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Warehouse { Id = Guid.Parse("000003e9-0002-0000-0000-000000000000"), Name = "Kho 2", Address = "Địa chỉ kho 2", TotalCapacity = 1000, CurrentCapacity = 500, ManageById = Guid.Parse("00000001-0002-0000-0000-000000000000"), Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Warehouse { Id = Guid.Parse("000003e9-0003-0000-0000-000000000000"), Name = "Kho 3", Address = "Địa chỉ kho 3", TotalCapacity = 1000, CurrentCapacity = 500, ManageById = Guid.Parse("00000001-0003-0000-0000-000000000000"), Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Warehouse { Id = Guid.Parse("000003e9-0004-0000-0000-000000000000"), Name = "Kho 4", Address = "Địa chỉ kho 4", TotalCapacity = 1000, CurrentCapacity = 500, ManageById = Guid.Parse("00000001-0004-0000-0000-000000000000"), Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Warehouse { Id = Guid.Parse("000003e9-0005-0000-0000-000000000000"), Name = "Kho 5", Address = "Địa chỉ kho 5", TotalCapacity = 1000, CurrentCapacity = 500, ManageById = Guid.Parse("00000001-0005-0000-0000-000000000000"), Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Warehouse { Id = Guid.Parse("000003e9-0006-0000-0000-000000000000"), Name = "Kho 6", Address = "Địa chỉ kho 6", TotalCapacity = 1000, CurrentCapacity = 500, ManageById = Guid.Parse("00000001-0006-0000-0000-000000000000"), Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Warehouse { Id = Guid.Parse("000003e9-0007-0000-0000-000000000000"), Name = "Kho 7", Address = "Địa chỉ kho 7", TotalCapacity = 1000, CurrentCapacity = 500, ManageById = Guid.Parse("00000001-0007-0000-0000-000000000000"), Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Warehouse { Id = Guid.Parse("000003e9-0008-0000-0000-000000000000"), Name = "Kho 8", Address = "Địa chỉ kho 8", TotalCapacity = 1000, CurrentCapacity = 500, ManageById = Guid.Parse("00000001-0008-0000-0000-000000000000"), Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Warehouse { Id = Guid.Parse("000003e9-0009-0000-0000-000000000000"), Name = "Kho 9", Address = "Địa chỉ kho 9", TotalCapacity = 1000, CurrentCapacity = 500, ManageById = Guid.Parse("00000001-0009-0000-0000-000000000000"), Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Warehouse { Id = Guid.Parse("000003e9-000a-0000-0000-000000000000"), Name = "Kho 10", Address = "Địa chỉ kho 10", TotalCapacity = 1000, CurrentCapacity = 500, ManageById = Guid.Parse("00000001-000a-0000-0000-000000000000"), Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate }
+            );
+            modelBuilder.Entity<Category>().HasData(
+                new Category { Id = Guid.Parse("000007d1-0001-0000-0000-000000000000"), Name = "Category 1", Reason = "Test reason 1", IsApproved = true, Status = RecordStatus.Active, CreatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), UpdatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Category { Id = Guid.Parse("000007d1-0002-0000-0000-000000000000"), Name = "Category 2", Reason = "Test reason 2", IsApproved = true, Status = RecordStatus.Active, CreatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), UpdatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Category { Id = Guid.Parse("000007d1-0003-0000-0000-000000000000"), Name = "Category 3", Reason = "Test reason 3", IsApproved = true, Status = RecordStatus.Active, CreatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), UpdatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Category { Id = Guid.Parse("000007d1-0004-0000-0000-000000000000"), Name = "Category 4", Reason = "Test reason 4", IsApproved = true, Status = RecordStatus.Active, CreatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), UpdatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Category { Id = Guid.Parse("000007d1-0005-0000-0000-000000000000"), Name = "Category 5", Reason = "Test reason 5", IsApproved = true, Status = RecordStatus.Active, CreatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), UpdatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Category { Id = Guid.Parse("000007d1-0006-0000-0000-000000000000"), Name = "Category 6", Reason = "Test reason 6", IsApproved = true, Status = RecordStatus.Active, CreatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), UpdatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Category { Id = Guid.Parse("000007d1-0007-0000-0000-000000000000"), Name = "Category 7", Reason = "Test reason 7", IsApproved = true, Status = RecordStatus.Active, CreatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), UpdatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Category { Id = Guid.Parse("000007d1-0008-0000-0000-000000000000"), Name = "Category 8", Reason = "Test reason 8", IsApproved = true, Status = RecordStatus.Active, CreatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), UpdatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Category { Id = Guid.Parse("000007d1-0009-0000-0000-000000000000"), Name = "Category 9", Reason = "Test reason 9", IsApproved = true, Status = RecordStatus.Active, CreatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), UpdatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Category { Id = Guid.Parse("000007d1-000a-0000-0000-000000000000"), Name = "Category 10", Reason = "Test reason 10", IsApproved = true, Status = RecordStatus.Active, CreatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), UpdatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), CreatedAt = baseDate, UpdatedAt = baseDate }
+            );
+            modelBuilder.Entity<Supplier>().HasData(
+                new Supplier { Id = Guid.Parse("00000bb9-0001-0000-0000-000000000000"), Name = "Supplier 1", Phone = "0910000001", Email = "supplier1@mail.com", Address = "Địa chỉ Supplier 1", TaxCode = "TAX1", IsApproved = true, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Supplier { Id = Guid.Parse("00000bb9-0002-0000-0000-000000000000"), Name = "Supplier 2", Phone = "0910000002", Email = "supplier2@mail.com", Address = "Địa chỉ Supplier 2", TaxCode = "TAX2", IsApproved = true, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Supplier { Id = Guid.Parse("00000bb9-0003-0000-0000-000000000000"), Name = "Supplier 3", Phone = "0910000003", Email = "supplier3@mail.com", Address = "Địa chỉ Supplier 3", TaxCode = "TAX3", IsApproved = true, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Supplier { Id = Guid.Parse("00000bb9-0004-0000-0000-000000000000"), Name = "Supplier 4", Phone = "0910000004", Email = "supplier4@mail.com", Address = "Địa chỉ Supplier 4", TaxCode = "TAX4", IsApproved = true, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Supplier { Id = Guid.Parse("00000bb9-0005-0000-0000-000000000000"), Name = "Supplier 5", Phone = "0910000005", Email = "supplier5@mail.com", Address = "Địa chỉ Supplier 5", TaxCode = "TAX5", IsApproved = true, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Supplier { Id = Guid.Parse("00000bb9-0006-0000-0000-000000000000"), Name = "Supplier 6", Phone = "0910000006", Email = "supplier6@mail.com", Address = "Địa chỉ Supplier 6", TaxCode = "TAX6", IsApproved = true, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Supplier { Id = Guid.Parse("00000bb9-0007-0000-0000-000000000000"), Name = "Supplier 7", Phone = "0910000007", Email = "supplier7@mail.com", Address = "Địa chỉ Supplier 7", TaxCode = "TAX7", IsApproved = true, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Supplier { Id = Guid.Parse("00000bb9-0008-0000-0000-000000000000"), Name = "Supplier 8", Phone = "0910000008", Email = "supplier8@mail.com", Address = "Địa chỉ Supplier 8", TaxCode = "TAX8", IsApproved = true, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Supplier { Id = Guid.Parse("00000bb9-0009-0000-0000-000000000000"), Name = "Supplier 9", Phone = "0910000009", Email = "supplier9@mail.com", Address = "Địa chỉ Supplier 9", TaxCode = "TAX9", IsApproved = true, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Supplier { Id = Guid.Parse("00000bb9-000a-0000-0000-000000000000"), Name = "Supplier 10", Phone = "0910000010", Email = "supplier10@mail.com", Address = "Địa chỉ Supplier 10", TaxCode = "TAX10", IsApproved = true, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate }
+            );
+            modelBuilder.Entity<Product>().HasData(
+                new Product { Id = Guid.Parse("00000fa1-0001-0000-0000-000000000000"), Name = "Product 1", CategoryId = Guid.Parse("000007d1-0001-0000-0000-000000000000"), TempMin = -10, TempMax = 10, Image = "image1.jpg", CreatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), UpdatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Product { Id = Guid.Parse("00000fa1-0002-0000-0000-000000000000"), Name = "Product 2", CategoryId = Guid.Parse("000007d1-0002-0000-0000-000000000000"), TempMin = -10, TempMax = 10, Image = "image2.jpg", CreatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), UpdatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Product { Id = Guid.Parse("00000fa1-0003-0000-0000-000000000000"), Name = "Product 3", CategoryId = Guid.Parse("000007d1-0003-0000-0000-000000000000"), TempMin = -10, TempMax = 10, Image = "image3.jpg", CreatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), UpdatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Product { Id = Guid.Parse("00000fa1-0004-0000-0000-000000000000"), Name = "Product 4", CategoryId = Guid.Parse("000007d1-0004-0000-0000-000000000000"), TempMin = -10, TempMax = 10, Image = "image4.jpg", CreatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), UpdatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Product { Id = Guid.Parse("00000fa1-0005-0000-0000-000000000000"), Name = "Product 5", CategoryId = Guid.Parse("000007d1-0005-0000-0000-000000000000"), TempMin = -10, TempMax = 10, Image = "image5.jpg", CreatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), UpdatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Product { Id = Guid.Parse("00000fa1-0006-0000-0000-000000000000"), Name = "Product 6", CategoryId = Guid.Parse("000007d1-0006-0000-0000-000000000000"), TempMin = -10, TempMax = 10, Image = "image6.jpg", CreatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), UpdatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Product { Id = Guid.Parse("00000fa1-0007-0000-0000-000000000000"), Name = "Product 7", CategoryId = Guid.Parse("000007d1-0007-0000-0000-000000000000"), TempMin = -10, TempMax = 10, Image = "image7.jpg", CreatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), UpdatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Product { Id = Guid.Parse("00000fa1-0008-0000-0000-000000000000"), Name = "Product 8", CategoryId = Guid.Parse("000007d1-0008-0000-0000-000000000000"), TempMin = -10, TempMax = 10, Image = "image8.jpg", CreatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), UpdatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Product { Id = Guid.Parse("00000fa1-0009-0000-0000-000000000000"), Name = "Product 9", CategoryId = Guid.Parse("000007d1-0009-0000-0000-000000000000"), TempMin = -10, TempMax = 10, Image = "image9.jpg", CreatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), UpdatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Product { Id = Guid.Parse("00000fa1-000a-0000-0000-000000000000"), Name = "Product 10", CategoryId = Guid.Parse("000007d1-000a-0000-0000-000000000000"), TempMin = -10, TempMax = 10, Image = "image10.jpg", CreatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), UpdatedById = Guid.Parse("00000001-0001-0000-0000-000000000000"), CreatedAt = baseDate, UpdatedAt = baseDate }
+            );
+            modelBuilder.Entity<Customer>().HasData(
+                new Customer { Id = Guid.Parse("00001389-0001-0000-0000-000000000000"), Name = "Customer 1", Phone = "0920000001", Address = "Địa chỉ Customer 1", IsApproved = true, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Customer { Id = Guid.Parse("00001389-0002-0000-0000-000000000000"), Name = "Customer 2", Phone = "0920000002", Address = "Địa chỉ Customer 2", IsApproved = true, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Customer { Id = Guid.Parse("00001389-0003-0000-0000-000000000000"), Name = "Customer 3", Phone = "0920000003", Address = "Địa chỉ Customer 3", IsApproved = true, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Customer { Id = Guid.Parse("00001389-0004-0000-0000-000000000000"), Name = "Customer 4", Phone = "0920000004", Address = "Địa chỉ Customer 4", IsApproved = true, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Customer { Id = Guid.Parse("00001389-0005-0000-0000-000000000000"), Name = "Customer 5", Phone = "0920000005", Address = "Địa chỉ Customer 5", IsApproved = true, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Customer { Id = Guid.Parse("00001389-0006-0000-0000-000000000000"), Name = "Customer 6", Phone = "0920000006", Address = "Địa chỉ Customer 6", IsApproved = true, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Customer { Id = Guid.Parse("00001389-0007-0000-0000-000000000000"), Name = "Customer 7", Phone = "0920000007", Address = "Địa chỉ Customer 7", IsApproved = true, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Customer { Id = Guid.Parse("00001389-0008-0000-0000-000000000000"), Name = "Customer 8", Phone = "0920000008", Address = "Địa chỉ Customer 8", IsApproved = true, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Customer { Id = Guid.Parse("00001389-0009-0000-0000-000000000000"), Name = "Customer 9", Phone = "0920000009", Address = "Địa chỉ Customer 9", IsApproved = true, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Customer { Id = Guid.Parse("00001389-000a-0000-0000-000000000000"), Name = "Customer 10", Phone = "0920000010", Address = "Địa chỉ Customer 10", IsApproved = true, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate }
+            );
+            modelBuilder.Entity<Item>().HasData(
+                new Item { Id = Guid.Parse("00001b59-0001-0000-0000-000000000000"), ProductId = Guid.Parse("00000fa1-0001-0000-0000-000000000000"), ExpiredDate = baseDate.AddMonths(6), Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Item { Id = Guid.Parse("00001b59-0002-0000-0000-000000000000"), ProductId = Guid.Parse("00000fa1-0002-0000-0000-000000000000"), ExpiredDate = baseDate.AddMonths(6), Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Item { Id = Guid.Parse("00001b59-0003-0000-0000-000000000000"), ProductId = Guid.Parse("00000fa1-0003-0000-0000-000000000000"), ExpiredDate = baseDate.AddMonths(6), Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Item { Id = Guid.Parse("00001b59-0004-0000-0000-000000000000"), ProductId = Guid.Parse("00000fa1-0004-0000-0000-000000000000"), ExpiredDate = baseDate.AddMonths(6), Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Item { Id = Guid.Parse("00001b59-0005-0000-0000-000000000000"), ProductId = Guid.Parse("00000fa1-0005-0000-0000-000000000000"), ExpiredDate = baseDate.AddMonths(6), Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Item { Id = Guid.Parse("00001b59-0006-0000-0000-000000000000"), ProductId = Guid.Parse("00000fa1-0006-0000-0000-000000000000"), ExpiredDate = baseDate.AddMonths(6), Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Item { Id = Guid.Parse("00001b59-0007-0000-0000-000000000000"), ProductId = Guid.Parse("00000fa1-0007-0000-0000-000000000000"), ExpiredDate = baseDate.AddMonths(6), Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Item { Id = Guid.Parse("00001b59-0008-0000-0000-000000000000"), ProductId = Guid.Parse("00000fa1-0008-0000-0000-000000000000"), ExpiredDate = baseDate.AddMonths(6), Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Item { Id = Guid.Parse("00001b59-0009-0000-0000-000000000000"), ProductId = Guid.Parse("00000fa1-0009-0000-0000-000000000000"), ExpiredDate = baseDate.AddMonths(6), Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Item { Id = Guid.Parse("00001b59-000a-0000-0000-000000000000"), ProductId = Guid.Parse("00000fa1-000a-0000-0000-000000000000"), ExpiredDate = baseDate.AddMonths(6), Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate }
+            );
+            modelBuilder.Entity<Zone>().HasData(
+                new Zone { Id = Guid.Parse("00001771-0001-0000-0000-000000000000"), WarehouseId = Guid.Parse("000003e9-0001-0000-0000-000000000000"), Name = "Zone 1", TempMin = -10, TempMax = 10, TotalCapacity = 500, CurrentCapacity = 250, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Zone { Id = Guid.Parse("00001771-0002-0000-0000-000000000000"), WarehouseId = Guid.Parse("000003e9-0002-0000-0000-000000000000"), Name = "Zone 2", TempMin = -10, TempMax = 10, TotalCapacity = 500, CurrentCapacity = 250, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Zone { Id = Guid.Parse("00001771-0003-0000-0000-000000000000"), WarehouseId = Guid.Parse("000003e9-0003-0000-0000-000000000000"), Name = "Zone 3", TempMin = -10, TempMax = 10, TotalCapacity = 500, CurrentCapacity = 250, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Zone { Id = Guid.Parse("00001771-0004-0000-0000-000000000000"), WarehouseId = Guid.Parse("000003e9-0004-0000-0000-000000000000"), Name = "Zone 4", TempMin = -10, TempMax = 10, TotalCapacity = 500, CurrentCapacity = 250, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Zone { Id = Guid.Parse("00001771-0005-0000-0000-000000000000"), WarehouseId = Guid.Parse("000003e9-0005-0000-0000-000000000000"), Name = "Zone 5", TempMin = -10, TempMax = 10, TotalCapacity = 500, CurrentCapacity = 250, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Zone { Id = Guid.Parse("00001771-0006-0000-0000-000000000000"), WarehouseId = Guid.Parse("000003e9-0006-0000-0000-000000000000"), Name = "Zone 6", TempMin = -10, TempMax = 10, TotalCapacity = 500, CurrentCapacity = 250, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Zone { Id = Guid.Parse("00001771-0007-0000-0000-000000000000"), WarehouseId = Guid.Parse("000003e9-0007-0000-0000-000000000000"), Name = "Zone 7", TempMin = -10, TempMax = 10, TotalCapacity = 500, CurrentCapacity = 250, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Zone { Id = Guid.Parse("00001771-0008-0000-0000-000000000000"), WarehouseId = Guid.Parse("000003e9-0008-0000-0000-000000000000"), Name = "Zone 8", TempMin = -10, TempMax = 10, TotalCapacity = 500, CurrentCapacity = 250, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Zone { Id = Guid.Parse("00001771-0009-0000-0000-000000000000"), WarehouseId = Guid.Parse("000003e9-0009-0000-0000-000000000000"), Name = "Zone 9", TempMin = -10, TempMax = 10, TotalCapacity = 500, CurrentCapacity = 250, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Zone { Id = Guid.Parse("00001771-000a-0000-0000-000000000000"), WarehouseId = Guid.Parse("000003e9-000a-0000-0000-000000000000"), Name = "Zone 10", TempMin = -10, TempMax = 10, TotalCapacity = 500, CurrentCapacity = 250, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate }
+            );
+            modelBuilder.Entity<ZoneItem>().HasData(
+                new ZoneItem { Id = Guid.Parse("00001f41-0001-0000-0000-000000000000"), ZoneId = Guid.Parse("00001771-0001-0000-0000-000000000000"), ItemId = Guid.Parse("00001b59-0001-0000-0000-000000000000"), Quantity = 100, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new ZoneItem { Id = Guid.Parse("00001f41-0002-0000-0000-000000000000"), ZoneId = Guid.Parse("00001771-0002-0000-0000-000000000000"), ItemId = Guid.Parse("00001b59-0002-0000-0000-000000000000"), Quantity = 100, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new ZoneItem { Id = Guid.Parse("00001f41-0003-0000-0000-000000000000"), ZoneId = Guid.Parse("00001771-0003-0000-0000-000000000000"), ItemId = Guid.Parse("00001b59-0003-0000-0000-000000000000"), Quantity = 100, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new ZoneItem { Id = Guid.Parse("00001f41-0004-0000-0000-000000000000"), ZoneId = Guid.Parse("00001771-0004-0000-0000-000000000000"), ItemId = Guid.Parse("00001b59-0004-0000-0000-000000000000"), Quantity = 100, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new ZoneItem { Id = Guid.Parse("00001f41-0005-0000-0000-000000000000"), ZoneId = Guid.Parse("00001771-0005-0000-0000-000000000000"), ItemId = Guid.Parse("00001b59-0005-0000-0000-000000000000"), Quantity = 100, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new ZoneItem { Id = Guid.Parse("00001f41-0006-0000-0000-000000000000"), ZoneId = Guid.Parse("00001771-0006-0000-0000-000000000000"), ItemId = Guid.Parse("00001b59-0006-0000-0000-000000000000"), Quantity = 100, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new ZoneItem { Id = Guid.Parse("00001f41-0007-0000-0000-000000000000"), ZoneId = Guid.Parse("00001771-0007-0000-0000-000000000000"), ItemId = Guid.Parse("00001b59-0007-0000-0000-000000000000"), Quantity = 100, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new ZoneItem { Id = Guid.Parse("00001f41-0008-0000-0000-000000000000"), ZoneId = Guid.Parse("00001771-0008-0000-0000-000000000000"), ItemId = Guid.Parse("00001b59-0008-0000-0000-000000000000"), Quantity = 100, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new ZoneItem { Id = Guid.Parse("00001f41-0009-0000-0000-000000000000"), ZoneId = Guid.Parse("00001771-0009-0000-0000-000000000000"), ItemId = Guid.Parse("00001b59-0009-0000-0000-000000000000"), Quantity = 100, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new ZoneItem { Id = Guid.Parse("00001f41-000a-0000-0000-000000000000"), ZoneId = Guid.Parse("00001771-000a-0000-0000-000000000000"), ItemId = Guid.Parse("00001b59-000a-0000-0000-000000000000"), Quantity = 100, CreatedAt = baseDate, UpdatedAt = baseDate }
+            );
         }
     }
-
 }

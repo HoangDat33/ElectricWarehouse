@@ -172,3 +172,4 @@ D:\LearningContent.FPT\Summer2025\PRN232\WarehouseManagement\wm-be\wm-be\bin\Deb
 D:\LearningContent.FPT\Summer2025\PRN232\WarehouseManagement\wm-be\wm-be\bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Runtime.Caching.dll
 D:\LearningContent.FPT\Summer2025\PRN232\WarehouseManagement\wm-be\wm-be\bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Security.Cryptography.ProtectedData.dll
 D:\LearningContent.FPT\Summer2025\PRN232\WarehouseManagement\wm-be\wm-be\bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Windows.Extensions.dll
+D:\LearningContent.FPT\Summer2025\PRN232\WarehouseManagement\wm-be\wm-be\obj\Debug\net8.0\wm-be.sourcelink.json

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("wm-be")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+351339e518638d93f6c90fac73fa6007dfdecd1b")]
 [assembly: System.Reflection.AssemblyProductAttribute("wm-be")]
 [assembly: System.Reflection.AssemblyTitleAttribute("wm-be")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
