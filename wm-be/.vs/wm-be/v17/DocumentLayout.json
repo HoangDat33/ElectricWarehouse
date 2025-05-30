@@ -1,16 +1,7 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "D:\\LearningContent.FPT\\Summer2025\\PRN232\\WarehouseManagement\\wm-be\\",
-  "Documents": [
-    {
-      "AbsoluteMoniker": "D:0:0:{72607807-7714-48B9-92B1-F1C4402D64E1}|wm-be\\wm-be.csproj|d:\\learningcontent.fpt\\summer2025\\prn232\\warehousemanagement\\wm-be\\wm-be\\databases\\dbseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{72607807-7714-48B9-92B1-F1C4402D64E1}|wm-be\\wm-be.csproj|solutionrelative:wm-be\\databases\\dbseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{72607807-7714-48B9-92B1-F1C4402D64E1}|wm-be\\wm-be.csproj|d:\\learningcontent.fpt\\summer2025\\prn232\\warehousemanagement\\wm-be\\wm-be\\databases\\models\\warehousemanagementdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{72607807-7714-48B9-92B1-F1C4402D64E1}|wm-be\\wm-be.csproj|solutionrelative:wm-be\\databases\\models\\warehousemanagementdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    }
-  ],
+  "Documents": [],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -18,7 +9,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 191,
+          "SelectedChildIndex": -1,
           "Children": [
             {
               "$type": "Bookmark",
@@ -783,32 +774,6 @@
             {
               "$type": "Bookmark",
               "Name": "ST:12:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "DbSeeder.cs",
-              "DocumentMoniker": "D:\\LearningContent.FPT\\Summer2025\\PRN232\\WarehouseManagement\\wm-be\\wm-be\\Databases\\DbSeeder.cs",
-              "RelativeDocumentMoniker": "wm-be\\Databases\\DbSeeder.cs",
-              "ToolTip": "D:\\LearningContent.FPT\\Summer2025\\PRN232\\WarehouseManagement\\wm-be\\wm-be\\Databases\\DbSeeder.cs",
-              "RelativeToolTip": "wm-be\\Databases\\DbSeeder.cs",
-              "ViewState": "AQIAAJkAAAAAAAAAAAAkwLIAAAAsAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-28T14:25:50.351Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "WarehouseManagementDbContext.cs",
-              "DocumentMoniker": "D:\\LearningContent.FPT\\Summer2025\\PRN232\\WarehouseManagement\\wm-be\\wm-be\\Databases\\Models\\WarehouseManagementDbContext.cs",
-              "RelativeDocumentMoniker": "wm-be\\Databases\\Models\\WarehouseManagementDbContext.cs",
-              "ToolTip": "D:\\LearningContent.FPT\\Summer2025\\PRN232\\WarehouseManagement\\wm-be\\wm-be\\Databases\\Models\\WarehouseManagementDbContext.cs",
-              "RelativeToolTip": "wm-be\\Databases\\Models\\WarehouseManagementDbContext.cs",
-              "ViewState": "AQIAAAUAAAAAAAAAAAAQwBAAAAA+AAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-28T14:19:12.149Z",
-              "EditorCaption": ""
             }
           ]
         },
