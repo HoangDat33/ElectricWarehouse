@@ -1,4 +1,6 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace wm_be.Controllers
 {
@@ -18,6 +20,7 @@ namespace wm_be.Controllers
             _logger = logger;
         }
 
+        [Authorize]
         [HttpGet(Name = "GetWeatherForecast")]
         public IEnumerable<WeatherForecast> Get()
         {
@@ -29,5 +32,20 @@ namespace wm_be.Controllers
             })
             .ToArray();
         }
+
+        [Authorize]
+        [HttpGet("me")]
+        public IActionResult GetMe()
+        {
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            var username = User.Identity?.Name;
+
+            return Ok(new
+            {
+                UserId = userId,
+                Username = username
+            });
+        }
+
     }
 }
