@@ -2,6 +2,7 @@
 using wm_be.Configurations;
 using wm_be.Databases.Models;
 using wm_be.Mappings;
+using wm_be.Repositories;
 using wm_be.Repositories.Implementations;
 using wm_be.Repositories.Interfaces;
 using wm_be.Services.Implementations;
@@ -23,14 +24,21 @@ namespace wm_be
                  options.UseSqlServer(builder.Configuration.GetConnectionString("MyCnn")));
 
             // Add DI Service & Repository
+
             // Token
             builder.Services.AddScoped<ITokenService, TokenService>();
 
-            // Service
+            // User
             builder.Services.AddScoped<IUserService, UserService>();
-
-            // Repository
             builder.Services.AddScoped<IUserRepository, UserRepository>();
+
+            // Customer
+            builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
+            builder.Services.AddScoped<CustomerService>();
+
+            // Supplier
+            builder.Services.AddScoped<ISupplierRepository, SupplierRepository>();
+            builder.Services.AddScoped<SupplierService>();
 
             // Add Swagger
             builder.Services.AddEndpointsApiExplorer();
@@ -41,7 +49,6 @@ namespace wm_be
 
             // Mapper: Dùng để map giữa DTO - Entity
             builder.Services.AddAutoMapper(typeof(AutoMapperProfile));
-
 
             // Build App
             var app = builder.Build();
