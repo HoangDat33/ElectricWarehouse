@@ -1,0 +1,9 @@
+# Ignore toàn cục
+bin/
+obj/
+.vs/
+
+# Nếu bin/ obj nằm sâu hơn (nested folders)
+**/bin/
+**/obj/
+**/.vs/
