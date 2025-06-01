@@ -28,6 +28,14 @@ namespace wm_be.Controllers
         }
 
         [Authorize]
+        [HttpGet("detail")]
+        public async Task<IActionResult> GetDetail([FromQuery] GetUserDetailReqDto dto)
+        {
+            var dataUser = await _userService.GetDetail(dto.UserId);
+            return Ok(dataUser);
+        }
+
+        [Authorize]
         [HttpPost("create")]
         public async Task<IActionResult> CreateUser([FromQuery] GetListUserReqDto dto)
         {
