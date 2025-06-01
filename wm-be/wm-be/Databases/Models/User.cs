@@ -24,20 +24,20 @@ namespace wm_be.Databases.Models
         public string Password { get; set; }            // Mật khẩu mã hóa
 
         [MaxLength(50)]
-        public string FirstName { get; set; }           // Họ
+        public string? FirstName { get; set; }           // Họ
 
         [MaxLength(50)]
-        public string LastName { get; set; }            // Tên
+        public string? LastName { get; set; }            // Tên
 
         [MaxLength(10)]
-        public string Phone { get; set; }               // SĐT
+        public string? Phone { get; set; }               // SĐT
 
         public UserRole? Role { get; set; }             // Vai trò: null | Admin | Manager | Staff
 
         public UserStatus Status { get; set; } = UserStatus.Active;  // Mặc định active
 
         [MaxLength(255)]
-        public string Avatar { get; set; }              // Link ảnh đại diện
+        public string? Avatar { get; set; }              // Link ảnh đại diện
 
         public Guid? AssignedWarehouseId { get; set; }  // FK đến bảng Warehouses (nullable)
 
