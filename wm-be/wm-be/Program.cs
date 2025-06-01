@@ -20,7 +20,8 @@ namespace wm_be
 
             // DI DbContext
             builder.Services.AddDbContext<WarehouseManagementDbContext>(options =>
-                 options.UseSqlServer(builder.Configuration.GetConnectionString("MyCnn")));
+                options.UseSqlServer(builder.Configuration.GetConnectionString("MyCnn"))
+            );
 
             // Add DI Service & Repository
             // Token
@@ -28,9 +29,11 @@ namespace wm_be
 
             // Service
             builder.Services.AddScoped<IUserService, UserService>();
+            builder.Services.AddScoped<IWarehouseService, WarehouseService>();
 
             // Repository
             builder.Services.AddScoped<IUserRepository, UserRepository>();
+            builder.Services.AddScoped<IWarehouseRepository, WarehouseRepository>();
 
             // Add Swagger
             builder.Services.AddEndpointsApiExplorer();
@@ -41,7 +44,6 @@ namespace wm_be
 
             // Mapper: Dùng để map giữa DTO - Entity
             builder.Services.AddAutoMapper(typeof(AutoMapperProfile));
-
 
             // Build App
             var app = builder.Build();
@@ -57,10 +59,21 @@ namespace wm_be
                 });
             }
 
-            // Map Controller
+            // Configure the HTTP request pipeline.
+            if (!app.Environment.IsDevelopment())
+            {
+                app.UseExceptionHandler("/Error");
+                app.UseHsts();
+            }
+
             app.UseHttpsRedirection();
+            app.UseStaticFiles();
+
+            app.UseRouting();
+
             app.UseAuthentication();
             app.UseAuthorization();
+
             app.MapControllers();
 
             app.Run();
