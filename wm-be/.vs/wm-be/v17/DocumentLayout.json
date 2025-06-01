@@ -1,7 +1,48 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "D:\\LearningContent.FPT\\Summer2025\\PRN232\\WarehouseManagement\\wm-be\\",
-  "Documents": [],
+  "WorkspaceRootPath": "E:\\Learning\\WebAPI\\ProjectPRN3\\WarehouseManagement\\wm-be\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{72607807-7714-48B9-92B1-F1C4402D64E1}|wm-be\\wm-be.csproj|e:\\learning\\webapi\\projectprn3\\warehousemanagement\\wm-be\\wm-be\\repositories\\implementations\\productrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{72607807-7714-48B9-92B1-F1C4402D64E1}|wm-be\\wm-be.csproj|solutionrelative:wm-be\\repositories\\implementations\\productrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{72607807-7714-48B9-92B1-F1C4402D64E1}|wm-be\\wm-be.csproj|e:\\learning\\webapi\\projectprn3\\warehousemanagement\\wm-be\\wm-be\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{72607807-7714-48B9-92B1-F1C4402D64E1}|wm-be\\wm-be.csproj|solutionrelative:wm-be\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{72607807-7714-48B9-92B1-F1C4402D64E1}|wm-be\\wm-be.csproj|e:\\learning\\webapi\\projectprn3\\warehousemanagement\\wm-be\\wm-be\\databases\\models\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{72607807-7714-48B9-92B1-F1C4402D64E1}|wm-be\\wm-be.csproj|solutionrelative:wm-be\\databases\\models\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{72607807-7714-48B9-92B1-F1C4402D64E1}|wm-be\\wm-be.csproj|e:\\learning\\webapi\\projectprn3\\warehousemanagement\\wm-be\\wm-be\\repositories\\interfaces\\iproductrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{72607807-7714-48B9-92B1-F1C4402D64E1}|wm-be\\wm-be.csproj|solutionrelative:wm-be\\repositories\\interfaces\\iproductrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{72607807-7714-48B9-92B1-F1C4402D64E1}|wm-be\\wm-be.csproj|e:\\learning\\webapi\\projectprn3\\warehousemanagement\\wm-be\\wm-be\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{72607807-7714-48B9-92B1-F1C4402D64E1}|wm-be\\wm-be.csproj|solutionrelative:wm-be\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{72607807-7714-48B9-92B1-F1C4402D64E1}|wm-be\\wm-be.csproj|e:\\learning\\webapi\\projectprn3\\warehousemanagement\\wm-be\\wm-be\\mappings\\productmapper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{72607807-7714-48B9-92B1-F1C4402D64E1}|wm-be\\wm-be.csproj|solutionrelative:wm-be\\mappings\\productmapper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{72607807-7714-48B9-92B1-F1C4402D64E1}|wm-be\\wm-be.csproj|e:\\learning\\webapi\\projectprn3\\warehousemanagement\\wm-be\\wm-be\\dtos\\product\\productdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{72607807-7714-48B9-92B1-F1C4402D64E1}|wm-be\\wm-be.csproj|solutionrelative:wm-be\\dtos\\product\\productdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{72607807-7714-48B9-92B1-F1C4402D64E1}|wm-be\\wm-be.csproj|e:\\learning\\webapi\\projectprn3\\warehousemanagement\\wm-be\\wm-be\\dtos\\product\\createproductrequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{72607807-7714-48B9-92B1-F1C4402D64E1}|wm-be\\wm-be.csproj|solutionrelative:wm-be\\dtos\\product\\createproductrequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{72607807-7714-48B9-92B1-F1C4402D64E1}|wm-be\\wm-be.csproj|e:\\learning\\webapi\\projectprn3\\warehousemanagement\\wm-be\\wm-be\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{72607807-7714-48B9-92B1-F1C4402D64E1}|wm-be\\wm-be.csproj|solutionrelative:wm-be\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{72607807-7714-48B9-92B1-F1C4402D64E1}|wm-be\\wm-be.csproj|e:\\learning\\webapi\\projectprn3\\warehousemanagement\\wm-be\\wm-be\\databases\\models\\warehousemanagementdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{72607807-7714-48B9-92B1-F1C4402D64E1}|wm-be\\wm-be.csproj|solutionrelative:wm-be\\databases\\models\\warehousemanagementdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -9,23 +50,15 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": -1,
+          "SelectedChildIndex": 198,
           "Children": [
             {
               "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
               "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:4:0:{e8034f19-ab72-4f06-83fd-f6832b41aa63}"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:5:0:{e8034f19-ab72-4f06-83fd-f6832b41aa63}"
             },
             {
               "$type": "Bookmark",
@@ -62,6 +95,10 @@
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{873151d0-cf2e-48cc-b4bf-ad0394f6a3c3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{c9c0ae26-aa77-11d2-b3f0-0000f87570ee}"
             },
             {
               "$type": "Bookmark",
@@ -146,6 +183,10 @@
             {
               "$type": "Bookmark",
               "Name": "ST:11:0:{e8034f19-ab72-4f06-83fd-f6832b41aa63}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{588470cc-84f8-4a57-9ac4-86bca0625ff4}"
             },
             {
               "$type": "Bookmark",
@@ -449,6 +490,10 @@
             },
             {
               "$type": "Bookmark",
+              "Name": "ST:10:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            },
+            {
+              "$type": "Bookmark",
               "Name": "ST:21:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
             },
             {
@@ -550,6 +595,14 @@
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{99a11807-c5db-4877-ad35-09b56a044012}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{131369f2-062d-44a2-8671-91ff31efb4f4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{9a7cebbb-dc5c-4986-bc49-962da46aa506}"
             },
             {
               "$type": "Bookmark",
@@ -665,6 +718,10 @@
             },
             {
               "$type": "Bookmark",
+              "Name": "ST:0:0:{605322a2-17ae-43f4-b60f-766556e46c87}"
+            },
+            {
+              "$type": "Bookmark",
               "Name": "ST:0:0:{40ea2e6b-2121-4bb8-a43e-c83c04b51041}"
             },
             {
@@ -677,19 +734,11 @@
             },
             {
               "$type": "Bookmark",
-              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
-            },
-            {
-              "$type": "Bookmark",
               "Name": "ST:1:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
             },
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:12:0:{e8034f19-ab72-4f06-83fd-f6832b41aa63}"
             },
             {
               "$type": "Bookmark",
@@ -757,23 +806,141 @@
             },
             {
               "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
               "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
             },
             {
               "$type": "Bookmark",
-              "Name": "ST:10:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+              "Name": "ST:4:0:{e8034f19-ab72-4f06-83fd-f6832b41aa63}"
             },
             {
               "$type": "Bookmark",
-              "Name": "ST:10:0:{e8034f19-ab72-4f06-83fd-f6832b41aa63}"
+              "Name": "ST:5:0:{e8034f19-ab72-4f06-83fd-f6832b41aa63}"
             },
             {
-              "$type": "Bookmark",
-              "Name": "ST:9:0:{e8034f19-ab72-4f06-83fd-f6832b41aa63}"
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "CreateProductRequestDto.cs",
+              "DocumentMoniker": "E:\\Learning\\WebAPI\\ProjectPRN3\\WarehouseManagement\\wm-be\\wm-be\\DTOs\\Product\\CreateProductRequestDto.cs",
+              "RelativeDocumentMoniker": "wm-be\\DTOs\\Product\\CreateProductRequestDto.cs",
+              "ToolTip": "E:\\Learning\\WebAPI\\ProjectPRN3\\WarehouseManagement\\wm-be\\wm-be\\DTOs\\Product\\CreateProductRequestDto.cs",
+              "RelativeToolTip": "wm-be\\DTOs\\Product\\CreateProductRequestDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-01T16:15:17.555Z"
             },
             {
-              "$type": "Bookmark",
-              "Name": "ST:12:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ProductDto.cs",
+              "DocumentMoniker": "E:\\Learning\\WebAPI\\ProjectPRN3\\WarehouseManagement\\wm-be\\wm-be\\DTOs\\Product\\ProductDto.cs",
+              "RelativeDocumentMoniker": "wm-be\\DTOs\\Product\\ProductDto.cs",
+              "ToolTip": "E:\\Learning\\WebAPI\\ProjectPRN3\\WarehouseManagement\\wm-be\\wm-be\\DTOs\\Product\\ProductDto.cs",
+              "RelativeToolTip": "wm-be\\DTOs\\Product\\ProductDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-01T16:19:00.896Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ProductMapper.cs",
+              "DocumentMoniker": "E:\\Learning\\WebAPI\\ProjectPRN3\\WarehouseManagement\\wm-be\\wm-be\\Mappings\\ProductMapper.cs",
+              "RelativeDocumentMoniker": "wm-be\\Mappings\\ProductMapper.cs",
+              "ToolTip": "E:\\Learning\\WebAPI\\ProjectPRN3\\WarehouseManagement\\wm-be\\wm-be\\Mappings\\ProductMapper.cs",
+              "RelativeToolTip": "wm-be\\Mappings\\ProductMapper.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-01T16:07:16.632Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Program.cs",
+              "DocumentMoniker": "E:\\Learning\\WebAPI\\ProjectPRN3\\WarehouseManagement\\wm-be\\wm-be\\Program.cs",
+              "RelativeDocumentMoniker": "wm-be\\Program.cs",
+              "ToolTip": "E:\\Learning\\WebAPI\\ProjectPRN3\\WarehouseManagement\\wm-be\\wm-be\\Program.cs",
+              "RelativeToolTip": "wm-be\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACIAAABQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-01T15:54:56.411Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ProductController.cs",
+              "DocumentMoniker": "E:\\Learning\\WebAPI\\ProjectPRN3\\WarehouseManagement\\wm-be\\wm-be\\Controllers\\ProductController.cs",
+              "RelativeDocumentMoniker": "wm-be\\Controllers\\ProductController.cs",
+              "ToolTip": "E:\\Learning\\WebAPI\\ProjectPRN3\\WarehouseManagement\\wm-be\\wm-be\\Controllers\\ProductController.cs",
+              "RelativeToolTip": "wm-be\\Controllers\\ProductController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-01T15:38:49.438Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Product.cs",
+              "DocumentMoniker": "E:\\Learning\\WebAPI\\ProjectPRN3\\WarehouseManagement\\wm-be\\wm-be\\Databases\\Models\\Product.cs",
+              "RelativeDocumentMoniker": "wm-be\\Databases\\Models\\Product.cs",
+              "ToolTip": "E:\\Learning\\WebAPI\\ProjectPRN3\\WarehouseManagement\\wm-be\\wm-be\\Databases\\Models\\Product.cs",
+              "RelativeToolTip": "wm-be\\Databases\\Models\\Product.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-01T15:15:11.658Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ProductRepository.cs",
+              "DocumentMoniker": "E:\\Learning\\WebAPI\\ProjectPRN3\\WarehouseManagement\\wm-be\\wm-be\\Repositories\\Implementations\\ProductRepository.cs",
+              "RelativeDocumentMoniker": "wm-be\\Repositories\\Implementations\\ProductRepository.cs",
+              "ToolTip": "E:\\Learning\\WebAPI\\ProjectPRN3\\WarehouseManagement\\wm-be\\wm-be\\Repositories\\Implementations\\ProductRepository.cs",
+              "RelativeToolTip": "wm-be\\Repositories\\Implementations\\ProductRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-01T14:45:12.1Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "IProductRepository.cs",
+              "DocumentMoniker": "E:\\Learning\\WebAPI\\ProjectPRN3\\WarehouseManagement\\wm-be\\wm-be\\Repositories\\Interfaces\\IProductRepository.cs",
+              "RelativeDocumentMoniker": "wm-be\\Repositories\\Interfaces\\IProductRepository.cs",
+              "ToolTip": "E:\\Learning\\WebAPI\\ProjectPRN3\\WarehouseManagement\\wm-be\\wm-be\\Repositories\\Interfaces\\IProductRepository.cs",
+              "RelativeToolTip": "wm-be\\Repositories\\Interfaces\\IProductRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-01T14:09:46.035Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "WarehouseManagementDbContext.cs",
+              "DocumentMoniker": "E:\\Learning\\WebAPI\\ProjectPRN3\\WarehouseManagement\\wm-be\\wm-be\\Databases\\Models\\WarehouseManagementDbContext.cs",
+              "RelativeDocumentMoniker": "wm-be\\Databases\\Models\\WarehouseManagementDbContext.cs",
+              "ToolTip": "E:\\Learning\\WebAPI\\ProjectPRN3\\WarehouseManagement\\wm-be\\wm-be\\Databases\\Models\\WarehouseManagementDbContext.cs",
+              "RelativeToolTip": "wm-be\\Databases\\Models\\WarehouseManagementDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-01T08:13:36.641Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "E:\\Learning\\WebAPI\\ProjectPRN3\\WarehouseManagement\\wm-be\\wm-be\\appsettings.json",
+              "RelativeDocumentMoniker": "wm-be\\appsettings.json",
+              "ToolTip": "E:\\Learning\\WebAPI\\ProjectPRN3\\WarehouseManagement\\wm-be\\wm-be\\appsettings.json",
+              "RelativeToolTip": "wm-be\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-06-01T07:48:32.099Z"
             }
           ]
         },
@@ -804,6 +971,10 @@
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c64b9c2-e352-428e-a56d-0ace190b99a6}"
             }
           ]
         },
@@ -922,6 +1093,22 @@
             {
               "$type": "Bookmark",
               "Name": "ST:13:0:{e8034f19-ab72-4f06-83fd-f6832b41aa63}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{0ad07096-bba9-4900-a651-0598d26f6d24}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:12:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:10:0:{e8034f19-ab72-4f06-83fd-f6832b41aa63}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:9:0:{e8034f19-ab72-4f06-83fd-f6832b41aa63}"
             }
           ]
         }

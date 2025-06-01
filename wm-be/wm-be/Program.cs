@@ -32,6 +32,7 @@ namespace wm_be
             // Repository
             builder.Services.AddScoped<IUserRepository, UserRepository>();
 
+            builder.Services.AddScoped<IProductRepository, ProductRepository>();
             // Add Swagger
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddCustomSwagger();

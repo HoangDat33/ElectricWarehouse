@@ -14,11 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("wm-be")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-<<<<<<< HEAD
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+351339e518638d93f6c90fac73fa6007dfdecd1b")]
-=======
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5ce7975023a4d791e36a305610adad12ba4a99a6")]
->>>>>>> a4079c6 (Re-structure base code + Add Config module + JwtToken)
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+16aa5eeecb636413cdbc487e24021f2533b21ef0")]
 [assembly: System.Reflection.AssemblyProductAttribute("wm-be")]
 [assembly: System.Reflection.AssemblyTitleAttribute("wm-be")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
