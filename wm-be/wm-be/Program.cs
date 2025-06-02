@@ -1,11 +1,11 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using wm_be.Configurations;
 using wm_be.Databases.Models;
 using wm_be.Mappings;
-using wm_be.Repositories.Implementations;
 using wm_be.Repositories.Interfaces;
-using wm_be.Services.Implementations;
+using wm_be.Repositories.Implementations;
 using wm_be.Services.Interfaces;
+using wm_be.Services.Implementations;
 
 namespace wm_be
 {
@@ -23,32 +23,43 @@ namespace wm_be
                 options.UseSqlServer(builder.Configuration.GetConnectionString("MyCnn"))
             );
 
-            // Add DI Service & Repository
+            // ─── Add DI Service & Repository ─────────────────────────────────────
+
             // Token
             builder.Services.AddScoped<ITokenService, TokenService>();
 
-            // Service
+            // User
             builder.Services.AddScoped<IUserService, UserService>();
-            builder.Services.AddScoped<IWarehouseService, WarehouseService>();
-
-            // Repository
             builder.Services.AddScoped<IUserRepository, UserRepository>();
+
+            // Warehouse
+            builder.Services.AddScoped<IWarehouseService, WarehouseService>();
             builder.Services.AddScoped<IWarehouseRepository, WarehouseRepository>();
 
-            // Add Swagger
+            // Product
+            builder.Services.AddScoped<IProductService, ProductService>();
+            builder.Services.AddScoped<IProductRepository, ProductRepository>();
+
+            // Customer
+            builder.Services.AddScoped<ICustomerService, CustomerService>();
+            builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
+
+            // Supplier
+            builder.Services.AddScoped<ISupplierService, SupplierService>();
+            builder.Services.AddScoped<ISupplierRepository, SupplierRepository>();
+
+            // ─── Swagger / JWT / AutoMapper ───────────────────────────────────────
+
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddCustomSwagger();
 
-            // Add Jwt
             builder.Services.AddJwtAuthentication(builder.Configuration);
-
-            // Mapper: Dùng để map giữa DTO - Entity
             builder.Services.AddAutoMapper(typeof(AutoMapperProfile));
 
             // Build App
             var app = builder.Build();
 
-            // Build Env Swagger
+            // Environment-based Swagger UI
             if (app.Environment.IsDevelopment() || app.Environment.IsStaging())
             {
                 app.UseSwagger();
@@ -59,7 +70,7 @@ namespace wm_be
                 });
             }
 
-            // Configure the HTTP request pipeline.
+            // Configure the HTTP request pipeline
             if (!app.Environment.IsDevelopment())
             {
                 app.UseExceptionHandler("/Error");
