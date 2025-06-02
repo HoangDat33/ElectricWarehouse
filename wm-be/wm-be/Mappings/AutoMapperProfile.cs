@@ -13,6 +13,7 @@ public class AutoMapperProfile : Profile
         CreateMap<CreateUserDto, User>();
         CreateMap<UpdateUserDto, User>();
         CreateMap<User, UserDto>();
+        CreateMap<User, UserResp>();
 
         // Customers
         CreateMap<CreateCustomerDto, Customer>();

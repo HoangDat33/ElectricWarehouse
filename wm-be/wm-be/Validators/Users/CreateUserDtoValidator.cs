@@ -7,7 +7,7 @@ namespace wm_be.Validators.Users
     {
         public CreateUserDtoValidator()
         {
-            RuleFor(x => x.FullName).NotEmpty();
+            RuleFor(x => x.Username).NotEmpty();
             RuleFor(x => x.Email).NotEmpty().EmailAddress();
             RuleFor(x => x.Password).NotEmpty().MinimumLength(6);
         }

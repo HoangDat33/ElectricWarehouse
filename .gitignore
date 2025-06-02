@@ -1,10 +1,9 @@
-# Build output
+# Ignore toàn cục
 bin/
 obj/
-
-# Visual Studio
 .vs/
 
-# App settings
-appsettings.json
-appsettings.*.json
+# Nếu bin/ obj nằm sâu hơn (nested folders)
+**/bin/
+**/obj/
+**/.vs/
