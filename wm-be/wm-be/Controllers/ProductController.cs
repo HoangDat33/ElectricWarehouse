@@ -4,6 +4,7 @@ using wm_be.Databases.Models;
 using wm_be.DTOs.Product;
 using wm_be.Repositories.Interfaces;
 using wm_be.Mappings;
+using wm_be.Services.Interfaces;
 
 namespace wm_be.Controllers
 {
@@ -11,22 +12,22 @@ namespace wm_be.Controllers
     [ApiController]
     public class ProductController : ControllerBase
     {
-        private readonly IProductRepository _productRepository;
-        public ProductController(IProductRepository productRepository)
+        private readonly IProductService _productService;
+        public ProductController(IProductService productService)
         {
-            _productRepository = productRepository;
+            _productService = productService;
         }
 
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
-            var product = await _productRepository.GetAllAsync();
+            var product = await _productService.GetAllAsync();
             return Ok(product);
         }
         [HttpGet("{id}")]
         public async Task<IActionResult> GetByID([FromRoute] Guid id)
         {
-            var product = await _productRepository.GetByIdAsync(id);
+            var product = await _productService.GetByIdAsync(id);
             if (product == null)
             {
                 return NotFound();
@@ -37,7 +38,7 @@ namespace wm_be.Controllers
         public async Task<IActionResult> Create([FromBody] CreateProductRequestDto productDto)
         {
             var productModel = productDto.ToProductFromCreatDto();
-            await _productRepository.CreateAsync(productModel);
+            await _productService.CreateAsync(productModel);
             return CreatedAtAction(
                 nameof(GetByID),
                 new { id = productModel.Id },
@@ -52,7 +53,7 @@ namespace wm_be.Controllers
             [FromBody] ProductDto updateDto
         )
         {
-            var productModel = await _productRepository.UpdateAsync(id, updateDto);
+            var productModel = await _productService.UpdateAsync(id, updateDto);
             if (productModel == null)
             {
                 return NotFound();
@@ -63,7 +64,7 @@ namespace wm_be.Controllers
         [Route("{id}")]
         public async Task<IActionResult> Delete([FromRoute] Guid id)
         {
-            var stockModel = await _productRepository.DeleteAsync(id);
+            var stockModel = await _productService.DeleteAsync(id);
             if (stockModel == null)
             {
                 return NotFound();
