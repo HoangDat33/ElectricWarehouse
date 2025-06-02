@@ -10,17 +10,14 @@ import {
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
 import { UserAvatarProfile } from '@/components/user-avatar-profile';
-import { SignOutButton, useUser } from '@clerk/nextjs';
 import { useRouter } from 'next/navigation';
 export function UserNav() {
-  const { user } = useUser();
   const router = useRouter();
-  if (user) {
     return (
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant='ghost' className='relative h-8 w-8 rounded-full'>
-            <UserAvatarProfile user={user} />
+             {/* <UserAvatarProfile user={user} /> */}
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent
@@ -32,10 +29,10 @@ export function UserNav() {
           <DropdownMenuLabel className='font-normal'>
             <div className='flex flex-col space-y-1'>
               <p className='text-sm leading-none font-medium'>
-                {user.fullName}
+                Phạm Anh Dũng
               </p>
               <p className='text-muted-foreground text-xs leading-none'>
-                {user.emailAddresses[0].emailAddress}
+                DungPAHE173131@fpt.edu.vn
               </p>
             </div>
           </DropdownMenuLabel>
@@ -50,10 +47,15 @@ export function UserNav() {
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
           <DropdownMenuItem>
-            <SignOutButton redirectUrl='/auth/sign-in' />
+            <a
+              href='https://clerk.com/docs/nextjs'
+              target='_blank'
+              rel='noopener noreferrer'
+            >
+              Documentation
+            </a>
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
     );
-  }
 }

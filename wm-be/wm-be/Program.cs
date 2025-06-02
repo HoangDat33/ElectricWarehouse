@@ -54,6 +54,18 @@ namespace wm_be
             // Mapper: Dùng để map giữa DTO - Entity
             builder.Services.AddAutoMapper(typeof(AutoMapperProfile));
 
+            // Cors
+            builder.Services.AddCors(options =>
+            {
+                options.AddDefaultPolicy(policy =>
+                {
+                    policy
+                        .AllowAnyOrigin()
+                        .AllowAnyHeader()
+                        .AllowAnyMethod();
+                });
+            });
+
             // Build App
             var app = builder.Build();
 
@@ -67,6 +79,8 @@ namespace wm_be
                     c.RoutePrefix = "swagger";
                 });
             }
+            // Use cors
+            app.UseCors();
 
             // Map Controller
             app.UseHttpsRedirection();
