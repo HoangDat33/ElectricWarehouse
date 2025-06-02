@@ -11,7 +11,7 @@ namespace wm_be.Services.Implementations
         private readonly IProductRepository _productRepository;
         private readonly IMapper _mapper;
 
-        public ProductService(IProductRepository repo, Mapper mapper)
+        public ProductService(IProductRepository repo, IMapper mapper)
         {
             _mapper = mapper;
             _productRepository = repo;
