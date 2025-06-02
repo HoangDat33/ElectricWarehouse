@@ -31,6 +31,10 @@ namespace wm_be
             // User
             builder.Services.AddScoped<IUserService, UserService>();
             builder.Services.AddScoped<IUserRepository, UserRepository>();
+          
+            // Product
+            builder.Services.AddScoped<IProductRepository, ProductRepository>();
+            builder.Services.AddScoped<IProductService, ProductService>();
 
             // Customer
             builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
