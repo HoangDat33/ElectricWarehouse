@@ -7,3 +7,5 @@ obj/
 **/bin/
 **/obj/
 **/.vs/
+wm-be/.vs
+wm-be/wm-be/obj
