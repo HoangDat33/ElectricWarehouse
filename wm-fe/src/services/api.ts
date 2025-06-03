@@ -28,6 +28,7 @@ apiClient.interceptors.response.use(
     (response) => {
         if (response?.data.success !== undefined) {
             if (response.data.success) {
+                console.log('Response data:', response.data);
                 return response.data;
             } else {
                 return Promise.reject({

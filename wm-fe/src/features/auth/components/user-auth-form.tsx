@@ -17,13 +17,16 @@ import { toast } from 'sonner';
 import { type LoginFormValues, loginFormSchema } from '@/lib/validations';
 import { Eye, EyeOff } from 'lucide-react';
 import { login } from '@/services/auth';
-
+import { loadUserFail, loadUserRequest, loadUserSuccess } from '@/redux/reducers/user';
+import { useDispatch } from 'react-redux';
 
 export default function UserAuthForm() {
   const searchParams = useSearchParams();
   const [showPassword, setShowPassword] = useState(false);
   const callbackUrl = searchParams.get('callbackUrl');
   const [loading, startTransition] = useTransition();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const dispatch = useDispatch();
   const defaultValues = {
     email: '',
     password: ''
@@ -34,27 +37,30 @@ export default function UserAuthForm() {
   });
 
   const onSubmit = async (data: LoginFormValues) => {
-    startTransition(() => {
-      console.log('Đăng nhập với dữ liệu:', data);
-      toast.success('Signed In Successfully!');
-    });
-
     try {
-      const response = await login(data.email, data.password);
-      localStorage.setItem('token', response.data.token);
-      localStorage.setItem('refresh-token', response.data.refreshToken);
-      if (response) {
-        toast.success('Đăng nhập thành công!');
-        window.location.href = callbackUrl || '/';
-      } else {
-        toast.error(response || 'Đăng nhập thất bại!');
-      }
+      const res = await login(data.email, data.password);
+      const userData = res.data.users;
+      const user = {
+        id: userData.id,
+        first_name: userData.firstName,
+        last_name: userData.lastName,
+        phone: userData.phone,
+        email: userData.email
+      };
+
+      localStorage.setItem('token', res.data.accessToken);
+      localStorage.setItem('refresh-token', res.data.refreshToken);
+      localStorage.setItem('user', JSON.stringify(user));
+
+      toast.success('Đăng nhập thành công!');
+      window.location.href = callbackUrl || '/';
     } catch (error) {
-      console.error('Lỗi đăng nhập:', error);
+      dispatch(loadUserFail('Đăng nhập thất bại!'));
       toast.error('Đăng nhập thất bại! Vui lòng thử lại sau.');
+    } finally {
+      setIsSubmitting(false);
     }
   };
-
   return (
     <>
       <Form {...form}>
