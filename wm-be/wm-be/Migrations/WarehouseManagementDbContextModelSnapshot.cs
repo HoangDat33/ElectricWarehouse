@@ -1420,9 +1420,14 @@ namespace wm_be.Migrations
                     b.Property<Guid>("WarehouseId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid?>("WarehouseId1")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
 
                     b.HasIndex("WarehouseId");
+
+                    b.HasIndex("WarehouseId1");
 
                     b.ToTable("Zones");
 
@@ -1749,6 +1754,10 @@ namespace wm_be.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("wm_be.Databases.Models.Warehouse", null)
+                        .WithMany("Zones")
+                        .HasForeignKey("WarehouseId1");
+
                     b.Navigation("Warehouse");
                 });
 
@@ -1780,6 +1789,8 @@ namespace wm_be.Migrations
             modelBuilder.Entity("wm_be.Databases.Models.Warehouse", b =>
                 {
                     b.Navigation("Staffs");
+
+                    b.Navigation("Zones");
                 });
 #pragma warning restore 612, 618
         }

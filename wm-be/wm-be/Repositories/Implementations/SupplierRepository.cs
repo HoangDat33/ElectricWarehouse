@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using System;
 using wm_be.Repositories.Implementations;
 
-namespace wm_be.Repositories
+namespace wm_be.Repositories.Implementations
 {
     public class SupplierRepository : BaseRepository, ISupplierRepository
     {

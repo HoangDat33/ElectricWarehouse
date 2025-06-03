@@ -1,12 +1,11 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using wm_be.Configurations;
 using wm_be.Databases.Models;
 using wm_be.Mappings;
-using wm_be.Repositories;
-using wm_be.Repositories.Implementations;
 using wm_be.Repositories.Interfaces;
-using wm_be.Services.Implementations;
+using wm_be.Repositories.Implementations;
 using wm_be.Services.Interfaces;
+using wm_be.Services.Implementations;
 
 namespace wm_be
 {
@@ -21,9 +20,10 @@ namespace wm_be
 
             // DI DbContext
             builder.Services.AddDbContext<WarehouseManagementDbContext>(options =>
-                 options.UseSqlServer(builder.Configuration.GetConnectionString("MyCnn")));
+                options.UseSqlServer(builder.Configuration.GetConnectionString("MyCnn"))
+            );
 
-            // Add DI Service & Repository
+            // ─── Add DI Service & Repository ─────────────────────────────────────
 
             // Token
             builder.Services.AddScoped<ITokenService, TokenService>();
@@ -31,27 +31,32 @@ namespace wm_be
             // User
             builder.Services.AddScoped<IUserService, UserService>();
             builder.Services.AddScoped<IUserRepository, UserRepository>();
-          
+
+            // Warehouse
+            builder.Services.AddScoped<IWarehouseService, WarehouseService>();
+            builder.Services.AddScoped<IWarehouseRepository, WarehouseRepository>();
+
             // Product
-            builder.Services.AddScoped<IProductRepository, ProductRepository>();
             builder.Services.AddScoped<IProductService, ProductService>();
+            builder.Services.AddScoped<IProductRepository, ProductRepository>();
+
+            //Category
+            builder.Services.AddScoped<ICategoriesService, CategoriesService>();
+            builder.Services.AddScoped<ICategoriesRepository, CategoriesRepository>();
 
             // Customer
-            builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
             builder.Services.AddScoped<CustomerService>();
+            builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
 
             // Supplier
-            builder.Services.AddScoped<ISupplierRepository, SupplierRepository>();
             builder.Services.AddScoped<SupplierService>();
+            builder.Services.AddScoped<ISupplierRepository, SupplierRepository>();
 
-            // Add Swagger
+            // ─── Swagger / JWT / AutoMapper ───────────────────────────────────────
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddCustomSwagger();
 
-            // Add Jwt
             builder.Services.AddJwtAuthentication(builder.Configuration);
-
-            // Mapper: Dùng để map giữa DTO - Entity
             builder.Services.AddAutoMapper(typeof(AutoMapperProfile));
 
             // Cors
@@ -69,7 +74,7 @@ namespace wm_be
             // Build App
             var app = builder.Build();
 
-            // Build Env Swagger
+            // Environment-based Swagger UI
             if (app.Environment.IsDevelopment() || app.Environment.IsStaging())
             {
                 app.UseSwagger();
@@ -82,10 +87,21 @@ namespace wm_be
             // Use cors
             app.UseCors();
 
-            // Map Controller
+            // Configure the HTTP request pipeline
+            if (!app.Environment.IsDevelopment())
+            {
+                app.UseExceptionHandler("/Error");
+                app.UseHsts();
+            }
+
             app.UseHttpsRedirection();
+            app.UseStaticFiles();
+
+            app.UseRouting();
+
             app.UseAuthentication();
             app.UseAuthorization();
+
             app.MapControllers();
 
             app.Run();
