@@ -45,15 +45,14 @@ namespace wm_be
             builder.Services.AddScoped<ICategoriesRepository, CategoriesRepository>();
 
             // Customer
-            builder.Services.AddScoped<ICustomerService, CustomerService>();
+            builder.Services.AddScoped<CustomerService>();
             builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
 
             // Supplier
-            builder.Services.AddScoped<ISupplierService, SupplierService>();
+            builder.Services.AddScoped<SupplierService>();
             builder.Services.AddScoped<ISupplierRepository, SupplierRepository>();
 
             // ─── Swagger / JWT / AutoMapper ───────────────────────────────────────
-
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddCustomSwagger();
 
