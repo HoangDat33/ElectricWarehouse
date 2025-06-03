@@ -1,0 +1,128 @@
+import axios, { AxiosRequestConfig } from 'axios';
+import { API_ENDPOINTS } from '@/constants/api_endpoint';
+
+const API_URL = process.env.NEXT_PUBLIC_BASE_API_URL;
+
+// Tạo instance của Axios
+export const apiClient = axios.create({
+    baseURL: API_URL,
+    headers: {
+        'Content-Type': 'application/json',
+    },
+    timeout: 10000,
+});
+
+// Axios Request Interceptor
+apiClient.interceptors.request.use((config) => {
+    const token = localStorage.getItem('token');
+    if (token) {
+        config.headers['Authorization'] = `Bearer ${token}`;
+    }
+    return config;
+}, (error) => {
+    return Promise.reject(error);
+});
+
+// Axios Response Interceptor (có thể dùng để refresh token)
+apiClient.interceptors.response.use(
+    (response) => {
+        if (response?.data.success !== undefined) {
+            if (response.data.success) {
+                console.log('Response data:', response.data);
+                return response.data;
+            } else {
+                return Promise.reject({
+                    message: response.data.message || 'Yêu cầu không thành công',
+                    code: response.data.code,
+                    response,
+                });
+            }
+        }
+        return response.data;
+    },
+    async (error) => {
+        const originalRequest = error.config;
+        if (error.response?.status === 401 && !originalRequest._retry) {
+            originalRequest._retry = true;
+            const refreshToken = localStorage.getItem('refresh_Token');
+            if (refreshToken) {
+                try {
+                    const { data } = await apiClient.post(API_ENDPOINTS.REFRESH_TOKEN, { refreshToken });
+                    localStorage.setItem('token', data.token);
+                    originalRequest.headers['Authorization'] = `Bearer ${data.accessToken}`;
+                    return apiClient(originalRequest);
+                } catch (err) {
+                    console.error('Refresh token thất bại:', err);
+                }
+            }
+        }
+        return Promise.reject(error);
+    }
+);
+
+const handleError = (error: any) => {
+    if (error.code === 'ECONNABORTED') {
+        throw new Error('Hết thời gian yêu cầu: máy chủ không phản hồi kịp thời!');
+    }
+    if (error.response) {
+        throw error.response.data.message;
+    } else if (error.request) {
+        throw new Error(' Không có phản hồi từ máy chủ!');
+    } else {
+        throw new Error(' Lỗi thiết lập yêu cầu!');
+    }
+};
+
+// Method GET
+export const get = async (url: string, config?: AxiosRequestConfig) => {
+    try {
+        return await apiClient.get(url, config);
+    } catch (error) {
+        throw handleError(error);
+    }
+};
+
+// Method POST
+export const post = async (url: string, data: any, config?: AxiosRequestConfig) => {
+    try {
+        return await apiClient.post(url, data, config);
+    } catch (error) {
+        throw handleError(error);
+    }
+};
+
+// Method PUT
+export const put = async (url: string, data: any, config?: AxiosRequestConfig) => {
+    try {
+        return await apiClient.put(url, data, config);
+    } catch (error) {
+        throw handleError(error);
+    }
+};
+
+// Method PATCH
+export const patch = async (url: string, data: any, config?: AxiosRequestConfig) => {
+    try { 
+        return await apiClient.patch(url, data, config);
+    } catch (error) {
+        throw handleError(error);
+    }
+};
+
+// Method DELETE
+export const del = async (url: string, config?: AxiosRequestConfig) => {
+    try {
+        return await apiClient.delete(url, config);
+    } catch (error) {
+        throw handleError(error);
+    }
+};
+
+// Method HEAD
+export const head = async (url: string, config?: AxiosRequestConfig) => {
+    try { 
+        return await apiClient.head(url, config);
+    } catch (error) {
+        throw handleError(error);
+    }
+};

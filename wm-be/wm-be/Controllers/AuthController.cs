@@ -32,17 +32,23 @@ namespace wm_be.Controllers
             var accessToken = _tokenService.GenerateAccessToken(userId, dto.Username);
             var refreshToken = _tokenService.GenerateRefreshToken();
 
-            return Ok(new LoginResponseDto
+            return Ok(new
             {
-                AccessToken = accessToken,
-                RefreshToken = refreshToken,
-                Users = new DTOs.Users.UserDto
+                success = true,
+                message = "Đăng nhập thành công",
+                code = 200,
+                data = new LoginResponseDto
                 {
-                    Id = user.Id,
-                    FirstName = user.FirstName,
-                    LastName = user.LastName,
-                    Email = user.Email,
-                    Phone = user.Phone
+                    AccessToken = accessToken,
+                    RefreshToken = refreshToken,
+                    Users = new DTOs.Users.UserDto
+                    {
+                        Id = user.Id,
+                        FirstName = user.FirstName,
+                        LastName = user.LastName,
+                        Email = user.Email,
+                        Phone = user.Phone
+                    }
                 }
             });
         }

@@ -1,12 +1,10 @@
-import { auth } from '@clerk/nextjs/server';
 import { redirect } from 'next/navigation';
 
-export default async function Dashboard() {
-  const { userId } = await auth();
+export const metadata = {
+  title: 'Quản lí kho hàng',
+  description: 'Quản lí kho hàng một cách hiệu quả và dễ dàng.',
+};
 
-  if (!userId) {
-    return redirect('/auth/sign-in');
-  } else {
-    redirect('/dashboard/overview');
-  }
+export default async function Dashboard() {
+  return redirect('/dashboard/overview');
 }

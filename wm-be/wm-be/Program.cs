@@ -59,6 +59,18 @@ namespace wm_be
             builder.Services.AddJwtAuthentication(builder.Configuration);
             builder.Services.AddAutoMapper(typeof(AutoMapperProfile));
 
+            // Cors
+            builder.Services.AddCors(options =>
+            {
+                options.AddDefaultPolicy(policy =>
+                {
+                    policy
+                        .AllowAnyOrigin()
+                        .AllowAnyHeader()
+                        .AllowAnyMethod();
+                });
+            });
+
             // Build App
             var app = builder.Build();
 
@@ -72,6 +84,8 @@ namespace wm_be
                     c.RoutePrefix = "swagger";
                 });
             }
+            // Use cors
+            app.UseCors();
 
             // Configure the HTTP request pipeline
             if (!app.Environment.IsDevelopment())
