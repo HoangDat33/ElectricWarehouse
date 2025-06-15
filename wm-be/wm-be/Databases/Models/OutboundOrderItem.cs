@@ -1,19 +1,22 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Diagnostics;
 
 namespace wm_be.Databases.Models
 {
+    [Table("OutboundOrderItems")]
     public class OutboundOrderItem
     {
         // Các dòng chi tiết trong phiếu xuất.Gắn với ZoneItem cụ thể để trích đúng hàng hóa theo zone.
         [Key]
         public Guid Id { get; set; } = Guid.NewGuid();
-
         public Guid OutboundOrderId { get; set; }
-        public Guid ZoneItemId { get; set; }
-        public int Quantity { get; set; }
-        public DateTime CreatedAt { get; set; } = DateTime.Now;
-        public DateTime UpdatedAt { get; set; } = DateTime.Now;
-        public DateTime? DeletedAt { get; set; } // nullable
+        [ForeignKey("OutboundOrderId")]
+        public OutboundOrder OutboundOrder { get; set; } // Liên kết với phiếu xuất kho
+        public Guid ProductId { get; set; } // Sản phẩm cụ thể
+        public Guid ZoneId { get; set; }
+        public int Quantity { get; set; } // Số lượng hàng hóa xuất
+        public decimal UnitPrice { get; set; } // Giá đơn vị của sản phẩm
+        public string BatchNumber { get; set; } // Lô hàng (nếu có)
     }
 }

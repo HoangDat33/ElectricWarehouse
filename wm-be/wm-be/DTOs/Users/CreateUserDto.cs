@@ -1,4 +1,5 @@
-﻿using static wm_be.Databases.Models.Enums;
+﻿using wm_be.Databases.Models;
+using static wm_be.Databases.Models.Enums;
 
 namespace wm_be.DTOs.Users
 {
@@ -7,7 +8,7 @@ namespace wm_be.DTOs.Users
         public string Email { get; set; }
         public string Username { get; set; }
         public string Password { get; set; }
-        public UserRole Role { get; set; }
+        public Role Role { get; set; }
         public UserStatus Status { get; set; } = UserStatus.Active;
     }
 }

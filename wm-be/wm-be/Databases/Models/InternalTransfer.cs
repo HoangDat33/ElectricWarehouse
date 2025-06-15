@@ -11,16 +11,15 @@ namespace wm_be.Databases.Models
     {
         [Key]
         public Guid Id { get; set; } = Guid.NewGuid();
-
+        public string Code { get; set; } // Mã chuyển nội bộ, có thể là mã tự sinh hoặc do người dùng nhập
         public TransferStatus Status { get; set; }
-        public Guid SourceWarehouseId { get; set; }
-        public Guid ZoneItemId { get; set; }
-
-        public Guid ReceiverWarehouseId { get; set; }
-        public Guid ReceiverZoneId { get; set; }
-
-        public int Quantity { get; set; }
-        public string Reason { get; set; }
+        public DateTime TransferDate { get; set; } = DateTime.Now; // Ngày chuyển
+        public string Note { get; set; } // Ghi chú về lý do chuyển
+        public Guid CreatedByID { get; set; } // ID người tạo phiếu chuyển
+        public int? ApprovedBy { get; set; } // ID người duyệt phiếu chuyển, nullable nếu chưa duyệt
+        public DateTime? ApprovedAt { get; set; } // Ngày duyệt, nullable nếu chưa duyệt
         public DateTime CreatedAt { get; set; } = DateTime.Now;
+        public DateTime UpdatedAt { get; set; } = DateTime.Now;
+        public ICollection<InternalTransferItem> InternalTransferItems { get; set; } // Danh sách sản phẩm trong phiếu chuyển nội bộ
     }
 }

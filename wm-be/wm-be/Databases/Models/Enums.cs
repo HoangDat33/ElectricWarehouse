@@ -14,13 +14,6 @@
             Inactive
         }
 
-        public enum UserRole
-        {
-            Admin,
-            WarehouseManager,
-            WarehouseStaff
-        }
-
         public enum TransferStatus
         {
             Pending,

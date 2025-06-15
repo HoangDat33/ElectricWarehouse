@@ -1,9 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using wm_be.Configurations;
 using wm_be.Databases.Models;
-using wm_be.Mappings;
-using wm_be.Repositories.Interfaces;
-using wm_be.Repositories.Implementations;
 using wm_be.Services.Interfaces;
 using wm_be.Services.Implementations;
 
@@ -23,41 +20,12 @@ namespace wm_be
                 options.UseSqlServer(builder.Configuration.GetConnectionString("MyCnn"))
             );
 
-            // ─── Add DI Service & Repository ─────────────────────────────────────
-
-            // Token
-            builder.Services.AddScoped<ITokenService, TokenService>();
-
-            // User
-            builder.Services.AddScoped<IUserService, UserService>();
-            builder.Services.AddScoped<IUserRepository, UserRepository>();
-
-            // Warehouse
-            builder.Services.AddScoped<IWarehouseService, WarehouseService>();
-            builder.Services.AddScoped<IWarehouseRepository, WarehouseRepository>();
-
-            // Product
-            builder.Services.AddScoped<IProductService, ProductService>();
-            builder.Services.AddScoped<IProductRepository, ProductRepository>();
-
-            //Category
-            builder.Services.AddScoped<ICategoriesService, CategoriesService>();
-            builder.Services.AddScoped<ICategoriesRepository, CategoriesRepository>();
-
-            // Customer
-            builder.Services.AddScoped<CustomerService>();
-            builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
-
-            // Supplier
-            builder.Services.AddScoped<SupplierService>();
-            builder.Services.AddScoped<ISupplierRepository, SupplierRepository>();
 
             // ─── Swagger / JWT / AutoMapper ───────────────────────────────────────
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddCustomSwagger();
 
             builder.Services.AddJwtAuthentication(builder.Configuration);
-            builder.Services.AddAutoMapper(typeof(AutoMapperProfile));
 
             // Cors
             builder.Services.AddCors(options =>
