@@ -12,7 +12,7 @@ namespace wm_be.Databases.Models
         [Key]
         public Guid Id { get; set; } = Guid.NewGuid();
         public string Name { get; set; }
-        public int? ParentId { get; set; } // Mã danh mục cha, nếu có
+        public Guid? ParentId { get; set; } // Mã danh mục cha, nếu có
         public string Description { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.Now;
         public DateTime UpdatedAt { get; set; } = DateTime.Now;

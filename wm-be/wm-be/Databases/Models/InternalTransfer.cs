@@ -16,7 +16,7 @@ namespace wm_be.Databases.Models
         public DateTime TransferDate { get; set; } = DateTime.Now; // Ngày chuyển
         public string Note { get; set; } // Ghi chú về lý do chuyển
         public Guid CreatedByID { get; set; } // ID người tạo phiếu chuyển
-        public int? ApprovedBy { get; set; } // ID người duyệt phiếu chuyển, nullable nếu chưa duyệt
+        public Guid? ApprovedBy { get; set; } // ID người duyệt phiếu chuyển, nullable nếu chưa duyệt
         public DateTime? ApprovedAt { get; set; } // Ngày duyệt, nullable nếu chưa duyệt
         public DateTime CreatedAt { get; set; } = DateTime.Now;
         public DateTime UpdatedAt { get; set; } = DateTime.Now;
