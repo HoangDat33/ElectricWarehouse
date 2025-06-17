@@ -12,8 +12,8 @@ using wm_be.Databases.Models;
 namespace wm_be.Migrations
 {
     [DbContext(typeof(WarehouseManagementDbContext))]
-    [Migration("20250616173956_UpdateSeedData")]
-    partial class UpdateSeedData
+    [Migration("20250617165853_seeddbnew")]
+    partial class seeddbnew
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -57,16 +57,16 @@ namespace wm_be.Migrations
                         {
                             Id = new Guid("11111111-1111-1111-1111-111111111111"),
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Description = "Danh mục dược phẩm",
-                            Name = "Dược phẩm",
+                            Description = "Danh mục thiết bị điện thoại",
+                            Name = "Điện thoại di động",
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
                             Id = new Guid("11111111-1111-1111-1111-111111111112"),
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Description = "Danh mục thực phẩm",
-                            Name = "Thực phẩm",
+                            Description = "Danh mục máy tính và linh kiện",
+                            Name = "Máy tính & Phụ kiện",
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         });
                 });
@@ -110,30 +110,30 @@ namespace wm_be.Migrations
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-333333333340"),
-                            Address = "Hải Phòng",
+                            Address = "123 Nguyễn Huệ, TP.HCM",
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "h@mail.com",
-                            Name = "Phan Thị H",
+                            Email = "tgdd@mail.com",
+                            Name = "Cửa hàng Thế Giới Di Động",
                             Phone = "0901000008",
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-333333333341"),
-                            Address = "Hà Tĩnh",
+                            Address = "45 Lê Lợi, Hà Nội",
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "i@mail.com",
-                            Name = "Nguyễn Văn I",
+                            Email = "fptshop@mail.com",
+                            Name = "Công ty FPT Shop",
                             Phone = "0901000009",
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-333333333342"),
-                            Address = "Bến Tre",
+                            Address = "78 Trần Phú, Đà Nẵng",
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "j@mail.com",
-                            Name = "Trần Thị J",
+                            Email = "cellphones@mail.com",
+                            Name = "Cửa hàng CellphoneS",
                             Phone = "0901000010",
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         });
@@ -195,7 +195,7 @@ namespace wm_be.Migrations
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CreatedById = new Guid("00000001-0001-0000-0000-000000000001"),
                             ExpectedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Note = "Nhập hàng từ nhà cung cấp A",
+                            Note = "Nhập lô điện thoại từ Samsung",
                             ReceivedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Status = 0,
                             SupplierId = new Guid("44444444-4444-4444-4444-444444444450"),
@@ -209,7 +209,7 @@ namespace wm_be.Migrations
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CreatedById = new Guid("00000001-0001-0000-0000-000000000001"),
                             ExpectedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Note = "Nhập hàng từ nhà cung cấp A",
+                            Note = "Nhập lô laptop từ Dell",
                             ReceivedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Status = 0,
                             SupplierId = new Guid("44444444-4444-4444-4444-444444444450"),
@@ -223,7 +223,7 @@ namespace wm_be.Migrations
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CreatedById = new Guid("00000001-0001-0000-0000-000000000001"),
                             ExpectedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Note = "Nhập hàng từ nhà cung cấp A",
+                            Note = "Nhập lô tai nghe từ Sony",
                             ReceivedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Status = 0,
                             SupplierId = new Guid("44444444-4444-4444-4444-444444444450"),
@@ -237,7 +237,7 @@ namespace wm_be.Migrations
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CreatedById = new Guid("00000001-0001-0000-0000-000000000001"),
                             ExpectedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Note = "Nhập hàng từ nhà cung cấp A",
+                            Note = "Nhập lô điện thoại từ Oppo",
                             ReceivedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Status = 0,
                             SupplierId = new Guid("44444444-4444-4444-4444-444444444450"),
@@ -251,7 +251,7 @@ namespace wm_be.Migrations
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CreatedById = new Guid("00000001-0001-0000-0000-000000000001"),
                             ExpectedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Note = "Nhập hàng từ nhà cung cấp A",
+                            Note = "Nhập lô bàn phím từ Logitech",
                             ReceivedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Status = 0,
                             SupplierId = new Guid("44444444-4444-4444-4444-444444444450"),
@@ -265,7 +265,7 @@ namespace wm_be.Migrations
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CreatedById = new Guid("00000001-0001-0000-0000-000000000001"),
                             ExpectedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Note = "Nhập hàng từ nhà cung cấp A",
+                            Note = "Nhập lô linh kiện từ Samsung",
                             ReceivedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Status = 0,
                             SupplierId = new Guid("44444444-4444-4444-4444-444444444450"),
@@ -279,7 +279,7 @@ namespace wm_be.Migrations
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CreatedById = new Guid("00000001-0001-0000-0000-000000000001"),
                             ExpectedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Note = "Nhập hàng từ nhà cung cấp A",
+                            Note = "Nhập lô phụ kiện từ Sony",
                             ReceivedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Status = 0,
                             SupplierId = new Guid("44444444-4444-4444-4444-444444444450"),
@@ -293,7 +293,7 @@ namespace wm_be.Migrations
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CreatedById = new Guid("00000001-0001-0000-0000-000000000001"),
                             ExpectedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Note = "Nhập hàng từ nhà cung cấp A",
+                            Note = "Nhập lô điện thoại từ Apple",
                             ReceivedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Status = 0,
                             SupplierId = new Guid("44444444-4444-4444-4444-444444444450"),
@@ -307,7 +307,7 @@ namespace wm_be.Migrations
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CreatedById = new Guid("00000001-0001-0000-0000-000000000001"),
                             ExpectedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Note = "Nhập hàng từ nhà cung cấp A",
+                            Note = "Nhập lô laptop từ Dell",
                             ReceivedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Status = 0,
                             SupplierId = new Guid("44444444-4444-4444-4444-444444444450"),
@@ -321,7 +321,7 @@ namespace wm_be.Migrations
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CreatedById = new Guid("00000001-0001-0000-0000-000000000001"),
                             ExpectedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Note = "Nhập hàng từ nhà cung cấp A",
+                            Note = "Nhập lô phụ kiện từ Logitech",
                             ReceivedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Status = 0,
                             SupplierId = new Guid("44444444-4444-4444-4444-444444444450"),
@@ -369,7 +369,6 @@ namespace wm_be.Migrations
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222222"),
                             BatchNumber = "Batch001",
-                            ExpiryDate = new DateTime(2024, 7, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             InboundOrderId = new Guid("bbbb1111-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                             ProductId = new Guid("44444444-4444-4444-4444-444444444444"),
                             Quantity = 100,
@@ -380,7 +379,6 @@ namespace wm_be.Migrations
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222223"),
                             BatchNumber = "Batch002",
-                            ExpiryDate = new DateTime(2024, 7, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             InboundOrderId = new Guid("bbbb2222-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                             ProductId = new Guid("44444444-4444-4444-4444-444444444445"),
                             Quantity = 200,
@@ -391,7 +389,6 @@ namespace wm_be.Migrations
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222224"),
                             BatchNumber = "Batch003",
-                            ExpiryDate = new DateTime(2024, 7, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             InboundOrderId = new Guid("bbbb3333-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                             ProductId = new Guid("44444444-4444-4444-4444-444444444446"),
                             Quantity = 150,
@@ -402,7 +399,6 @@ namespace wm_be.Migrations
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222225"),
                             BatchNumber = "Batch004",
-                            ExpiryDate = new DateTime(2024, 7, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             InboundOrderId = new Guid("bbbb4444-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                             ProductId = new Guid("44444444-4444-4444-4444-444444444447"),
                             Quantity = 250,
@@ -413,7 +409,6 @@ namespace wm_be.Migrations
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222226"),
                             BatchNumber = "Batch005",
-                            ExpiryDate = new DateTime(2024, 7, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             InboundOrderId = new Guid("bbbb5555-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                             ProductId = new Guid("44444444-4444-4444-4444-444444444448"),
                             Quantity = 300,
@@ -424,7 +419,6 @@ namespace wm_be.Migrations
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222227"),
                             BatchNumber = "Batch006",
-                            ExpiryDate = new DateTime(2024, 7, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             InboundOrderId = new Guid("bbbb6666-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                             ProductId = new Guid("44444444-4444-4444-4444-444444444449"),
                             Quantity = 120,
@@ -435,7 +429,6 @@ namespace wm_be.Migrations
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222228"),
                             BatchNumber = "Batch007",
-                            ExpiryDate = new DateTime(2024, 7, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             InboundOrderId = new Guid("bbbb7777-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                             ProductId = new Guid("44444444-4444-4444-4444-444444444444"),
                             Quantity = 400,
@@ -446,7 +439,6 @@ namespace wm_be.Migrations
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222229"),
                             BatchNumber = "Batch008",
-                            ExpiryDate = new DateTime(2024, 7, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             InboundOrderId = new Guid("bbbb8888-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                             ProductId = new Guid("44444444-4444-4444-4444-444444444445"),
                             Quantity = 500,
@@ -457,7 +449,6 @@ namespace wm_be.Migrations
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222230"),
                             BatchNumber = "Batch009",
-                            ExpiryDate = new DateTime(2024, 7, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             InboundOrderId = new Guid("bbbb9999-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                             ProductId = new Guid("44444444-4444-4444-4444-444444444446"),
                             Quantity = 550,
@@ -468,7 +459,6 @@ namespace wm_be.Migrations
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222231"),
                             BatchNumber = "Batch010",
-                            ExpiryDate = new DateTime(2024, 7, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             InboundOrderId = new Guid("bbbb0000-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                             ProductId = new Guid("44444444-4444-4444-4444-444444444447"),
                             Quantity = 600,
@@ -523,7 +513,7 @@ namespace wm_be.Migrations
                             Code = "IT001",
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CreatedByID = new Guid("00000001-0001-0000-0000-000000000001"),
-                            Note = "Chuyển hàng từ kho A đến kho B",
+                            Note = "Chuyển lô tai nghe từ Kho Linh kiện sang Kho Sản phẩm hoàn thiện",
                             Status = 0,
                             TransferDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
@@ -631,9 +621,9 @@ namespace wm_be.Migrations
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CreatedById = new Guid("00000001-0001-0000-0000-000000000001"),
                             CustomerId = new Guid("33333333-3333-3333-3333-333333333340"),
-                            Note = "Giao hàng cho khách H",
+                            Note = "Giao lô iPhone cho Thế Giới Di Động",
                             ShippedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ShippingAddress = "Hải Phòng",
+                            ShippingAddress = "123 Nguyễn Huệ, TP.HCM",
                             Status = 0,
                             TotalAmount = 5000.0,
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
@@ -742,10 +732,9 @@ namespace wm_be.Migrations
                             BatchTracking = true,
                             CategoryId = new Guid("11111111-1111-1111-1111-111111111111"),
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Description = "Mô tả sản phẩm A",
-                            ExpiryDate = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "Sản phẩm A",
-                            SKU = "P001",
+                            Description = "Điện thoại Apple iPhone 14 Pro 128GB",
+                            Name = "iPhone 14 Pro",
+                            SKU = "EL001",
                             Unit = "Cái",
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
@@ -756,11 +745,10 @@ namespace wm_be.Migrations
                             BatchTracking = false,
                             CategoryId = new Guid("11111111-1111-1111-1111-111111111112"),
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Description = "Mô tả sản phẩm B",
-                            ExpiryDate = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "Sản phẩm B",
-                            SKU = "P002",
-                            Unit = "Hộp",
+                            Description = "Laptop Dell XPS 13 i7 16GB",
+                            Name = "Laptop Dell XPS 13",
+                            SKU = "EL002",
+                            Unit = "Cái",
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
@@ -770,10 +758,9 @@ namespace wm_be.Migrations
                             BatchTracking = true,
                             CategoryId = new Guid("11111111-1111-1111-1111-111111111111"),
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Description = "Mô tả sản phẩm C",
-                            ExpiryDate = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "Sản phẩm C",
-                            SKU = "P003",
+                            Description = "Điện thoại Samsung Galaxy S23 256GB",
+                            Name = "Samsung Galaxy S23",
+                            SKU = "EL003",
                             Unit = "Cái",
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
@@ -784,11 +771,10 @@ namespace wm_be.Migrations
                             BatchTracking = false,
                             CategoryId = new Guid("11111111-1111-1111-1111-111111111112"),
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Description = "Mô tả sản phẩm D",
-                            ExpiryDate = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "Sản phẩm D",
-                            SKU = "P004",
-                            Unit = "Hộp",
+                            Description = "Tai nghe không dây Sony WH-1000XM5",
+                            Name = "Tai nghe Sony WH-1000XM5",
+                            SKU = "EL004",
+                            Unit = "Cái",
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
@@ -798,10 +784,9 @@ namespace wm_be.Migrations
                             BatchTracking = true,
                             CategoryId = new Guid("11111111-1111-1111-1111-111111111111"),
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Description = "Mô tả sản phẩm E",
-                            ExpiryDate = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "Sản phẩm E",
-                            SKU = "P005",
+                            Description = "Điện thoại Oppo Find X5 Pro 256GB",
+                            Name = "Oppo Find X5 Pro",
+                            SKU = "EL005",
                             Unit = "Cái",
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
@@ -812,11 +797,10 @@ namespace wm_be.Migrations
                             BatchTracking = false,
                             CategoryId = new Guid("11111111-1111-1111-1111-111111111112"),
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Description = "Mô tả sản phẩm F",
-                            ExpiryDate = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "Sản phẩm F",
-                            SKU = "P006",
-                            Unit = "Hộp",
+                            Description = "Bàn phím không dây Logitech MX Keys",
+                            Name = "Bàn phím Logitech MX Keys",
+                            SKU = "EL006",
+                            Unit = "Cái",
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         });
                 });
@@ -930,7 +914,7 @@ namespace wm_be.Migrations
                         {
                             Id = new Guid("99999999-9999-9999-9999-999999999999"),
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Description = "Quản trị hệ thống",
+                            Description = "Quản trị hệ thống kho điện tử",
                             Name = "Admin",
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
@@ -938,7 +922,7 @@ namespace wm_be.Migrations
                         {
                             Id = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Description = "Quản lý kho",
+                            Description = "Quản lý kho hàng điện tử",
                             Name = "Manager",
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         });
@@ -1000,12 +984,12 @@ namespace wm_be.Migrations
                         new
                         {
                             Id = new Guid("44444444-4444-4444-4444-444444444450"),
-                            Address = "Hà Nội",
-                            ContactPerson = "Nguyễn Văn A",
+                            Address = "KCN Yên Phong, Bắc Ninh",
+                            ContactPerson = "Trần Văn Hùng",
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "supplierA@mail.com",
+                            Email = "samsungvn@mail.com",
                             IsApproved = true,
-                            Name = "Nhà cung cấp A",
+                            Name = "Công ty TNHH Samsung Việt Nam",
                             Phone = "0902000001",
                             Status = 0,
                             TaxCode = "123456789",
@@ -1068,7 +1052,7 @@ namespace wm_be.Migrations
                             Id = new Guid("00000001-0001-0000-0000-000000000001"),
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "admin@mail.com",
-                            FullName = "Nguyễn Văn A",
+                            FullName = "Lê Minh Tuấn",
                             Password = "hashedPassword1",
                             RoleID = new Guid("99999999-9999-9999-9999-999999999999"),
                             Status = 0,
@@ -1080,7 +1064,7 @@ namespace wm_be.Migrations
                             Id = new Guid("00000001-0001-0000-0000-000000000002"),
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "manager@mail.com",
-                            FullName = "Trần Thị B",
+                            FullName = "Nguyễn Thị Hồng",
                             Password = "hashedPassword2",
                             RoleID = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
                             Status = 0,
@@ -1179,7 +1163,7 @@ namespace wm_be.Migrations
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EndDate = new DateTime(2024, 7, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             IsActive = true,
-                            Note = "Phân công kho A",
+                            Note = "Phân công quản lý Kho Linh kiện",
                             StartDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             UserId = new Guid("00000001-0001-0000-0000-000000000001"),
@@ -1226,8 +1210,8 @@ namespace wm_be.Migrations
                             Id = new Guid("77777777-7777-7777-7777-777777777777"),
                             Capacity = 1000.0,
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Description = "Kho chứa dược phẩm",
-                            Name = "Kho A",
+                            Description = "Kho lưu trữ linh kiện điện tử",
+                            Name = "Kho Linh kiện",
                             Status = 0,
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
@@ -1236,8 +1220,8 @@ namespace wm_be.Migrations
                             Id = new Guid("77777777-7777-7777-7777-777777777778"),
                             Capacity = 1200.0,
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Description = "Kho chứa thực phẩm",
-                            Name = "Kho B",
+                            Description = "Kho lưu trữ sản phẩm điện tử hoàn thiện",
+                            Name = "Kho Sản phẩm hoàn thiện",
                             Status = 0,
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
@@ -1246,8 +1230,8 @@ namespace wm_be.Migrations
                             Id = new Guid("77777777-7777-7777-7777-777777777779"),
                             Capacity = 800.0,
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Description = "Kho chứa dược phẩm",
-                            Name = "Kho C",
+                            Description = "Kho lưu trữ điện thoại thông minh",
+                            Name = "Kho Smartphone",
                             Status = 0,
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
@@ -1256,8 +1240,8 @@ namespace wm_be.Migrations
                             Id = new Guid("77777777-7777-7777-7777-777777777780"),
                             Capacity = 900.0,
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Description = "Kho chứa thực phẩm",
-                            Name = "Kho D",
+                            Description = "Kho lưu trữ phụ kiện điện tử",
+                            Name = "Kho Phụ kiện",
                             Status = 0,
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
@@ -1266,8 +1250,8 @@ namespace wm_be.Migrations
                             Id = new Guid("77777777-7777-7777-7777-777777777781"),
                             Capacity = 1100.0,
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Description = "Kho chứa dược phẩm",
-                            Name = "Kho E",
+                            Description = "Kho lưu trữ máy tính xách tay",
+                            Name = "Kho Laptop",
                             Status = 0,
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
@@ -1276,8 +1260,8 @@ namespace wm_be.Migrations
                             Id = new Guid("77777777-7777-7777-7777-777777777782"),
                             Capacity = 1300.0,
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Description = "Kho chứa thực phẩm",
-                            Name = "Kho F",
+                            Description = "Kho lưu trữ thiết bị âm thanh",
+                            Name = "Kho Âm thanh",
                             Status = 0,
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
@@ -1286,8 +1270,8 @@ namespace wm_be.Migrations
                             Id = new Guid("77777777-7777-7777-7777-777777777783"),
                             Capacity = 700.0,
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Description = "Kho chứa dược phẩm",
-                            Name = "Kho G",
+                            Description = "Kho dự phòng cho sản phẩm điện tử",
+                            Name = "Kho Dự phòng A",
                             Status = 0,
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
@@ -1296,8 +1280,8 @@ namespace wm_be.Migrations
                             Id = new Guid("77777777-7777-7777-7777-777777777784"),
                             Capacity = 950.0,
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Description = "Kho chứa thực phẩm",
-                            Name = "Kho H",
+                            Description = "Kho dự phòng cho phụ kiện điện tử",
+                            Name = "Kho Dự phòng B",
                             Status = 0,
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
@@ -1306,8 +1290,8 @@ namespace wm_be.Migrations
                             Id = new Guid("77777777-7777-7777-7777-777777777785"),
                             Capacity = 1000.0,
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Description = "Kho chứa dược phẩm",
-                            Name = "Kho I",
+                            Description = "Kho lưu trữ hàng điện tử mới nhập",
+                            Name = "Kho Hàng mới",
                             Status = 0,
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
@@ -1316,8 +1300,8 @@ namespace wm_be.Migrations
                             Id = new Guid("77777777-7777-7777-7777-777777777786"),
                             Capacity = 1200.0,
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Description = "Kho chứa thực phẩm",
-                            Name = "Kho J",
+                            Description = "Kho chuẩn bị hàng điện tử xuất kho",
+                            Name = "Kho Hàng xuất",
                             Status = 0,
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         });
