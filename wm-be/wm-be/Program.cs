@@ -3,6 +3,8 @@ using wm_be.Configurations;
 using wm_be.Databases.Models;
 using wm_be.Services.Interfaces;
 using wm_be.Services.Implementations;
+using wm_be.Repositories.Implementations;
+using wm_be.Repositories.Interfaces;
 
 namespace wm_be
 {
@@ -19,6 +21,12 @@ namespace wm_be
             builder.Services.AddDbContext<WarehouseManagementDbContext>(options =>
                 options.UseSqlServer(builder.Configuration.GetConnectionString("MyCnn"))
             );
+
+            // Add DI Service & Repository
+
+            //Category
+            builder.Services.AddScoped<ICategoriesService, CategoriesService>();
+            builder.Services.AddScoped<ICategoriesRepository, CategoriesRepository>();
 
 
             // ─── Swagger / JWT / AutoMapper ───────────────────────────────────────
@@ -45,6 +53,9 @@ namespace wm_be
                 options.AddPolicy("ManagerOnly", policy => policy.RequireRole("Manager"));
                 options.AddPolicy("Staff", policy => policy.RequireRole("Staff", "Manager"));
             });
+
+            // Mapper: Dùng để map giữa DTO - Entity
+            builder.Services.AddAutoMapper(typeof(Program));
 
             // Build App
             var app = builder.Build();
