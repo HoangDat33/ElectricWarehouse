@@ -12,14 +12,10 @@ namespace wm_be.Databases.Models
         [Key]
         public Guid Id { get; set; } = Guid.NewGuid();
         public string Name { get; set; }
-        public string Reason { get; set; }
-        public bool IsApproved { get; set; }
-        public RecordStatus Status { get; set; }
-        public Guid CreatedById { get; set; }
-        public Guid UpdatedById { get; set; }
+        public Guid? ParentId { get; set; } // Mã danh mục cha, nếu có
+        public string Description { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.Now;
         public DateTime UpdatedAt { get; set; } = DateTime.Now;
-        public DateTime? DeletedAt { get; set; } // nullable
     }
 
 }

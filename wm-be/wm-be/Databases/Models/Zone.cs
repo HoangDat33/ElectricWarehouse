@@ -10,16 +10,9 @@ namespace wm_be.Databases.Models
     {
         [Key]
         public Guid Id { get; set; } = Guid.NewGuid();
-
-        public Guid WarehouseId { get; set; }
-        [ForeignKey("WarehouseId")]
-        public Warehouse Warehouse { get; set; }
-
         public string Name { get; set; }
-        public double TempMin { get; set; }
-        public double TempMax { get; set; }
-        public double TotalCapacity { get; set; }
-        public double CurrentCapacity { get; set; }
+        public string Description { get; set; }
+        public double Capacity { get; set; }
         public RecordStatus Status { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.Now;
         public DateTime UpdatedAt { get; set; } = DateTime.Now;

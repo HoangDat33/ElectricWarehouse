@@ -1,7 +1,9 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace wm_be.Databases.Models
 {
+    [Table("InboundOrderItems")]
     public class InboundOrderItem
     {
 
@@ -10,12 +12,14 @@ namespace wm_be.Databases.Models
         public Guid Id { get; set; } = Guid.NewGuid();
 
         public Guid InboundOrderId { get; set; }
+        [ForeignKey("InboundOrderId")]
+        public InboundOrder InboundOrder { get; set; }
         public Guid ProductId { get; set; }
-        public DateTime ExpiredDate { get; set; }
+        public Guid ZoneId { get; set; }
         public int Quantity { get; set; }
+        public decimal UnitPrice { get; set; } // Giá đơn vị của sản phẩm
+        public string BatchNumber { get; set; } // Lô hàng (nếu có)
+        public DateTime? ExpiryDate { get; set; } // Ngày hết hạn, nullable nếu không có hạn dùng
 
-        public DateTime CreatedAt { get; set; } = DateTime.Now;
-        public DateTime UpdatedAt { get; set; } = DateTime.Now;
-        public DateTime? DeletedAt { get; set; } // nullable
     }
 }

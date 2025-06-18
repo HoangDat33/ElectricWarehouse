@@ -11,12 +11,10 @@ namespace wm_be.Databases.Models
     {
         [Key]
         public Guid Id { get; set; } = Guid.NewGuid();
-
         public string Name { get; set; }
+        public string Email { get; set; }
         public string Phone { get; set; }
         public string Address { get; set; }
-        public bool IsApproved { get; set; }
-        public RecordStatus Status { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.Now;
         public DateTime UpdatedAt { get; set; } = DateTime.Now;
         public DateTime? DeletedAt { get; set; } // nullable

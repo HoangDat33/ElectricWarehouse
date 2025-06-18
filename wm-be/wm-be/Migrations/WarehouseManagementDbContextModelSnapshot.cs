@@ -31,31 +31,19 @@ namespace wm_be.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<Guid>("CreatedById")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTime?>("DeletedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<bool>("IsApproved")
-                        .HasColumnType("bit");
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Reason")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("Status")
-                        .HasColumnType("int");
+                    b.Property<Guid?>("ParentId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime2");
-
-                    b.Property<Guid>("UpdatedById")
-                        .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
 
@@ -64,123 +52,19 @@ namespace wm_be.Migrations
                     b.HasData(
                         new
                         {
-                            Id = new Guid("000007d1-0001-0000-0000-000000000000"),
+                            Id = new Guid("11111111-1111-1111-1111-111111111111"),
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedById = new Guid("00000001-0001-0000-0000-000000000000"),
-                            IsApproved = true,
-                            Name = "Category 1",
-                            Reason = "Test reason 1",
-                            Status = 0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UpdatedById = new Guid("00000001-0001-0000-0000-000000000000")
+                            Description = "Danh mục thiết bị điện thoại",
+                            Name = "Điện thoại di động",
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
-                            Id = new Guid("000007d1-0002-0000-0000-000000000000"),
+                            Id = new Guid("11111111-1111-1111-1111-111111111112"),
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedById = new Guid("00000001-0001-0000-0000-000000000000"),
-                            IsApproved = true,
-                            Name = "Category 2",
-                            Reason = "Test reason 2",
-                            Status = 0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UpdatedById = new Guid("00000001-0001-0000-0000-000000000000")
-                        },
-                        new
-                        {
-                            Id = new Guid("000007d1-0003-0000-0000-000000000000"),
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedById = new Guid("00000001-0001-0000-0000-000000000000"),
-                            IsApproved = true,
-                            Name = "Category 3",
-                            Reason = "Test reason 3",
-                            Status = 0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UpdatedById = new Guid("00000001-0001-0000-0000-000000000000")
-                        },
-                        new
-                        {
-                            Id = new Guid("000007d1-0004-0000-0000-000000000000"),
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedById = new Guid("00000001-0001-0000-0000-000000000000"),
-                            IsApproved = true,
-                            Name = "Category 4",
-                            Reason = "Test reason 4",
-                            Status = 0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UpdatedById = new Guid("00000001-0001-0000-0000-000000000000")
-                        },
-                        new
-                        {
-                            Id = new Guid("000007d1-0005-0000-0000-000000000000"),
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedById = new Guid("00000001-0001-0000-0000-000000000000"),
-                            IsApproved = true,
-                            Name = "Category 5",
-                            Reason = "Test reason 5",
-                            Status = 0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UpdatedById = new Guid("00000001-0001-0000-0000-000000000000")
-                        },
-                        new
-                        {
-                            Id = new Guid("000007d1-0006-0000-0000-000000000000"),
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedById = new Guid("00000001-0001-0000-0000-000000000000"),
-                            IsApproved = true,
-                            Name = "Category 6",
-                            Reason = "Test reason 6",
-                            Status = 0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UpdatedById = new Guid("00000001-0001-0000-0000-000000000000")
-                        },
-                        new
-                        {
-                            Id = new Guid("000007d1-0007-0000-0000-000000000000"),
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedById = new Guid("00000001-0001-0000-0000-000000000000"),
-                            IsApproved = true,
-                            Name = "Category 7",
-                            Reason = "Test reason 7",
-                            Status = 0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UpdatedById = new Guid("00000001-0001-0000-0000-000000000000")
-                        },
-                        new
-                        {
-                            Id = new Guid("000007d1-0008-0000-0000-000000000000"),
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedById = new Guid("00000001-0001-0000-0000-000000000000"),
-                            IsApproved = true,
-                            Name = "Category 8",
-                            Reason = "Test reason 8",
-                            Status = 0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UpdatedById = new Guid("00000001-0001-0000-0000-000000000000")
-                        },
-                        new
-                        {
-                            Id = new Guid("000007d1-0009-0000-0000-000000000000"),
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedById = new Guid("00000001-0001-0000-0000-000000000000"),
-                            IsApproved = true,
-                            Name = "Category 9",
-                            Reason = "Test reason 9",
-                            Status = 0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UpdatedById = new Guid("00000001-0001-0000-0000-000000000000")
-                        },
-                        new
-                        {
-                            Id = new Guid("000007d1-000a-0000-0000-000000000000"),
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedById = new Guid("00000001-0001-0000-0000-000000000000"),
-                            IsApproved = true,
-                            Name = "Category 10",
-                            Reason = "Test reason 10",
-                            Status = 0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UpdatedById = new Guid("00000001-0001-0000-0000-000000000000")
+                            Description = "Danh mục máy tính và linh kiện",
+                            Name = "Máy tính & Phụ kiện",
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         });
                 });
 
@@ -200,8 +84,9 @@ namespace wm_be.Migrations
                     b.Property<DateTime?>("DeletedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<bool>("IsApproved")
-                        .HasColumnType("bit");
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -210,9 +95,6 @@ namespace wm_be.Migrations
                     b.Property<string>("Phone")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("Status")
-                        .HasColumnType("int");
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime2");
@@ -224,141 +106,34 @@ namespace wm_be.Migrations
                     b.HasData(
                         new
                         {
-                            Id = new Guid("00001389-0001-0000-0000-000000000000"),
-                            Address = "Địa chỉ Customer 1",
+                            Id = new Guid("33333333-3333-3333-3333-333333333340"),
+                            Address = "123 Nguyễn Huệ, TP.HCM",
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            Name = "Customer 1",
-                            Phone = "0920000001",
-                            Status = 0,
+                            Email = "tgdd@mail.com",
+                            Name = "Cửa hàng Thế Giới Di Động",
+                            Phone = "0901000008",
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
-                            Id = new Guid("00001389-0002-0000-0000-000000000000"),
-                            Address = "Địa chỉ Customer 2",
+                            Id = new Guid("33333333-3333-3333-3333-333333333341"),
+                            Address = "45 Lê Lợi, Hà Nội",
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            Name = "Customer 2",
-                            Phone = "0920000002",
-                            Status = 0,
+                            Email = "fptshop@mail.com",
+                            Name = "Công ty FPT Shop",
+                            Phone = "0901000009",
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
-                            Id = new Guid("00001389-0003-0000-0000-000000000000"),
-                            Address = "Địa chỉ Customer 3",
+                            Id = new Guid("33333333-3333-3333-3333-333333333342"),
+                            Address = "78 Trần Phú, Đà Nẵng",
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            Name = "Customer 3",
-                            Phone = "0920000003",
-                            Status = 0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = new Guid("00001389-0004-0000-0000-000000000000"),
-                            Address = "Địa chỉ Customer 4",
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            Name = "Customer 4",
-                            Phone = "0920000004",
-                            Status = 0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = new Guid("00001389-0005-0000-0000-000000000000"),
-                            Address = "Địa chỉ Customer 5",
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            Name = "Customer 5",
-                            Phone = "0920000005",
-                            Status = 0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = new Guid("00001389-0006-0000-0000-000000000000"),
-                            Address = "Địa chỉ Customer 6",
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            Name = "Customer 6",
-                            Phone = "0920000006",
-                            Status = 0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = new Guid("00001389-0007-0000-0000-000000000000"),
-                            Address = "Địa chỉ Customer 7",
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            Name = "Customer 7",
-                            Phone = "0920000007",
-                            Status = 0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = new Guid("00001389-0008-0000-0000-000000000000"),
-                            Address = "Địa chỉ Customer 8",
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            Name = "Customer 8",
-                            Phone = "0920000008",
-                            Status = 0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = new Guid("00001389-0009-0000-0000-000000000000"),
-                            Address = "Địa chỉ Customer 9",
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            Name = "Customer 9",
-                            Phone = "0920000009",
-                            Status = 0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = new Guid("00001389-000a-0000-0000-000000000000"),
-                            Address = "Địa chỉ Customer 10",
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsApproved = true,
-                            Name = "Customer 10",
-                            Phone = "0920000010",
-                            Status = 0,
+                            Email = "cellphones@mail.com",
+                            Name = "Cửa hàng CellphoneS",
+                            Phone = "0901000010",
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         });
-                });
-
-            modelBuilder.Entity("wm_be.Databases.Models.ExpiredItemHistory", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<DateTime?>("DeletedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("Note")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<Guid>("ZoneItemId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("ExpiredItemHistories");
                 });
 
             modelBuilder.Entity("wm_be.Databases.Models.InboundOrder", b =>
@@ -367,31 +142,189 @@ namespace wm_be.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<DateTime?>("ApprovedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("ApprovedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
                     b.Property<Guid>("CreatedById")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateTime?>("DeletedAt")
+                    b.Property<DateTime>("ExpectedDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("Signed")
+                    b.Property<string>("Note")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("ReceivedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
 
                     b.Property<Guid>("SupplierId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<double>("TotalAmount")
+                        .HasColumnType("float");
+
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime2");
-
-                    b.Property<Guid>("ZoneId")
-                        .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
 
                     b.ToTable("InboundOrders");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("bbbb1111-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            Code = "IN001",
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedById = new Guid("00000001-0001-0000-0000-000000000001"),
+                            ExpectedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Note = "Nhập lô điện thoại từ Samsung",
+                            ReceivedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 0,
+                            SupplierId = new Guid("44444444-4444-4444-4444-444444444450"),
+                            TotalAmount = 1234567.0,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = new Guid("bbbb2222-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            Code = "IN002",
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedById = new Guid("00000001-0001-0000-0000-000000000001"),
+                            ExpectedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Note = "Nhập lô laptop từ Dell",
+                            ReceivedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 0,
+                            SupplierId = new Guid("44444444-4444-4444-4444-444444444450"),
+                            TotalAmount = 2469134.0,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = new Guid("bbbb3333-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            Code = "IN003",
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedById = new Guid("00000001-0001-0000-0000-000000000001"),
+                            ExpectedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Note = "Nhập lô tai nghe từ Sony",
+                            ReceivedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 0,
+                            SupplierId = new Guid("44444444-4444-4444-4444-444444444450"),
+                            TotalAmount = 3703701.0,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = new Guid("bbbb4444-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            Code = "IN004",
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedById = new Guid("00000001-0001-0000-0000-000000000001"),
+                            ExpectedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Note = "Nhập lô điện thoại từ Oppo",
+                            ReceivedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 0,
+                            SupplierId = new Guid("44444444-4444-4444-4444-444444444450"),
+                            TotalAmount = 4938268.0,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = new Guid("bbbb5555-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            Code = "IN005",
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedById = new Guid("00000001-0001-0000-0000-000000000001"),
+                            ExpectedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Note = "Nhập lô bàn phím từ Logitech",
+                            ReceivedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 0,
+                            SupplierId = new Guid("44444444-4444-4444-4444-444444444450"),
+                            TotalAmount = 6172835.0,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = new Guid("bbbb6666-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            Code = "IN006",
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedById = new Guid("00000001-0001-0000-0000-000000000001"),
+                            ExpectedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Note = "Nhập lô linh kiện từ Samsung",
+                            ReceivedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 0,
+                            SupplierId = new Guid("44444444-4444-4444-4444-444444444450"),
+                            TotalAmount = 7407402.0,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = new Guid("bbbb7777-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            Code = "IN007",
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedById = new Guid("00000001-0001-0000-0000-000000000001"),
+                            ExpectedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Note = "Nhập lô phụ kiện từ Sony",
+                            ReceivedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 0,
+                            SupplierId = new Guid("44444444-4444-4444-4444-444444444450"),
+                            TotalAmount = 8641969.0,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = new Guid("bbbb8888-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            Code = "IN008",
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedById = new Guid("00000001-0001-0000-0000-000000000001"),
+                            ExpectedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Note = "Nhập lô điện thoại từ Apple",
+                            ReceivedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 0,
+                            SupplierId = new Guid("44444444-4444-4444-4444-444444444450"),
+                            TotalAmount = 9876536.0,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = new Guid("bbbb9999-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            Code = "IN009",
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedById = new Guid("00000001-0001-0000-0000-000000000001"),
+                            ExpectedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Note = "Nhập lô laptop từ Dell",
+                            ReceivedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 0,
+                            SupplierId = new Guid("44444444-4444-4444-4444-444444444450"),
+                            TotalAmount = 11111103.0,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = new Guid("bbbb0000-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            Code = "IN010",
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedById = new Guid("00000001-0001-0000-0000-000000000001"),
+                            ExpectedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Note = "Nhập lô phụ kiện từ Logitech",
+                            ReceivedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 0,
+                            SupplierId = new Guid("44444444-4444-4444-4444-444444444450"),
+                            TotalAmount = 12345670.0,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        });
                 });
 
             modelBuilder.Entity("wm_be.Databases.Models.InboundOrderItem", b =>
@@ -400,13 +333,11 @@ namespace wm_be.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
+                    b.Property<string>("BatchNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
-                    b.Property<DateTime?>("DeletedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<DateTime>("ExpiredDate")
+                    b.Property<DateTime?>("ExpiryDate")
                         .HasColumnType("datetime2");
 
                     b.Property<Guid>("InboundOrderId")
@@ -418,14 +349,119 @@ namespace wm_be.Migrations
                     b.Property<int>("Quantity")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("datetime2");
+                    b.Property<decimal>("UnitPrice")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<Guid>("ZoneId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
 
                     b.HasIndex("InboundOrderId");
 
                     b.ToTable("InboundOrderItems");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222222"),
+                            BatchNumber = "Batch001",
+                            InboundOrderId = new Guid("bbbb1111-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            ProductId = new Guid("44444444-4444-4444-4444-444444444444"),
+                            Quantity = 100,
+                            UnitPrice = 12345.67m,
+                            ZoneId = new Guid("77777777-7777-7777-7777-777777777777")
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222223"),
+                            BatchNumber = "Batch002",
+                            InboundOrderId = new Guid("bbbb2222-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            ProductId = new Guid("44444444-4444-4444-4444-444444444445"),
+                            Quantity = 200,
+                            UnitPrice = 12345.67m,
+                            ZoneId = new Guid("77777777-7777-7777-7777-777777777778")
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222224"),
+                            BatchNumber = "Batch003",
+                            InboundOrderId = new Guid("bbbb3333-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            ProductId = new Guid("44444444-4444-4444-4444-444444444446"),
+                            Quantity = 150,
+                            UnitPrice = 12345.67m,
+                            ZoneId = new Guid("77777777-7777-7777-7777-777777777779")
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222225"),
+                            BatchNumber = "Batch004",
+                            InboundOrderId = new Guid("bbbb4444-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            ProductId = new Guid("44444444-4444-4444-4444-444444444447"),
+                            Quantity = 250,
+                            UnitPrice = 12345.67m,
+                            ZoneId = new Guid("77777777-7777-7777-7777-777777777780")
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222226"),
+                            BatchNumber = "Batch005",
+                            InboundOrderId = new Guid("bbbb5555-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            ProductId = new Guid("44444444-4444-4444-4444-444444444448"),
+                            Quantity = 300,
+                            UnitPrice = 12345.67m,
+                            ZoneId = new Guid("77777777-7777-7777-7777-777777777781")
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222227"),
+                            BatchNumber = "Batch006",
+                            InboundOrderId = new Guid("bbbb6666-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            ProductId = new Guid("44444444-4444-4444-4444-444444444449"),
+                            Quantity = 120,
+                            UnitPrice = 12345.67m,
+                            ZoneId = new Guid("77777777-7777-7777-7777-777777777782")
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222228"),
+                            BatchNumber = "Batch007",
+                            InboundOrderId = new Guid("bbbb7777-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            ProductId = new Guid("44444444-4444-4444-4444-444444444444"),
+                            Quantity = 400,
+                            UnitPrice = 12345.67m,
+                            ZoneId = new Guid("77777777-7777-7777-7777-777777777783")
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222229"),
+                            BatchNumber = "Batch008",
+                            InboundOrderId = new Guid("bbbb8888-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            ProductId = new Guid("44444444-4444-4444-4444-444444444445"),
+                            Quantity = 500,
+                            UnitPrice = 12345.67m,
+                            ZoneId = new Guid("77777777-7777-7777-7777-777777777784")
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222230"),
+                            BatchNumber = "Batch009",
+                            InboundOrderId = new Guid("bbbb9999-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            ProductId = new Guid("44444444-4444-4444-4444-444444444446"),
+                            Quantity = 550,
+                            UnitPrice = 12345.67m,
+                            ZoneId = new Guid("77777777-7777-7777-7777-777777777785")
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222231"),
+                            BatchNumber = "Batch010",
+                            InboundOrderId = new Guid("bbbb0000-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            ProductId = new Guid("44444444-4444-4444-4444-444444444447"),
+                            Quantity = 600,
+                            UnitPrice = 12345.67m,
+                            ZoneId = new Guid("77777777-7777-7777-7777-777777777786")
+                        });
                 });
 
             modelBuilder.Entity("wm_be.Databases.Models.InternalTransfer", b =>
@@ -434,156 +470,94 @@ namespace wm_be.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateTime>("CreatedAt")
+                    b.Property<DateTime?>("ApprovedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("Quantity")
-                        .HasColumnType("int");
+                    b.Property<Guid?>("ApprovedBy")
+                        .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("Reason")
+                    b.Property<string>("Code")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<Guid>("ReceiverWarehouseId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("ReceiverZoneId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("SourceWarehouseId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<int>("Status")
-                        .HasColumnType("int");
-
-                    b.Property<Guid>("ZoneItemId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("InternalTransfers");
-                });
-
-            modelBuilder.Entity("wm_be.Databases.Models.Item", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<DateTime?>("DeletedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<DateTime>("ExpiredDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<Guid>("ProductId")
+                    b.Property<Guid>("CreatedByID")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Note")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("Status")
                         .HasColumnType("int");
+
+                    b.Property<DateTime>("TransferDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ProductId");
-
-                    b.ToTable("Items");
+                    b.ToTable("InternalTransfers");
 
                     b.HasData(
                         new
                         {
-                            Id = new Guid("00001b59-0001-0000-0000-000000000000"),
+                            Id = new Guid("66666666-6666-6666-6666-666666666666"),
+                            Code = "IT001",
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ExpiredDate = new DateTime(2024, 7, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ProductId = new Guid("00000fa1-0001-0000-0000-000000000000"),
+                            CreatedByID = new Guid("00000001-0001-0000-0000-000000000001"),
+                            Note = "Chuyển lô tai nghe từ Kho Linh kiện sang Kho Sản phẩm hoàn thiện",
                             Status = 0,
+                            TransferDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
+                        });
+                });
+
+            modelBuilder.Entity("wm_be.Databases.Models.InternalTransferItem", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Batch")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("FormZoneID")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("InternalTransferId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ProductID")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("ToZoneID")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InternalTransferId");
+
+                    b.ToTable("InternalTransferItems");
+
+                    b.HasData(
                         new
                         {
-                            Id = new Guid("00001b59-0002-0000-0000-000000000000"),
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ExpiredDate = new DateTime(2024, 7, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ProductId = new Guid("00000fa1-0002-0000-0000-000000000000"),
-                            Status = 0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = new Guid("00001b59-0003-0000-0000-000000000000"),
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ExpiredDate = new DateTime(2024, 7, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ProductId = new Guid("00000fa1-0003-0000-0000-000000000000"),
-                            Status = 0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = new Guid("00001b59-0004-0000-0000-000000000000"),
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ExpiredDate = new DateTime(2024, 7, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ProductId = new Guid("00000fa1-0004-0000-0000-000000000000"),
-                            Status = 0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = new Guid("00001b59-0005-0000-0000-000000000000"),
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ExpiredDate = new DateTime(2024, 7, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ProductId = new Guid("00000fa1-0005-0000-0000-000000000000"),
-                            Status = 0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = new Guid("00001b59-0006-0000-0000-000000000000"),
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ExpiredDate = new DateTime(2024, 7, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ProductId = new Guid("00000fa1-0006-0000-0000-000000000000"),
-                            Status = 0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = new Guid("00001b59-0007-0000-0000-000000000000"),
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ExpiredDate = new DateTime(2024, 7, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ProductId = new Guid("00000fa1-0007-0000-0000-000000000000"),
-                            Status = 0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = new Guid("00001b59-0008-0000-0000-000000000000"),
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ExpiredDate = new DateTime(2024, 7, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ProductId = new Guid("00000fa1-0008-0000-0000-000000000000"),
-                            Status = 0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = new Guid("00001b59-0009-0000-0000-000000000000"),
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ExpiredDate = new DateTime(2024, 7, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ProductId = new Guid("00000fa1-0009-0000-0000-000000000000"),
-                            Status = 0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = new Guid("00001b59-000a-0000-0000-000000000000"),
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ExpiredDate = new DateTime(2024, 7, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ProductId = new Guid("00000fa1-000a-0000-0000-000000000000"),
-                            Status = 0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                            Id = new Guid("77777777-7777-7777-7777-777777777777"),
+                            Batch = "Batch001",
+                            FormZoneID = new Guid("77777777-7777-7777-7777-777777777777"),
+                            InternalTransferId = new Guid("66666666-6666-6666-6666-666666666666"),
+                            ProductID = new Guid("44444444-4444-4444-4444-444444444444"),
+                            Quantity = 50,
+                            ToZoneID = new Guid("77777777-7777-7777-7777-777777777778")
                         });
                 });
 
@@ -592,6 +566,16 @@ namespace wm_be.Migrations
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("ApprovedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("ApprovedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
@@ -602,15 +586,22 @@ namespace wm_be.Migrations
                     b.Property<Guid>("CustomerId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateTime?>("DeletedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<int>("Quantity")
-                        .HasColumnType("int");
-
-                    b.Property<string>("Signed")
+                    b.Property<string>("Note")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("ShippedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ShippingAddress")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<double>("TotalAmount")
+                        .HasColumnType("float");
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime2");
@@ -618,6 +609,22 @@ namespace wm_be.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("OutboundOrders");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("99999999-9999-9999-9999-999999999999"),
+                            Code = "OUT001",
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedById = new Guid("00000001-0001-0000-0000-000000000001"),
+                            CustomerId = new Guid("33333333-3333-3333-3333-333333333340"),
+                            Note = "Giao lô iPhone cho Thế Giới Di Động",
+                            ShippedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            ShippingAddress = "123 Nguyễn Huệ, TP.HCM",
+                            Status = 0,
+                            TotalAmount = 5000.0,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        });
                 });
 
             modelBuilder.Entity("wm_be.Databases.Models.OutboundOrderItem", b =>
@@ -626,22 +633,23 @@ namespace wm_be.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<DateTime?>("DeletedAt")
-                        .HasColumnType("datetime2");
+                    b.Property<string>("BatchNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<Guid>("OutboundOrderId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ProductId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<int>("Quantity")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("datetime2");
+                    b.Property<decimal>("UnitPrice")
+                        .HasColumnType("decimal(18,2)");
 
-                    b.Property<Guid>("ZoneItemId")
+                    b.Property<Guid>("ZoneId")
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
@@ -649,6 +657,18 @@ namespace wm_be.Migrations
                     b.HasIndex("OutboundOrderId");
 
                     b.ToTable("OutboundOrderItems");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("11111111-1111-1111-1111-111111111111"),
+                            BatchNumber = "Batch001",
+                            OutboundOrderId = new Guid("99999999-9999-9999-9999-999999999999"),
+                            ProductId = new Guid("44444444-4444-4444-4444-444444444444"),
+                            Quantity = 50,
+                            UnitPrice = 700m,
+                            ZoneId = new Guid("77777777-7777-7777-7777-777777777777")
+                        });
                 });
 
             modelBuilder.Entity("wm_be.Databases.Models.Product", b =>
@@ -657,37 +677,43 @@ namespace wm_be.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("Barcode")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("BatchTracking")
+                        .HasColumnType("bit");
+
                     b.Property<Guid>("CategoryId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<Guid>("CreatedById")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<DateTime?>("DeletedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("Image")
+                    b.Property<string>("Description")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("ExpiryDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<double>("TempMax")
-                        .HasColumnType("float");
+                    b.Property<string>("SKU")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
-                    b.Property<double>("TempMin")
-                        .HasColumnType("float");
+                    b.Property<string>("Unit")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime2");
-
-                    b.Property<Guid>("UpdatedById")
-                        .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
 
@@ -698,133 +724,204 @@ namespace wm_be.Migrations
                     b.HasData(
                         new
                         {
-                            Id = new Guid("00000fa1-0001-0000-0000-000000000000"),
-                            CategoryId = new Guid("000007d1-0001-0000-0000-000000000000"),
+                            Id = new Guid("44444444-4444-4444-4444-444444444444"),
+                            Barcode = "123456789",
+                            BatchTracking = true,
+                            CategoryId = new Guid("11111111-1111-1111-1111-111111111111"),
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedById = new Guid("00000001-0001-0000-0000-000000000000"),
-                            Image = "image1.jpg",
-                            Name = "Product 1",
-                            TempMax = 10.0,
-                            TempMin = -10.0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UpdatedById = new Guid("00000001-0001-0000-0000-000000000000")
+                            Description = "Điện thoại Apple iPhone 14 Pro 128GB",
+                            Name = "iPhone 14 Pro",
+                            SKU = "EL001",
+                            Unit = "Cái",
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
-                            Id = new Guid("00000fa1-0002-0000-0000-000000000000"),
-                            CategoryId = new Guid("000007d1-0002-0000-0000-000000000000"),
+                            Id = new Guid("44444444-4444-4444-4444-444444444445"),
+                            Barcode = "987654321",
+                            BatchTracking = false,
+                            CategoryId = new Guid("11111111-1111-1111-1111-111111111112"),
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedById = new Guid("00000001-0001-0000-0000-000000000000"),
-                            Image = "image2.jpg",
-                            Name = "Product 2",
-                            TempMax = 10.0,
-                            TempMin = -10.0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UpdatedById = new Guid("00000001-0001-0000-0000-000000000000")
+                            Description = "Laptop Dell XPS 13 i7 16GB",
+                            Name = "Laptop Dell XPS 13",
+                            SKU = "EL002",
+                            Unit = "Cái",
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
-                            Id = new Guid("00000fa1-0003-0000-0000-000000000000"),
-                            CategoryId = new Guid("000007d1-0003-0000-0000-000000000000"),
+                            Id = new Guid("44444444-4444-4444-4444-444444444446"),
+                            Barcode = "123456780",
+                            BatchTracking = true,
+                            CategoryId = new Guid("11111111-1111-1111-1111-111111111111"),
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedById = new Guid("00000001-0001-0000-0000-000000000000"),
-                            Image = "image3.jpg",
-                            Name = "Product 3",
-                            TempMax = 10.0,
-                            TempMin = -10.0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UpdatedById = new Guid("00000001-0001-0000-0000-000000000000")
+                            Description = "Điện thoại Samsung Galaxy S23 256GB",
+                            Name = "Samsung Galaxy S23",
+                            SKU = "EL003",
+                            Unit = "Cái",
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
-                            Id = new Guid("00000fa1-0004-0000-0000-000000000000"),
-                            CategoryId = new Guid("000007d1-0004-0000-0000-000000000000"),
+                            Id = new Guid("44444444-4444-4444-4444-444444444447"),
+                            Barcode = "987654322",
+                            BatchTracking = false,
+                            CategoryId = new Guid("11111111-1111-1111-1111-111111111112"),
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedById = new Guid("00000001-0001-0000-0000-000000000000"),
-                            Image = "image4.jpg",
-                            Name = "Product 4",
-                            TempMax = 10.0,
-                            TempMin = -10.0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UpdatedById = new Guid("00000001-0001-0000-0000-000000000000")
+                            Description = "Tai nghe không dây Sony WH-1000XM5",
+                            Name = "Tai nghe Sony WH-1000XM5",
+                            SKU = "EL004",
+                            Unit = "Cái",
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
-                            Id = new Guid("00000fa1-0005-0000-0000-000000000000"),
-                            CategoryId = new Guid("000007d1-0005-0000-0000-000000000000"),
+                            Id = new Guid("44444444-4444-4444-4444-444444444448"),
+                            Barcode = "123456781",
+                            BatchTracking = true,
+                            CategoryId = new Guid("11111111-1111-1111-1111-111111111111"),
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedById = new Guid("00000001-0001-0000-0000-000000000000"),
-                            Image = "image5.jpg",
-                            Name = "Product 5",
-                            TempMax = 10.0,
-                            TempMin = -10.0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UpdatedById = new Guid("00000001-0001-0000-0000-000000000000")
+                            Description = "Điện thoại Oppo Find X5 Pro 256GB",
+                            Name = "Oppo Find X5 Pro",
+                            SKU = "EL005",
+                            Unit = "Cái",
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
-                            Id = new Guid("00000fa1-0006-0000-0000-000000000000"),
-                            CategoryId = new Guid("000007d1-0006-0000-0000-000000000000"),
+                            Id = new Guid("44444444-4444-4444-4444-444444444449"),
+                            Barcode = "987654323",
+                            BatchTracking = false,
+                            CategoryId = new Guid("11111111-1111-1111-1111-111111111112"),
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedById = new Guid("00000001-0001-0000-0000-000000000000"),
-                            Image = "image6.jpg",
-                            Name = "Product 6",
-                            TempMax = 10.0,
-                            TempMin = -10.0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UpdatedById = new Guid("00000001-0001-0000-0000-000000000000")
+                            Description = "Bàn phím không dây Logitech MX Keys",
+                            Name = "Bàn phím Logitech MX Keys",
+                            SKU = "EL006",
+                            Unit = "Cái",
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        });
+                });
+
+            modelBuilder.Entity("wm_be.Databases.Models.ProductLocation", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ProductId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdateAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("ZoneId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.HasIndex("ZoneId");
+
+                    b.ToTable("ProductLocations");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("88888888-8888-8888-8888-888888888888"),
+                            ProductId = new Guid("44444444-4444-4444-4444-444444444444"),
+                            Quantity = 100,
+                            UpdateAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            ZoneId = new Guid("77777777-7777-7777-7777-777777777777")
                         },
                         new
                         {
-                            Id = new Guid("00000fa1-0007-0000-0000-000000000000"),
-                            CategoryId = new Guid("000007d1-0007-0000-0000-000000000000"),
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedById = new Guid("00000001-0001-0000-0000-000000000000"),
-                            Image = "image7.jpg",
-                            Name = "Product 7",
-                            TempMax = 10.0,
-                            TempMin = -10.0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UpdatedById = new Guid("00000001-0001-0000-0000-000000000000")
+                            Id = new Guid("88888888-8888-8888-8888-888888888889"),
+                            ProductId = new Guid("44444444-4444-4444-4444-444444444445"),
+                            Quantity = 200,
+                            UpdateAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            ZoneId = new Guid("77777777-7777-7777-7777-777777777778")
                         },
                         new
                         {
-                            Id = new Guid("00000fa1-0008-0000-0000-000000000000"),
-                            CategoryId = new Guid("000007d1-0008-0000-0000-000000000000"),
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedById = new Guid("00000001-0001-0000-0000-000000000000"),
-                            Image = "image8.jpg",
-                            Name = "Product 8",
-                            TempMax = 10.0,
-                            TempMin = -10.0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UpdatedById = new Guid("00000001-0001-0000-0000-000000000000")
+                            Id = new Guid("88888888-8888-8888-8888-888888888890"),
+                            ProductId = new Guid("44444444-4444-4444-4444-444444444446"),
+                            Quantity = 150,
+                            UpdateAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            ZoneId = new Guid("77777777-7777-7777-7777-777777777779")
                         },
                         new
                         {
-                            Id = new Guid("00000fa1-0009-0000-0000-000000000000"),
-                            CategoryId = new Guid("000007d1-0009-0000-0000-000000000000"),
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedById = new Guid("00000001-0001-0000-0000-000000000000"),
-                            Image = "image9.jpg",
-                            Name = "Product 9",
-                            TempMax = 10.0,
-                            TempMin = -10.0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UpdatedById = new Guid("00000001-0001-0000-0000-000000000000")
+                            Id = new Guid("88888888-8888-8888-8888-888888888891"),
+                            ProductId = new Guid("44444444-4444-4444-4444-444444444447"),
+                            Quantity = 250,
+                            UpdateAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            ZoneId = new Guid("77777777-7777-7777-7777-777777777780")
                         },
                         new
                         {
-                            Id = new Guid("00000fa1-000a-0000-0000-000000000000"),
-                            CategoryId = new Guid("000007d1-000a-0000-0000-000000000000"),
+                            Id = new Guid("88888888-8888-8888-8888-888888888892"),
+                            ProductId = new Guid("44444444-4444-4444-4444-444444444448"),
+                            Quantity = 300,
+                            UpdateAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            ZoneId = new Guid("77777777-7777-7777-7777-777777777781")
+                        },
+                        new
+                        {
+                            Id = new Guid("88888888-8888-8888-8888-888888888893"),
+                            ProductId = new Guid("44444444-4444-4444-4444-444444444449"),
+                            Quantity = 120,
+                            UpdateAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            ZoneId = new Guid("77777777-7777-7777-7777-777777777782")
+                        });
+                });
+
+            modelBuilder.Entity("wm_be.Databases.Models.Role", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Roles");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("99999999-9999-9999-9999-999999999999"),
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedById = new Guid("00000001-0001-0000-0000-000000000000"),
-                            Image = "image10.jpg",
-                            Name = "Product 10",
-                            TempMax = 10.0,
-                            TempMin = -10.0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UpdatedById = new Guid("00000001-0001-0000-0000-000000000000")
+                            Description = "Quản trị hệ thống kho điện tử",
+                            Name = "Admin",
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Quản lý kho hàng điện tử",
+                            Name = "Manager",
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         });
                 });
 
@@ -835,6 +932,10 @@ namespace wm_be.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Address")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ContactPerson")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -853,6 +954,9 @@ namespace wm_be.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Note")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Phone")
@@ -876,132 +980,16 @@ namespace wm_be.Migrations
                     b.HasData(
                         new
                         {
-                            Id = new Guid("00000bb9-0001-0000-0000-000000000000"),
-                            Address = "Địa chỉ Supplier 1",
+                            Id = new Guid("44444444-4444-4444-4444-444444444450"),
+                            Address = "KCN Yên Phong, Bắc Ninh",
+                            ContactPerson = "Trần Văn Hùng",
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "supplier1@mail.com",
+                            Email = "samsungvn@mail.com",
                             IsApproved = true,
-                            Name = "Supplier 1",
-                            Phone = "0910000001",
+                            Name = "Công ty TNHH Samsung Việt Nam",
+                            Phone = "0902000001",
                             Status = 0,
-                            TaxCode = "TAX1",
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = new Guid("00000bb9-0002-0000-0000-000000000000"),
-                            Address = "Địa chỉ Supplier 2",
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "supplier2@mail.com",
-                            IsApproved = true,
-                            Name = "Supplier 2",
-                            Phone = "0910000002",
-                            Status = 0,
-                            TaxCode = "TAX2",
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = new Guid("00000bb9-0003-0000-0000-000000000000"),
-                            Address = "Địa chỉ Supplier 3",
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "supplier3@mail.com",
-                            IsApproved = true,
-                            Name = "Supplier 3",
-                            Phone = "0910000003",
-                            Status = 0,
-                            TaxCode = "TAX3",
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = new Guid("00000bb9-0004-0000-0000-000000000000"),
-                            Address = "Địa chỉ Supplier 4",
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "supplier4@mail.com",
-                            IsApproved = true,
-                            Name = "Supplier 4",
-                            Phone = "0910000004",
-                            Status = 0,
-                            TaxCode = "TAX4",
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = new Guid("00000bb9-0005-0000-0000-000000000000"),
-                            Address = "Địa chỉ Supplier 5",
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "supplier5@mail.com",
-                            IsApproved = true,
-                            Name = "Supplier 5",
-                            Phone = "0910000005",
-                            Status = 0,
-                            TaxCode = "TAX5",
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = new Guid("00000bb9-0006-0000-0000-000000000000"),
-                            Address = "Địa chỉ Supplier 6",
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "supplier6@mail.com",
-                            IsApproved = true,
-                            Name = "Supplier 6",
-                            Phone = "0910000006",
-                            Status = 0,
-                            TaxCode = "TAX6",
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = new Guid("00000bb9-0007-0000-0000-000000000000"),
-                            Address = "Địa chỉ Supplier 7",
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "supplier7@mail.com",
-                            IsApproved = true,
-                            Name = "Supplier 7",
-                            Phone = "0910000007",
-                            Status = 0,
-                            TaxCode = "TAX7",
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = new Guid("00000bb9-0008-0000-0000-000000000000"),
-                            Address = "Địa chỉ Supplier 8",
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "supplier8@mail.com",
-                            IsApproved = true,
-                            Name = "Supplier 8",
-                            Phone = "0910000008",
-                            Status = 0,
-                            TaxCode = "TAX8",
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = new Guid("00000bb9-0009-0000-0000-000000000000"),
-                            Address = "Địa chỉ Supplier 9",
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "supplier9@mail.com",
-                            IsApproved = true,
-                            Name = "Supplier 9",
-                            Phone = "0910000009",
-                            Status = 0,
-                            TaxCode = "TAX9",
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = new Guid("00000bb9-000a-0000-0000-000000000000"),
-                            Address = "Địa chỉ Supplier 10",
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "supplier10@mail.com",
-                            IsApproved = true,
-                            Name = "Supplier 10",
-                            Phone = "0910000010",
-                            Status = 0,
-                            TaxCode = "TAX10",
+                            TaxCode = "123456789",
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         });
                 });
@@ -1011,13 +999,6 @@ namespace wm_be.Migrations
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid?>("AssignedWarehouseId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("Avatar")
-                        .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
@@ -1030,11 +1011,7 @@ namespace wm_be.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
-                    b.Property<string>("FirstName")
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<string>("LastName")
+                    b.Property<string>("FullName")
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
@@ -1046,8 +1023,8 @@ namespace wm_be.Migrations
                         .HasMaxLength(10)
                         .HasColumnType("nvarchar(10)");
 
-                    b.Property<int?>("Role")
-                        .HasColumnType("int");
+                    b.Property<Guid?>("RoleID")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<int>("Status")
                         .HasColumnType("int");
@@ -1062,328 +1039,38 @@ namespace wm_be.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("AssignedWarehouseId");
+                    b.HasIndex("RoleID");
 
                     b.ToTable("Users");
 
                     b.HasData(
                         new
                         {
-                            Id = new Guid("00000001-0001-0000-0000-000000000000"),
-                            Avatar = "",
+                            Id = new Guid("00000001-0001-0000-0000-000000000001"),
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "user1@mail.com",
-                            FirstName = "First1",
-                            LastName = "Last1",
-                            Password = "hashed123",
-                            Phone = "0900000001",
-                            Role = 0,
+                            Email = "admin@mail.com",
+                            FullName = "Lê Minh Tuấn",
+                            Password = "hashedPassword1",
+                            RoleID = new Guid("99999999-9999-9999-9999-999999999999"),
                             Status = 0,
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Username = "user1"
+                            Username = "admin"
                         },
                         new
                         {
-                            Id = new Guid("00000001-0002-0000-0000-000000000000"),
-                            Avatar = "",
+                            Id = new Guid("00000001-0001-0000-0000-000000000002"),
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "user2@mail.com",
-                            FirstName = "First2",
-                            LastName = "Last2",
-                            Password = "hashed123",
-                            Phone = "0900000002",
-                            Role = 0,
+                            Email = "manager@mail.com",
+                            FullName = "Nguyễn Thị Hồng",
+                            Password = "hashedPassword2",
+                            RoleID = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
                             Status = 0,
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Username = "user2"
-                        },
-                        new
-                        {
-                            Id = new Guid("00000001-0003-0000-0000-000000000000"),
-                            Avatar = "",
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "user3@mail.com",
-                            FirstName = "First3",
-                            LastName = "Last3",
-                            Password = "hashed123",
-                            Phone = "0900000003",
-                            Role = 0,
-                            Status = 0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Username = "user3"
-                        },
-                        new
-                        {
-                            Id = new Guid("00000001-0004-0000-0000-000000000000"),
-                            Avatar = "",
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "user4@mail.com",
-                            FirstName = "First4",
-                            LastName = "Last4",
-                            Password = "hashed123",
-                            Phone = "0900000004",
-                            Role = 0,
-                            Status = 0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Username = "user4"
-                        },
-                        new
-                        {
-                            Id = new Guid("00000001-0005-0000-0000-000000000000"),
-                            Avatar = "",
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "user5@mail.com",
-                            FirstName = "First5",
-                            LastName = "Last5",
-                            Password = "hashed123",
-                            Phone = "0900000005",
-                            Role = 0,
-                            Status = 0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Username = "user5"
-                        },
-                        new
-                        {
-                            Id = new Guid("00000001-0006-0000-0000-000000000000"),
-                            Avatar = "",
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "user6@mail.com",
-                            FirstName = "First6",
-                            LastName = "Last6",
-                            Password = "hashed123",
-                            Phone = "0900000006",
-                            Role = 0,
-                            Status = 0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Username = "user6"
-                        },
-                        new
-                        {
-                            Id = new Guid("00000001-0007-0000-0000-000000000000"),
-                            Avatar = "",
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "user7@mail.com",
-                            FirstName = "First7",
-                            LastName = "Last7",
-                            Password = "hashed123",
-                            Phone = "0900000007",
-                            Role = 0,
-                            Status = 0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Username = "user7"
-                        },
-                        new
-                        {
-                            Id = new Guid("00000001-0008-0000-0000-000000000000"),
-                            Avatar = "",
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "user8@mail.com",
-                            FirstName = "First8",
-                            LastName = "Last8",
-                            Password = "hashed123",
-                            Phone = "0900000008",
-                            Role = 0,
-                            Status = 0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Username = "user8"
-                        },
-                        new
-                        {
-                            Id = new Guid("00000001-0009-0000-0000-000000000000"),
-                            Avatar = "",
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "user9@mail.com",
-                            FirstName = "First9",
-                            LastName = "Last9",
-                            Password = "hashed123",
-                            Phone = "0900000009",
-                            Role = 0,
-                            Status = 0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Username = "user9"
-                        },
-                        new
-                        {
-                            Id = new Guid("00000001-000a-0000-0000-000000000000"),
-                            Avatar = "",
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "user10@mail.com",
-                            FirstName = "First10",
-                            LastName = "Last10",
-                            Password = "hashed123",
-                            Phone = "0900000010",
-                            Role = 0,
-                            Status = 0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Username = "user10"
+                            Username = "manager"
                         });
                 });
 
-            modelBuilder.Entity("wm_be.Databases.Models.Warehouse", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("Address")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<double>("CurrentCapacity")
-                        .HasColumnType("float");
-
-                    b.Property<DateTime?>("DeletedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<Guid>("ManageById")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("Status")
-                        .HasColumnType("int");
-
-                    b.Property<double>("TotalCapacity")
-                        .HasColumnType("float");
-
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("ManageById");
-
-                    b.ToTable("Warehouses");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = new Guid("000003e9-0001-0000-0000-000000000000"),
-                            Address = "Địa chỉ kho 1",
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CurrentCapacity = 500.0,
-                            ManageById = new Guid("00000001-0001-0000-0000-000000000000"),
-                            Name = "Kho 1",
-                            Status = 0,
-                            TotalCapacity = 1000.0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = new Guid("000003e9-0002-0000-0000-000000000000"),
-                            Address = "Địa chỉ kho 2",
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CurrentCapacity = 500.0,
-                            ManageById = new Guid("00000001-0002-0000-0000-000000000000"),
-                            Name = "Kho 2",
-                            Status = 0,
-                            TotalCapacity = 1000.0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = new Guid("000003e9-0003-0000-0000-000000000000"),
-                            Address = "Địa chỉ kho 3",
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CurrentCapacity = 500.0,
-                            ManageById = new Guid("00000001-0003-0000-0000-000000000000"),
-                            Name = "Kho 3",
-                            Status = 0,
-                            TotalCapacity = 1000.0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = new Guid("000003e9-0004-0000-0000-000000000000"),
-                            Address = "Địa chỉ kho 4",
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CurrentCapacity = 500.0,
-                            ManageById = new Guid("00000001-0004-0000-0000-000000000000"),
-                            Name = "Kho 4",
-                            Status = 0,
-                            TotalCapacity = 1000.0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = new Guid("000003e9-0005-0000-0000-000000000000"),
-                            Address = "Địa chỉ kho 5",
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CurrentCapacity = 500.0,
-                            ManageById = new Guid("00000001-0005-0000-0000-000000000000"),
-                            Name = "Kho 5",
-                            Status = 0,
-                            TotalCapacity = 1000.0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = new Guid("000003e9-0006-0000-0000-000000000000"),
-                            Address = "Địa chỉ kho 6",
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CurrentCapacity = 500.0,
-                            ManageById = new Guid("00000001-0006-0000-0000-000000000000"),
-                            Name = "Kho 6",
-                            Status = 0,
-                            TotalCapacity = 1000.0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = new Guid("000003e9-0007-0000-0000-000000000000"),
-                            Address = "Địa chỉ kho 7",
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CurrentCapacity = 500.0,
-                            ManageById = new Guid("00000001-0007-0000-0000-000000000000"),
-                            Name = "Kho 7",
-                            Status = 0,
-                            TotalCapacity = 1000.0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = new Guid("000003e9-0008-0000-0000-000000000000"),
-                            Address = "Địa chỉ kho 8",
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CurrentCapacity = 500.0,
-                            ManageById = new Guid("00000001-0008-0000-0000-000000000000"),
-                            Name = "Kho 8",
-                            Status = 0,
-                            TotalCapacity = 1000.0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = new Guid("000003e9-0009-0000-0000-000000000000"),
-                            Address = "Địa chỉ kho 9",
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CurrentCapacity = 500.0,
-                            ManageById = new Guid("00000001-0009-0000-0000-000000000000"),
-                            Name = "Kho 9",
-                            Status = 0,
-                            TotalCapacity = 1000.0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        },
-                        new
-                        {
-                            Id = new Guid("000003e9-000a-0000-0000-000000000000"),
-                            Address = "Địa chỉ kho 10",
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CurrentCapacity = 500.0,
-                            ManageById = new Guid("00000001-000a-0000-0000-000000000000"),
-                            Name = "Kho 10",
-                            Status = 0,
-                            TotalCapacity = 1000.0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                        });
-                });
-
-            modelBuilder.Entity("wm_be.Databases.Models.Zone", b =>
+            modelBuilder.Entity("wm_be.Databases.Models.UserRole", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -1392,405 +1079,354 @@ namespace wm_be.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<double>("CurrentCapacity")
-                        .HasColumnType("float");
-
                     b.Property<DateTime?>("DeletedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("Status")
-                        .HasColumnType("int");
-
-                    b.Property<double>("TempMax")
-                        .HasColumnType("float");
-
-                    b.Property<double>("TempMin")
-                        .HasColumnType("float");
-
-                    b.Property<double>("TotalCapacity")
-                        .HasColumnType("float");
+                    b.Property<Guid>("RoleId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<Guid>("WarehouseId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid?>("WarehouseId1")
+                    b.Property<Guid>("UserId")
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("WarehouseId");
+                    b.HasIndex("RoleId");
 
-                    b.HasIndex("WarehouseId1");
+                    b.HasIndex("UserId");
 
-                    b.ToTable("Zones");
+                    b.ToTable("UserRoles");
 
                     b.HasData(
                         new
                         {
-                            Id = new Guid("00001771-0001-0000-0000-000000000000"),
+                            Id = new Guid("55555555-5555-5555-5555-555555555555"),
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CurrentCapacity = 250.0,
-                            Name = "Zone 1",
-                            Status = 0,
-                            TempMax = 10.0,
-                            TempMin = -10.0,
-                            TotalCapacity = 500.0,
+                            RoleId = new Guid("99999999-9999-9999-9999-999999999999"),
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            WarehouseId = new Guid("000003e9-0001-0000-0000-000000000000")
-                        },
-                        new
-                        {
-                            Id = new Guid("00001771-0002-0000-0000-000000000000"),
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CurrentCapacity = 250.0,
-                            Name = "Zone 2",
-                            Status = 0,
-                            TempMax = 10.0,
-                            TempMin = -10.0,
-                            TotalCapacity = 500.0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            WarehouseId = new Guid("000003e9-0002-0000-0000-000000000000")
-                        },
-                        new
-                        {
-                            Id = new Guid("00001771-0003-0000-0000-000000000000"),
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CurrentCapacity = 250.0,
-                            Name = "Zone 3",
-                            Status = 0,
-                            TempMax = 10.0,
-                            TempMin = -10.0,
-                            TotalCapacity = 500.0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            WarehouseId = new Guid("000003e9-0003-0000-0000-000000000000")
-                        },
-                        new
-                        {
-                            Id = new Guid("00001771-0004-0000-0000-000000000000"),
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CurrentCapacity = 250.0,
-                            Name = "Zone 4",
-                            Status = 0,
-                            TempMax = 10.0,
-                            TempMin = -10.0,
-                            TotalCapacity = 500.0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            WarehouseId = new Guid("000003e9-0004-0000-0000-000000000000")
-                        },
-                        new
-                        {
-                            Id = new Guid("00001771-0005-0000-0000-000000000000"),
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CurrentCapacity = 250.0,
-                            Name = "Zone 5",
-                            Status = 0,
-                            TempMax = 10.0,
-                            TempMin = -10.0,
-                            TotalCapacity = 500.0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            WarehouseId = new Guid("000003e9-0005-0000-0000-000000000000")
-                        },
-                        new
-                        {
-                            Id = new Guid("00001771-0006-0000-0000-000000000000"),
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CurrentCapacity = 250.0,
-                            Name = "Zone 6",
-                            Status = 0,
-                            TempMax = 10.0,
-                            TempMin = -10.0,
-                            TotalCapacity = 500.0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            WarehouseId = new Guid("000003e9-0006-0000-0000-000000000000")
-                        },
-                        new
-                        {
-                            Id = new Guid("00001771-0007-0000-0000-000000000000"),
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CurrentCapacity = 250.0,
-                            Name = "Zone 7",
-                            Status = 0,
-                            TempMax = 10.0,
-                            TempMin = -10.0,
-                            TotalCapacity = 500.0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            WarehouseId = new Guid("000003e9-0007-0000-0000-000000000000")
-                        },
-                        new
-                        {
-                            Id = new Guid("00001771-0008-0000-0000-000000000000"),
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CurrentCapacity = 250.0,
-                            Name = "Zone 8",
-                            Status = 0,
-                            TempMax = 10.0,
-                            TempMin = -10.0,
-                            TotalCapacity = 500.0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            WarehouseId = new Guid("000003e9-0008-0000-0000-000000000000")
-                        },
-                        new
-                        {
-                            Id = new Guid("00001771-0009-0000-0000-000000000000"),
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CurrentCapacity = 250.0,
-                            Name = "Zone 9",
-                            Status = 0,
-                            TempMax = 10.0,
-                            TempMin = -10.0,
-                            TotalCapacity = 500.0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            WarehouseId = new Guid("000003e9-0009-0000-0000-000000000000")
-                        },
-                        new
-                        {
-                            Id = new Guid("00001771-000a-0000-0000-000000000000"),
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CurrentCapacity = 250.0,
-                            Name = "Zone 10",
-                            Status = 0,
-                            TempMax = 10.0,
-                            TempMin = -10.0,
-                            TotalCapacity = 500.0,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            WarehouseId = new Guid("000003e9-000a-0000-0000-000000000000")
+                            UserId = new Guid("00000001-0001-0000-0000-000000000001")
                         });
                 });
 
-            modelBuilder.Entity("wm_be.Databases.Models.ZoneItem", b =>
+            modelBuilder.Entity("wm_be.Databases.Models.UserZoneAssignment", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid>("AssignedById")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<DateTime?>("DeletedAt")
+                    b.Property<DateTime>("EndDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<Guid>("ItemId")
-                        .HasColumnType("uniqueidentifier");
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
 
-                    b.Property<int>("Quantity")
-                        .HasColumnType("int");
+                    b.Property<string>("Note")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("StartDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime2");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("ZoneId")
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ItemId");
+                    b.HasIndex("UserId");
 
                     b.HasIndex("ZoneId");
 
-                    b.ToTable("ZoneItems");
+                    b.ToTable("UserZoneAssignments");
 
                     b.HasData(
                         new
                         {
-                            Id = new Guid("00001f41-0001-0000-0000-000000000000"),
+                            Id = new Guid("66666666-6666-6666-6666-666666666666"),
+                            AssignedById = new Guid("00000001-0001-0000-0000-000000000001"),
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ItemId = new Guid("00001b59-0001-0000-0000-000000000000"),
-                            Quantity = 100,
+                            EndDate = new DateTime(2024, 7, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            Note = "Phân công quản lý Kho Linh kiện",
+                            StartDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ZoneId = new Guid("00001771-0001-0000-0000-000000000000")
+                            UserId = new Guid("00000001-0001-0000-0000-000000000001"),
+                            ZoneId = new Guid("77777777-7777-7777-7777-777777777777")
+                        });
+                });
+
+            modelBuilder.Entity("wm_be.Databases.Models.Zone", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<double>("Capacity")
+                        .HasColumnType("float");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Zones");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("77777777-7777-7777-7777-777777777777"),
+                            Capacity = 1000.0,
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Kho lưu trữ linh kiện điện tử",
+                            Name = "Kho Linh kiện",
+                            Status = 0,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
-                            Id = new Guid("00001f41-0002-0000-0000-000000000000"),
+                            Id = new Guid("77777777-7777-7777-7777-777777777778"),
+                            Capacity = 1200.0,
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ItemId = new Guid("00001b59-0002-0000-0000-000000000000"),
-                            Quantity = 100,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ZoneId = new Guid("00001771-0002-0000-0000-000000000000")
+                            Description = "Kho lưu trữ sản phẩm điện tử hoàn thiện",
+                            Name = "Kho Sản phẩm hoàn thiện",
+                            Status = 0,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
-                            Id = new Guid("00001f41-0003-0000-0000-000000000000"),
+                            Id = new Guid("77777777-7777-7777-7777-777777777779"),
+                            Capacity = 800.0,
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ItemId = new Guid("00001b59-0003-0000-0000-000000000000"),
-                            Quantity = 100,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ZoneId = new Guid("00001771-0003-0000-0000-000000000000")
+                            Description = "Kho lưu trữ điện thoại thông minh",
+                            Name = "Kho Smartphone",
+                            Status = 0,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
-                            Id = new Guid("00001f41-0004-0000-0000-000000000000"),
+                            Id = new Guid("77777777-7777-7777-7777-777777777780"),
+                            Capacity = 900.0,
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ItemId = new Guid("00001b59-0004-0000-0000-000000000000"),
-                            Quantity = 100,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ZoneId = new Guid("00001771-0004-0000-0000-000000000000")
+                            Description = "Kho lưu trữ phụ kiện điện tử",
+                            Name = "Kho Phụ kiện",
+                            Status = 0,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
-                            Id = new Guid("00001f41-0005-0000-0000-000000000000"),
+                            Id = new Guid("77777777-7777-7777-7777-777777777781"),
+                            Capacity = 1100.0,
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ItemId = new Guid("00001b59-0005-0000-0000-000000000000"),
-                            Quantity = 100,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ZoneId = new Guid("00001771-0005-0000-0000-000000000000")
+                            Description = "Kho lưu trữ máy tính xách tay",
+                            Name = "Kho Laptop",
+                            Status = 0,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
-                            Id = new Guid("00001f41-0006-0000-0000-000000000000"),
+                            Id = new Guid("77777777-7777-7777-7777-777777777782"),
+                            Capacity = 1300.0,
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ItemId = new Guid("00001b59-0006-0000-0000-000000000000"),
-                            Quantity = 100,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ZoneId = new Guid("00001771-0006-0000-0000-000000000000")
+                            Description = "Kho lưu trữ thiết bị âm thanh",
+                            Name = "Kho Âm thanh",
+                            Status = 0,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
-                            Id = new Guid("00001f41-0007-0000-0000-000000000000"),
+                            Id = new Guid("77777777-7777-7777-7777-777777777783"),
+                            Capacity = 700.0,
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ItemId = new Guid("00001b59-0007-0000-0000-000000000000"),
-                            Quantity = 100,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ZoneId = new Guid("00001771-0007-0000-0000-000000000000")
+                            Description = "Kho dự phòng cho sản phẩm điện tử",
+                            Name = "Kho Dự phòng A",
+                            Status = 0,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
-                            Id = new Guid("00001f41-0008-0000-0000-000000000000"),
+                            Id = new Guid("77777777-7777-7777-7777-777777777784"),
+                            Capacity = 950.0,
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ItemId = new Guid("00001b59-0008-0000-0000-000000000000"),
-                            Quantity = 100,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ZoneId = new Guid("00001771-0008-0000-0000-000000000000")
+                            Description = "Kho dự phòng cho phụ kiện điện tử",
+                            Name = "Kho Dự phòng B",
+                            Status = 0,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
-                            Id = new Guid("00001f41-0009-0000-0000-000000000000"),
+                            Id = new Guid("77777777-7777-7777-7777-777777777785"),
+                            Capacity = 1000.0,
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ItemId = new Guid("00001b59-0009-0000-0000-000000000000"),
-                            Quantity = 100,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ZoneId = new Guid("00001771-0009-0000-0000-000000000000")
+                            Description = "Kho lưu trữ hàng điện tử mới nhập",
+                            Name = "Kho Hàng mới",
+                            Status = 0,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
-                            Id = new Guid("00001f41-000a-0000-0000-000000000000"),
+                            Id = new Guid("77777777-7777-7777-7777-777777777786"),
+                            Capacity = 1200.0,
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ItemId = new Guid("00001b59-000a-0000-0000-000000000000"),
-                            Quantity = 100,
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ZoneId = new Guid("00001771-000a-0000-0000-000000000000")
+                            Description = "Kho chuẩn bị hàng điện tử xuất kho",
+                            Name = "Kho Hàng xuất",
+                            Status = 0,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         });
                 });
 
             modelBuilder.Entity("wm_be.Databases.Models.InboundOrderItem", b =>
                 {
-                    b.HasOne("wm_be.Databases.Models.InboundOrder", null)
-                        .WithMany("Items")
+                    b.HasOne("wm_be.Databases.Models.InboundOrder", "InboundOrder")
+                        .WithMany("InboundOrderItems")
                         .HasForeignKey("InboundOrderId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("InboundOrder");
                 });
 
-            modelBuilder.Entity("wm_be.Databases.Models.Item", b =>
+            modelBuilder.Entity("wm_be.Databases.Models.InternalTransferItem", b =>
                 {
-                    b.HasOne("wm_be.Databases.Models.Product", null)
-                        .WithMany()
-                        .HasForeignKey("ProductId")
+                    b.HasOne("wm_be.Databases.Models.InternalTransfer", "InternalTransfer")
+                        .WithMany("InternalTransferItems")
+                        .HasForeignKey("InternalTransferId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("InternalTransfer");
                 });
 
             modelBuilder.Entity("wm_be.Databases.Models.OutboundOrderItem", b =>
                 {
-                    b.HasOne("wm_be.Databases.Models.OutboundOrder", null)
-                        .WithMany("Items")
+                    b.HasOne("wm_be.Databases.Models.OutboundOrder", "OutboundOrder")
+                        .WithMany("OutboundOrderItems")
                         .HasForeignKey("OutboundOrderId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("OutboundOrder");
                 });
 
             modelBuilder.Entity("wm_be.Databases.Models.Product", b =>
                 {
-                    b.HasOne("wm_be.Databases.Models.Category", null)
+                    b.HasOne("wm_be.Databases.Models.Category", "Category")
                         .WithMany()
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Category");
+                });
+
+            modelBuilder.Entity("wm_be.Databases.Models.ProductLocation", b =>
+                {
+                    b.HasOne("wm_be.Databases.Models.Product", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("wm_be.Databases.Models.Zone", "Zone")
+                        .WithMany()
+                        .HasForeignKey("ZoneId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+
+                    b.Navigation("Zone");
                 });
 
             modelBuilder.Entity("wm_be.Databases.Models.User", b =>
                 {
-                    b.HasOne("wm_be.Databases.Models.Warehouse", "AssignedWarehouse")
-                        .WithMany("Staffs")
-                        .HasForeignKey("AssignedWarehouseId")
-                        .OnDelete(DeleteBehavior.SetNull);
+                    b.HasOne("wm_be.Databases.Models.Role", "Role")
+                        .WithMany()
+                        .HasForeignKey("RoleID");
 
-                    b.Navigation("AssignedWarehouse");
+                    b.Navigation("Role");
                 });
 
-            modelBuilder.Entity("wm_be.Databases.Models.Warehouse", b =>
+            modelBuilder.Entity("wm_be.Databases.Models.UserRole", b =>
                 {
-                    b.HasOne("wm_be.Databases.Models.User", "Manager")
+                    b.HasOne("wm_be.Databases.Models.Role", "Role")
                         .WithMany()
-                        .HasForeignKey("ManageById")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("Manager");
-                });
-
-            modelBuilder.Entity("wm_be.Databases.Models.Zone", b =>
-                {
-                    b.HasOne("wm_be.Databases.Models.Warehouse", "Warehouse")
-                        .WithMany()
-                        .HasForeignKey("WarehouseId")
+                        .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("wm_be.Databases.Models.Warehouse", null)
-                        .WithMany("Zones")
-                        .HasForeignKey("WarehouseId1");
-
-                    b.Navigation("Warehouse");
-                });
-
-            modelBuilder.Entity("wm_be.Databases.Models.ZoneItem", b =>
-                {
-                    b.HasOne("wm_be.Databases.Models.Item", null)
+                    b.HasOne("wm_be.Databases.Models.User", "User")
                         .WithMany()
-                        .HasForeignKey("ItemId")
+                        .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("wm_be.Databases.Models.Zone", null)
+                    b.Navigation("Role");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("wm_be.Databases.Models.UserZoneAssignment", b =>
+                {
+                    b.HasOne("wm_be.Databases.Models.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("wm_be.Databases.Models.Zone", "Zone")
                         .WithMany()
                         .HasForeignKey("ZoneId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("User");
+
+                    b.Navigation("Zone");
                 });
 
             modelBuilder.Entity("wm_be.Databases.Models.InboundOrder", b =>
                 {
-                    b.Navigation("Items");
+                    b.Navigation("InboundOrderItems");
+                });
+
+            modelBuilder.Entity("wm_be.Databases.Models.InternalTransfer", b =>
+                {
+                    b.Navigation("InternalTransferItems");
                 });
 
             modelBuilder.Entity("wm_be.Databases.Models.OutboundOrder", b =>
                 {
-                    b.Navigation("Items");
-                });
-
-            modelBuilder.Entity("wm_be.Databases.Models.Warehouse", b =>
-                {
-                    b.Navigation("Staffs");
-
-                    b.Navigation("Zones");
+                    b.Navigation("OutboundOrderItems");
                 });
 #pragma warning restore 612, 618
         }
