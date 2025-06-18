@@ -24,7 +24,6 @@ namespace wm_be
             // ─── Swagger / JWT / AutoMapper ───────────────────────────────────────
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddCustomSwagger();
-
             builder.Services.AddJwtAuthentication(builder.Configuration);
 
             // Cors
@@ -37,6 +36,14 @@ namespace wm_be
                         .AllowAnyHeader()
                         .AllowAnyMethod();
                 });
+            });
+
+            // Add Policy
+            builder.Services.AddAuthorization(options =>
+            {
+                options.AddPolicy("AdminOnly", policy => policy.RequireRole("Admin"));
+                options.AddPolicy("ManagerOnly", policy => policy.RequireRole("Manager"));
+                options.AddPolicy("Staff", policy => policy.RequireRole("Staff", "Manager"));
             });
 
             // Build App
