@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 using System.ComponentModel.DataAnnotations;
 using static wm_be.Databases.Models.Enums;
+using System.Text.Json.Serialization;
 
 namespace wm_be.Databases.Models
 {
@@ -20,6 +21,7 @@ namespace wm_be.Databases.Models
         public DateTime? ApprovedAt { get; set; } // Ngày duyệt, nullable nếu chưa duyệt
         public DateTime CreatedAt { get; set; } = DateTime.Now;
         public DateTime UpdatedAt { get; set; } = DateTime.Now;
+        [JsonIgnore]
         public ICollection<InternalTransferItem> InternalTransferItems { get; set; } // Danh sách sản phẩm trong phiếu chuyển nội bộ
     }
 }

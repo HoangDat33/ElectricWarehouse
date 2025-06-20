@@ -3,6 +3,10 @@ using wm_be.Configurations;
 using wm_be.Databases.Models;
 using wm_be.Services.Interfaces;
 using wm_be.Services.Implementations;
+using wm_be.Services.Customers;
+using wm_be.Services.InternalTransferItems;
+using wm_be.Services.InternalTransfers;
+using wm_be.Services.Suppliers;
 
 namespace wm_be
 {
@@ -45,6 +49,11 @@ namespace wm_be
                 options.AddPolicy("ManagerOnly", policy => policy.RequireRole("Manager"));
                 options.AddPolicy("Staff", policy => policy.RequireRole("Staff", "Manager"));
             });
+
+            builder.Services.AddScoped<ICustomerService, CustomerService>();
+            builder.Services.AddScoped<ISupplierService, SupplierService>();
+            builder.Services.AddScoped<IInternalTransferService, InternalTransferService>();
+            builder.Services.AddScoped<IInternalTransferItemService, InternalTransferItemService>();
 
             // Build App
             var app = builder.Build();
