@@ -1,9 +1,11 @@
 ﻿using Microsoft.EntityFrameworkCore;
+
 namespace wm_be.Databases.Models
 {
     public class WarehouseManagementDbContext : DbContext
     {
-        public WarehouseManagementDbContext(DbContextOptions<WarehouseManagementDbContext> options) : base(options) { }
+        public WarehouseManagementDbContext(DbContextOptions<WarehouseManagementDbContext> options)
+            : base(options) { }
 
         // Define DbSets for each entity
         public DbSet<User> Users { get; set; }
@@ -25,63 +27,84 @@ namespace wm_be.Databases.Models
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            // Configure decimal precision for UnitPrice properties
+            modelBuilder
+                .Entity<InboundOrderItem>()
+                .Property(ioi => ioi.UnitPrice)
+                .HasPrecision(18, 2);
+
+            modelBuilder
+                .Entity<OutboundOrderItem>()
+                .Property(ooi => ooi.UnitPrice)
+                .HasPrecision(18, 2);
+
             // Configure relationships and keys here if necessary
 
-            modelBuilder.Entity<Product>()
+            modelBuilder
+                .Entity<Product>()
                 .HasOne(p => p.Category)
                 .WithMany()
                 .HasForeignKey(p => p.CategoryId)
                 .OnDelete(DeleteBehavior.Cascade); // Ensure that deletion of Category removes associated Products
 
-            modelBuilder.Entity<InboundOrderItem>()
+            modelBuilder
+                .Entity<InboundOrderItem>()
                 .HasOne(ioi => ioi.InboundOrder)
                 .WithMany(io => io.InboundOrderItems)
                 .HasForeignKey(ioi => ioi.InboundOrderId)
                 .OnDelete(DeleteBehavior.Cascade); // Cascade delete for inbound order items
 
-            modelBuilder.Entity<OutboundOrderItem>()
+            modelBuilder
+                .Entity<OutboundOrderItem>()
                 .HasOne(oo => oo.OutboundOrder)
                 .WithMany(oo => oo.OutboundOrderItems)
                 .HasForeignKey(oo => oo.OutboundOrderId)
                 .OnDelete(DeleteBehavior.Cascade); // Cascade delete for outbound order items
 
-            modelBuilder.Entity<InternalTransferItem>()
+            modelBuilder
+                .Entity<InternalTransferItem>()
                 .HasOne(iti => iti.InternalTransfer)
                 .WithMany(it => it.InternalTransferItems)
                 .HasForeignKey(iti => iti.InternalTransferId)
                 .OnDelete(DeleteBehavior.Cascade); // Cascade delete for internal transfer items
 
-            modelBuilder.Entity<UserZoneAssignment>()
+            modelBuilder
+                .Entity<UserZoneAssignment>()
                 .HasOne(uz => uz.User)
                 .WithMany()
                 .HasForeignKey(uz => uz.UserId)
                 .OnDelete(DeleteBehavior.Cascade); // Cascade delete for user-zone assignments
 
-            modelBuilder.Entity<UserZoneAssignment>()
+            modelBuilder
+                .Entity<UserZoneAssignment>()
                 .HasOne(uz => uz.Zone)
                 .WithMany()
                 .HasForeignKey(uz => uz.ZoneId)
                 .OnDelete(DeleteBehavior.Cascade); // Cascade delete for zone assignments
 
-            modelBuilder.Entity<UserRole>()
+            modelBuilder
+                .Entity<UserRole>()
                 .HasOne(ur => ur.User)
                 .WithMany()
                 .HasForeignKey(ur => ur.UserId)
                 .OnDelete(DeleteBehavior.Cascade); // Cascade delete for user-role assignments
 
-            modelBuilder.Entity<UserRole>()
+            modelBuilder
+                .Entity<UserRole>()
                 .HasOne(ur => ur.Role)
                 .WithMany()
                 .HasForeignKey(ur => ur.RoleId)
                 .OnDelete(DeleteBehavior.Cascade); // Cascade delete for user-role assignments
 
-            modelBuilder.Entity<ProductLocation>()
+            modelBuilder
+                .Entity<ProductLocation>()
                 .HasOne(pl => pl.Product)
                 .WithMany()
                 .HasForeignKey(pl => pl.ProductId)
                 .OnDelete(DeleteBehavior.Restrict); // Prevent deletion of products that have locations
 
-            modelBuilder.Entity<ProductLocation>()
+            modelBuilder
+                .Entity<ProductLocation>()
                 .HasOne(pl => pl.Zone)
                 .WithMany()
                 .HasForeignKey(pl => pl.ZoneId)

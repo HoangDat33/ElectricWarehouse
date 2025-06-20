@@ -1,0 +1,60 @@
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using wm_be.DTOs.Zone;
+using wm_be.Helpers;
+using wm_be.Services.Interfaces;
+
+namespace wm_be.Controllers
+{
+    [Route("api/zones")]
+    [ApiController]
+    public class ZonesController : BaseController
+    {
+        private readonly IZonesService _zonesService;
+
+        public ZonesController(IZonesService zonesService)
+        {
+            _zonesService = zonesService;
+        }
+
+        [HttpGet]
+        public async Task<ActionResult<ApiResponse<IEnumerable<ZoneDto>>>> GetAllZones()
+        {
+            var result = await _zonesService.GetAllZonesAsync();
+            return ApiResponse<IEnumerable<ZoneDto>>.Ok(result, "Zones retrieved successfully");
+        }
+
+        [HttpGet("{id}")]
+        public async Task<ActionResult<ApiResponse<ZoneDto>>> GetZoneById(Guid id)
+        {
+            var result = await _zonesService.GetZoneByIdAsync(id);
+            return ApiResponse<ZoneDto>.Ok(result, "Zone retrieved successfully");
+        }
+
+        [HttpPost]
+        public async Task<ActionResult<ApiResponse<ZoneDto>>> CreateZone(
+            [FromBody] CreateZoneRequestDto createDto
+        )
+        {
+            var result = await _zonesService.CreateZoneAsync(createDto);
+            return ApiResponse<ZoneDto>.Ok(result, "Zone created successfully");
+        }
+
+        [HttpPut("{id}")]
+        public async Task<ActionResult<ApiResponse<ZoneDto>>> UpdateZone(
+            Guid id,
+            [FromBody] UpdateZoneRequestDto updateDto
+        )
+        {
+            var result = await _zonesService.UpdateZoneAsync(id, updateDto);
+            return ApiResponse<ZoneDto>.Ok(result, "Zone updated successfully");
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<ActionResult<ApiResponse<ZoneDto?>>> DeleteZone(Guid id)
+        {
+            await _zonesService.DeleteZoneAsync(id);
+            return ApiResponse<ZoneDto?>.Ok(null, "Zone deleted successfully");
+        }
+    }
+}

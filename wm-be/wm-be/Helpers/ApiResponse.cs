@@ -10,19 +10,27 @@
 
         public static ApiResponse<T> Ok(T data, string message = "")
         {
-            return new ApiResponse<T> { Success = true, Data = data, Message = message };
+            return new ApiResponse<T>
+            {
+                Success = true,
+                Data = data,
+                Message = message,
+            };
         }
 
-        public static ApiResponse<T> Fail(string message, object? errors = null, int? errorCode = null)
+        public static ApiResponse<T> Fail(
+            string message,
+            object? errors = null,
+            int? errorCode = null
+        )
         {
             return new ApiResponse<T>
             {
                 Success = false,
                 Message = message,
                 Errors = errors,
-                ErrorCode = errorCode
+                ErrorCode = errorCode,
             };
         }
     }
-
 }

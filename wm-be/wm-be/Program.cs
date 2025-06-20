@@ -1,8 +1,11 @@
 using Microsoft.EntityFrameworkCore;
 using wm_be.Configurations;
 using wm_be.Databases.Models;
-using wm_be.Services.Interfaces;
+using wm_be.Middlewares;
+using wm_be.Repositories.Implementations;
+using wm_be.Repositories.Interfaces;
 using wm_be.Services.Implementations;
+using wm_be.Services.Interfaces;
 
 namespace wm_be
 {
@@ -20,21 +23,22 @@ namespace wm_be
                 options.UseSqlServer(builder.Configuration.GetConnectionString("MyCnn"))
             );
 
+            // DI for services and repositories
+            builder.Services.AddScoped<IZonesRepository, ZonesRepository>();
+            builder.Services.AddScoped<IZonesService, ZonesService>();
 
             // ─── Swagger / JWT / AutoMapper ───────────────────────────────────────
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddCustomSwagger();
             builder.Services.AddJwtAuthentication(builder.Configuration);
+            builder.Services.AddAutoMapper(typeof(Program).Assembly);
 
             // Cors
             builder.Services.AddCors(options =>
             {
                 options.AddDefaultPolicy(policy =>
                 {
-                    policy
-                        .AllowAnyOrigin()
-                        .AllowAnyHeader()
-                        .AllowAnyMethod();
+                    policy.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod();
                 });
             });
 
@@ -48,6 +52,9 @@ namespace wm_be
 
             // Build App
             var app = builder.Build();
+
+            // Use Middleware
+            app.UseMiddleware<GlobalExceptionMiddleware>();
 
             // Environment-based Swagger UI
             if (app.Environment.IsDevelopment() || app.Environment.IsStaging())
