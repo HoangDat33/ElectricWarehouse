@@ -10,7 +10,7 @@ namespace wm_be.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class CategoryController : ControllerBase
+    public class CategoryController : BaseController
     {
         private readonly ICategoriesRepository _categoriesRepository;
 
