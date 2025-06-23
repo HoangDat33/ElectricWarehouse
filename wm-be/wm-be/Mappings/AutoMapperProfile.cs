@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using wm_be.Databases.Models;
 using wm_be.DTOs.Category;
+using wm_be.DTOs.Product;
 
 namespace wm_be.Mappings
 {
@@ -10,6 +11,10 @@ namespace wm_be.Mappings
         {
             CreateMap<Category, CategoryDto>();
             CreateMap<CreateCategoryRequestDto, Category>();
+
+            CreateMap<CreateProductRequestDto, Product>();
+            CreateMap<Product, ProductDto>();
+            CreateMap<ProductDto, Product>();
         }
     }
 }
