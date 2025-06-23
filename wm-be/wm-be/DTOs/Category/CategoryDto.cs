@@ -5,8 +5,6 @@ namespace wm_be.DTOs.Category
     public class CategoryDto
     {
         public string Name { get; set; }
-        public string Reason { get; set; }
-        public bool IsApproved { get; set; }
-        public RecordStatus Status { get; set; }
+        public string Description { get; set; }
     }
 }
