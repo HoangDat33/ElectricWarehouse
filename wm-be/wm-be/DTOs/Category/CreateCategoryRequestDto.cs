@@ -5,8 +5,7 @@ namespace wm_be.DTOs.Category
     public class CreateCategoryRequestDto
     {
         public string Name { get; set; }
-        public string Reason { get; set; }
-        public bool IsApproved { get; set; }
-        public RecordStatus Status { get; set; }
+        public Guid? ParentId { get; set; } // Mã danh mục cha, nếu có
+        public string Description { get; set; }
     }
 }
