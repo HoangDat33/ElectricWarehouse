@@ -1,4 +1,7 @@
-﻿namespace wm_be.Helper
+﻿using Microsoft.AspNetCore.Mvc;
+using wm_be.Helpers;
+
+namespace wm_be.Helper
 {
     public class ServiceResult<T>
     {
@@ -12,6 +15,12 @@
 
         public static ServiceResult<T> Fail(string message, object? errors = null) =>
             new() { Success = false, Message = message, Errors = errors };
+
+        public static IActionResult ApiOk<T>(T data, string message = "") =>
+            new OkObjectResult(ApiResponse<T>.Ok(data, message));
+
+        public static IActionResult ApiFail(string message, object? errors = null) =>
+            new BadRequestObjectResult(ApiResponse<string>.Fail(message, errors));
     }
 
 }
