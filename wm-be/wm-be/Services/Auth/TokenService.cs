@@ -3,6 +3,7 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
+using wm_be.Databases.Models;
 using wm_be.Services.Interfaces;
 
 namespace wm_be.Services.Implementations
@@ -16,7 +17,7 @@ namespace wm_be.Services.Implementations
             _config = config;
         }
 
-        public string GenerateAccessToken(Guid userId, string username)
+        public string GenerateAccessToken(Guid userId, string username, string roleName)
         {
             var tokenHandler = new JwtSecurityTokenHandler();
             var key = Encoding.UTF8.GetBytes(_config["Jwt:Key"]);
@@ -25,6 +26,7 @@ namespace wm_be.Services.Implementations
             {
                 new Claim(ClaimTypes.NameIdentifier, userId.ToString()),
                 new Claim(ClaimTypes.Name, username),
+                new Claim(ClaimTypes.Role, roleName),
             };
 
             var tokenDescriptor = new SecurityTokenDescriptor

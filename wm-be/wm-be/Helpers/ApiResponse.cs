@@ -1,4 +1,7 @@
-﻿namespace wm_be.Helpers
+﻿using Microsoft.AspNetCore.Mvc;
+using wm_be.Constants;
+
+namespace wm_be.Helpers
 {
     public class ApiResponse<T>
     {
@@ -6,23 +9,29 @@
         public string Message { get; set; } = string.Empty;
         public T? Data { get; set; }
         public object? Errors { get; set; }
-        public int? ErrorCode { get; set; }
+        public ErrorCode ErrorCode { get; set; }
 
         public static ApiResponse<T> Ok(T data, string message = "")
         {
             return new ApiResponse<T> { Success = true, Data = data, Message = message };
         }
 
-        public static ApiResponse<T> Fail(string message, object? errors = null, int? errorCode = null)
+        public static ApiResponse<T> Fail(string message, object? errors = null, ErrorCode? errorCode = null)
         {
             return new ApiResponse<T>
             {
                 Success = false,
                 Message = message,
                 Errors = errors,
-                ErrorCode = errorCode
+                ErrorCode = (ErrorCode)errorCode
             };
         }
+
+        public static IActionResult ApiOk<T>(T data, string message = "") =>
+            new OkObjectResult(ApiResponse<T>.Ok(data, message));
+
+        public static IActionResult ApiFail(string message, object? errors = null, ErrorCode? code = null) =>
+            new BadRequestObjectResult(ApiResponse<string>.Fail(message, errors, code));
     }
 
 }

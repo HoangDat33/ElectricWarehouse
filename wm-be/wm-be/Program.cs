@@ -24,11 +24,21 @@ namespace wm_be
 
             // Add DI Service & Repository
 
-            //Category
+            // Token
+            builder.Services.AddScoped<ITokenService, TokenService>();
+
+            // User
+            builder.Services.AddScoped<IUserService, UserService>();
+            builder.Services.AddScoped<IUserRepository, UserRepository>();
+
+            // Role
+            builder.Services.AddScoped<IRoleService, RoleService>();
+            builder.Services.AddScoped<IRoleRepository, RoleRepository>();
+            // Category
             builder.Services.AddScoped<ICategoriesService, CategoriesService>();
             builder.Services.AddScoped<ICategoriesRepository, CategoriesRepository>();
 
-            //Product
+            // Product
             builder.Services.AddScoped<IProductService, ProductService>();
             builder.Services.AddScoped<IProductRepository, ProductRepository>();
 

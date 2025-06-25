@@ -19,7 +19,6 @@ namespace wm_be.Databases.Models
         public DbSet<InternalTransfer> InternalTransfers { get; set; }
         public DbSet<InternalTransferItem> InternalTransferItems { get; set; }
         public DbSet<Role> Roles { get; set; }
-        public DbSet<UserRole> UserRoles { get; set; }
         public DbSet<UserZoneAssignment> UserZoneAssignments { get; set; }
         public DbSet<ProductLocation> ProductLocations { get; set; }
 
@@ -62,18 +61,6 @@ namespace wm_be.Databases.Models
                 .WithMany()
                 .HasForeignKey(uz => uz.ZoneId)
                 .OnDelete(DeleteBehavior.Cascade); // Cascade delete for zone assignments
-
-            modelBuilder.Entity<UserRole>()
-                .HasOne(ur => ur.User)
-                .WithMany()
-                .HasForeignKey(ur => ur.UserId)
-                .OnDelete(DeleteBehavior.Cascade); // Cascade delete for user-role assignments
-
-            modelBuilder.Entity<UserRole>()
-                .HasOne(ur => ur.Role)
-                .WithMany()
-                .HasForeignKey(ur => ur.RoleId)
-                .OnDelete(DeleteBehavior.Cascade); // Cascade delete for user-role assignments
 
             modelBuilder.Entity<ProductLocation>()
                 .HasOne(pl => pl.Product)

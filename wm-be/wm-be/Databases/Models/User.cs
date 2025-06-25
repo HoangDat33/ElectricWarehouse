@@ -23,6 +23,7 @@ namespace wm_be.Databases.Models
         public string Password { get; set; }            // Mật khẩu mã hóa
         [MaxLength(50)]
         public string? FullName { get; set; }           // Tên
+        [Required]
         public Guid? RoleID { get; set; }
         [ForeignKey("RoleID")]
         public Role Role { get; set; }
