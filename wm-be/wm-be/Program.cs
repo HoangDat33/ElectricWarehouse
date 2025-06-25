@@ -23,40 +23,47 @@ namespace wm_be
                 options.UseSqlServer(builder.Configuration.GetConnectionString("MyCnn"))
             );
 
-            // DI for services and repositories
+            // ─── DI for Zones ───────────────────────────────────────
             builder.Services.AddScoped<IZonesRepository, ZonesRepository>();
             builder.Services.AddScoped<IZonesService, ZonesService>();
 
-            // ─── Swagger / JWT / AutoMapper ───────────────────────────────────────
+            // ─── DI for Categories ─────────────────────────────────
+            builder.Services.AddScoped<ICategoriesRepository, CategoriesRepository>();
+            builder.Services.AddScoped<ICategoriesService, CategoriesService>();
+
+            // ─── DI for Products ───────────────────────────────────
+            builder.Services.AddScoped<IProductRepository, ProductRepository>();
+            builder.Services.AddScoped<IProductService, ProductService>();
+
+            // ─── Swagger / JWT / AutoMapper ───────────────────────
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddCustomSwagger();
             builder.Services.AddJwtAuthentication(builder.Configuration);
             builder.Services.AddAutoMapper(typeof(Program).Assembly);
 
-            // Cors
+            // ─── CORS ───────────────────────────────────────────────
             builder.Services.AddCors(options =>
             {
                 options.AddDefaultPolicy(policy =>
-                {
-                    policy.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod();
-                });
+                    policy.AllowAnyOrigin()
+                          .AllowAnyHeader()
+                          .AllowAnyMethod());
             });
 
-            // Add Policy
+            // ─── Authorization Policies ────────────────────────────
             builder.Services.AddAuthorization(options =>
             {
-                options.AddPolicy("AdminOnly", policy => policy.RequireRole("Admin"));
+                options.AddPolicy("AdminOnly",   policy => policy.RequireRole("Admin"));
                 options.AddPolicy("ManagerOnly", policy => policy.RequireRole("Manager"));
-                options.AddPolicy("Staff", policy => policy.RequireRole("Staff", "Manager"));
+                options.AddPolicy("Staff",       policy => policy.RequireRole("Staff", "Manager"));
             });
 
-            // Build App
             var app = builder.Build();
 
-            // Use Middleware
+            // Global exception handler
             app.UseMiddleware<GlobalExceptionMiddleware>();
 
-            // Environment-based Swagger UI
+            // Swagger UI in Dev/Staging
             if (app.Environment.IsDevelopment() || app.Environment.IsStaging())
             {
                 app.UseSwagger();
@@ -66,26 +73,21 @@ namespace wm_be
                     c.RoutePrefix = "swagger";
                 });
             }
-            // Use cors
-            app.UseCors();
 
-            // Configure the HTTP request pipeline
+            // CORS, HTTPS, Static files, Routing, Auth
+            app.UseCors();
             if (!app.Environment.IsDevelopment())
             {
                 app.UseExceptionHandler("/Error");
                 app.UseHsts();
             }
-
             app.UseHttpsRedirection();
             app.UseStaticFiles();
-
             app.UseRouting();
-
             app.UseAuthentication();
             app.UseAuthorization();
 
             app.MapControllers();
-
             app.Run();
         }
     }
