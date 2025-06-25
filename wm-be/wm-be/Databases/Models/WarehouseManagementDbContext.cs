@@ -1,11 +1,14 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+using wm_be.Configurations;
 
 namespace wm_be.Databases.Models
 {
     public class WarehouseManagementDbContext : DbContext
     {
         public WarehouseManagementDbContext(DbContextOptions<WarehouseManagementDbContext> options)
-            : base(options) { }
+            : base(options)
+        {
+        }
 
         // Define DbSets for each entity
         public DbSet<User> Users { get; set; }
@@ -27,90 +30,83 @@ namespace wm_be.Databases.Models
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            // Configure decimal precision for UnitPrice properties
-            modelBuilder
-                .Entity<InboundOrderItem>()
+            // Configure decimal precision for OrderItem prices
+            modelBuilder.Entity<InboundOrderItem>()
                 .Property(ioi => ioi.UnitPrice)
                 .HasPrecision(18, 2);
 
-            modelBuilder
-                .Entity<OutboundOrderItem>()
+            modelBuilder.Entity<OutboundOrderItem>()
                 .Property(ooi => ooi.UnitPrice)
                 .HasPrecision(18, 2);
 
-            // Configure relationships and keys here if necessary
-
-            modelBuilder
-                .Entity<Product>()
+            // Product → Category (cascade delete)
+            modelBuilder.Entity<Product>()
                 .HasOne(p => p.Category)
                 .WithMany()
                 .HasForeignKey(p => p.CategoryId)
-                .OnDelete(DeleteBehavior.Cascade); // Ensure that deletion of Category removes associated Products
+                .OnDelete(DeleteBehavior.Cascade);
 
-            modelBuilder
-                .Entity<InboundOrderItem>()
+            // InboundOrder → InboundOrderItems (cascade delete)
+            modelBuilder.Entity<InboundOrderItem>()
                 .HasOne(ioi => ioi.InboundOrder)
                 .WithMany(io => io.InboundOrderItems)
                 .HasForeignKey(ioi => ioi.InboundOrderId)
-                .OnDelete(DeleteBehavior.Cascade); // Cascade delete for inbound order items
+                .OnDelete(DeleteBehavior.Cascade);
 
-            modelBuilder
-                .Entity<OutboundOrderItem>()
-                .HasOne(oo => oo.OutboundOrder)
+            // OutboundOrder → OutboundOrderItems (cascade delete)
+            modelBuilder.Entity<OutboundOrderItem>()
+                .HasOne(ooi => ooi.OutboundOrder)
                 .WithMany(oo => oo.OutboundOrderItems)
-                .HasForeignKey(oo => oo.OutboundOrderId)
-                .OnDelete(DeleteBehavior.Cascade); // Cascade delete for outbound order items
+                .HasForeignKey(ooi => ooi.OutboundOrderId)
+                .OnDelete(DeleteBehavior.Cascade);
 
-            modelBuilder
-                .Entity<InternalTransferItem>()
+            // InternalTransfer → InternalTransferItems (cascade delete)
+            modelBuilder.Entity<InternalTransferItem>()
                 .HasOne(iti => iti.InternalTransfer)
                 .WithMany(it => it.InternalTransferItems)
                 .HasForeignKey(iti => iti.InternalTransferId)
-                .OnDelete(DeleteBehavior.Cascade); // Cascade delete for internal transfer items
+                .OnDelete(DeleteBehavior.Cascade);
 
-            modelBuilder
-                .Entity<UserZoneAssignment>()
+            // UserZoneAssignment relationships (cascade delete)
+            modelBuilder.Entity<UserZoneAssignment>()
                 .HasOne(uz => uz.User)
                 .WithMany()
                 .HasForeignKey(uz => uz.UserId)
-                .OnDelete(DeleteBehavior.Cascade); // Cascade delete for user-zone assignments
+                .OnDelete(DeleteBehavior.Cascade);
 
-            modelBuilder
-                .Entity<UserZoneAssignment>()
+            modelBuilder.Entity<UserZoneAssignment>()
                 .HasOne(uz => uz.Zone)
                 .WithMany()
                 .HasForeignKey(uz => uz.ZoneId)
-                .OnDelete(DeleteBehavior.Cascade); // Cascade delete for zone assignments
+                .OnDelete(DeleteBehavior.Cascade);
 
-            modelBuilder
-                .Entity<UserRole>()
+            // UserRole relationships (cascade delete)
+            modelBuilder.Entity<UserRole>()
                 .HasOne(ur => ur.User)
                 .WithMany()
                 .HasForeignKey(ur => ur.UserId)
-                .OnDelete(DeleteBehavior.Cascade); // Cascade delete for user-role assignments
+                .OnDelete(DeleteBehavior.Cascade);
 
-            modelBuilder
-                .Entity<UserRole>()
+            modelBuilder.Entity<UserRole>()
                 .HasOne(ur => ur.Role)
                 .WithMany()
                 .HasForeignKey(ur => ur.RoleId)
-                .OnDelete(DeleteBehavior.Cascade); // Cascade delete for user-role assignments
+                .OnDelete(DeleteBehavior.Cascade);
 
-            modelBuilder
-                .Entity<ProductLocation>()
+            // ProductLocation relationships (restrict delete)
+            modelBuilder.Entity<ProductLocation>()
                 .HasOne(pl => pl.Product)
                 .WithMany()
                 .HasForeignKey(pl => pl.ProductId)
-                .OnDelete(DeleteBehavior.Restrict); // Prevent deletion of products that have locations
+                .OnDelete(DeleteBehavior.Restrict);
 
-            modelBuilder
-                .Entity<ProductLocation>()
+            modelBuilder.Entity<ProductLocation>()
                 .HasOne(pl => pl.Zone)
                 .WithMany()
                 .HasForeignKey(pl => pl.ZoneId)
-                .OnDelete(DeleteBehavior.Restrict); // Prevent deletion of zones that have products in them
+                .OnDelete(DeleteBehavior.Restrict);
 
-            // Seed data if necessary
+            // Seed initial data
             modelBuilder.Seed();
         }
     }

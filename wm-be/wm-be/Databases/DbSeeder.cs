@@ -123,11 +123,6 @@ namespace wm_be.Databases
                 new ProductLocation { Id = Guid.Parse("88888888-8888-8888-8888-888888888893"), ProductId = Guid.Parse("44444444-4444-4444-4444-444444444449"), ZoneId = Guid.Parse("77777777-7777-7777-7777-777777777782"), Quantity = 120, UpdateAt = baseDate }
             );
 
-            // Seed User Roles
-            modelBuilder.Entity<UserRole>().HasData(
-                new UserRole { Id = Guid.Parse("55555555-5555-5555-5555-555555555555"), UserId = Guid.Parse("00000001-0001-0000-0000-000000000001"), RoleId = Guid.Parse("99999999-9999-9999-9999-999999999999"), CreatedAt = baseDate, UpdatedAt = baseDate }
-            );
-
             // Seed User Zone Assignments
             modelBuilder.Entity<UserZoneAssignment>().HasData(
                 new UserZoneAssignment { Id = Guid.Parse("66666666-6666-6666-6666-666666666666"), UserId = Guid.Parse("00000001-0001-0000-0000-000000000001"), ZoneId = Guid.Parse("77777777-7777-7777-7777-777777777777"), StartDate = baseDate, EndDate = baseDate.AddMonths(6), IsActive = true, Note = "Phân công quản lý Kho Linh kiện", AssignedById = Guid.Parse("00000001-0001-0000-0000-000000000001"), CreatedAt = baseDate, UpdatedAt = baseDate }

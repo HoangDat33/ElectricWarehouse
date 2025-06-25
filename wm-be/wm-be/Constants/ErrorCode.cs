@@ -21,6 +21,8 @@
         PermissionDenied = 2004,
         UserNotFound = 2005,
         EmailAlreadyExists = 2006,
+        ValidationError = 2007,
+        Duplicated = 2008,
 
         // ======= Resource / Business Logic =======
         ResourceNotFound = 3000,
@@ -28,6 +30,7 @@
         OperationNotAllowed = 3002,
         OperationFailed = 3003,
         DependencyFailure = 3004,
+        ExitItemInItem = 3005,
 
         // ======= Database / Storage =======
         DbUpdateFailed = 4000,
@@ -39,7 +42,5 @@
         ExternalServiceError = 5000,
         Timeout = 5001,
         ServiceUnavailable = 5002,
-        PaymentFailed = 5003,
-        FileUploadFailed = 5004
     }
 }

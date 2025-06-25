@@ -19,7 +19,6 @@ namespace wm_be.DTOs.Users
         public string? FirstName { get; set; }
         public string? LastName { get; set; }
         public string? Phone { get; set; }
-        public UserRole? Role { get; set; }
         public UserStatus Status { get; set; }
         [MaxLength(255)]
         public string? Avatar { get; set; }

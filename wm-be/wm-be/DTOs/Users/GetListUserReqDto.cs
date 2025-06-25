@@ -7,7 +7,7 @@
         public string? Search { get; set; }
         public string? SortBy { get; set; } = "CreatedAt";
         public string? SortDirection { get; set; } = "DESC";
-        public int? Role { get; set; }
+        public Guid? Role { get; set; }
         public int? Status { get; set; }
     }
 }

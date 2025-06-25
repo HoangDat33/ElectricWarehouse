@@ -15,7 +15,7 @@ namespace wm_be
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add services to the container.
+            // Add controllers
             builder.Services.AddControllers();
 
             // DI DbContext
@@ -26,6 +26,17 @@ namespace wm_be
             // ─── DI for Zones ───────────────────────────────────────
             builder.Services.AddScoped<IZonesRepository, ZonesRepository>();
             builder.Services.AddScoped<IZonesService, ZonesService>();
+
+            // ─── DI for Token ───────────────────────────────────────
+            builder.Services.AddScoped<ITokenService, TokenService>();
+
+            // ─── DI for Users ───────────────────────────────────────
+            builder.Services.AddScoped<IUserService, UserService>();
+            builder.Services.AddScoped<IUserRepository, UserRepository>();
+
+            // ─── DI for Roles ───────────────────────────────────────
+            builder.Services.AddScoped<IRoleService, RoleService>();
+            builder.Services.AddScoped<IRoleRepository, RoleRepository>();
 
             // ─── DI for Categories ─────────────────────────────────
             builder.Services.AddScoped<ICategoriesRepository, CategoriesRepository>();
@@ -63,7 +74,7 @@ namespace wm_be
             // Global exception handler
             app.UseMiddleware<GlobalExceptionMiddleware>();
 
-            // Swagger UI in Dev/Staging
+            // Swagger UI in Development/Staging
             if (app.Environment.IsDevelopment() || app.Environment.IsStaging())
             {
                 app.UseSwagger();
@@ -86,7 +97,6 @@ namespace wm_be
             app.UseRouting();
             app.UseAuthentication();
             app.UseAuthorization();
-
             app.MapControllers();
             app.Run();
         }
