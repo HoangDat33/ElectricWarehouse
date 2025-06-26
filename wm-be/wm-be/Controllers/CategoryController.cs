@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using wm_be.DTOs.Category;
-using wm_be.Repositories.Interfaces;
+using wm_be.Services.Interfaces;
 using System;
 using System.Threading.Tasks;
 using System.Collections.Generic;
@@ -12,18 +12,18 @@ namespace wm_be.Controllers
     [ApiController]
     public class CategoryController : BaseController
     {
-        private readonly ICategoriesRepository _categoriesRepository;
+        private readonly ICategoriesService _categoriesService;
 
-        public CategoryController(ICategoriesRepository categoriesRepository)
+        public CategoryController(ICategoriesService categoriesService)
         {
-            _categoriesRepository = categoriesRepository;
+            _categoriesService = categoriesService;
         }
 
         [HttpGet]
         [ProducesResponseType(StatusCodes.Status200OK)]
         public async Task<ActionResult<List<CategoryDto>>> GetAll()
         {
-            var categories = await _categoriesRepository.GetAllAsync();
+            var categories = await _categoriesService.GetAllAsync();
             return Ok(categories);
         }
 
@@ -32,7 +32,7 @@ namespace wm_be.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<ActionResult<CategoryDto>> GetById(Guid id)
         {
-            var category = await _categoriesRepository.GetByIdAsync(id);
+            var category = await _categoriesService.GetByIdAsync(id);
             if (category == null)
                 return NotFound();
 
@@ -47,7 +47,7 @@ namespace wm_be.Controllers
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
-            var createdCategory = await _categoriesRepository.CreateAsync(categoryDto);
+            var createdCategory = await _categoriesService.CreateAsync(categoryDto);
             if (createdCategory == null)
                 return BadRequest("Invalid parent category");
 
@@ -63,7 +63,7 @@ namespace wm_be.Controllers
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
-            var updatedCategory = await _categoriesRepository.UpdateAsync(id, categoryDto);
+            var updatedCategory = await _categoriesService.UpdateAsync(id, categoryDto);
             if (updatedCategory == null)
                 return NotFound();
 
@@ -76,7 +76,7 @@ namespace wm_be.Controllers
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public async Task<IActionResult> Delete(Guid id)
         {
-            var result = await _categoriesRepository.DeleteAsync(id);
+            var result = await _categoriesService.DeleteAsync(id);
             if (!result)
                 return BadRequest("Category not found or has dependencies");
 
