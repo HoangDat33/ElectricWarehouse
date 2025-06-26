@@ -5,6 +5,10 @@ using wm_be.Services.Interfaces;
 using wm_be.Services.Implementations;
 using wm_be.Repositories.Implementations;
 using wm_be.Repositories.Interfaces;
+using wm_be.Services.Customers;
+using wm_be.Services.InternalTransferItems;
+using wm_be.Services.InternalTransfers;
+using wm_be.Services.Suppliers;
 
 namespace wm_be
 {
@@ -69,6 +73,10 @@ namespace wm_be
 
             // Mapper: Dùng để map giữa DTO - Entity
             builder.Services.AddAutoMapper(typeof(Program));
+            builder.Services.AddScoped<ICustomerService, CustomerService>();
+            builder.Services.AddScoped<ISupplierService, SupplierService>();
+            builder.Services.AddScoped<IInternalTransferService, InternalTransferService>();
+            builder.Services.AddScoped<IInternalTransferItemService, InternalTransferItemService>();
 
             // Build App
             var app = builder.Build();
