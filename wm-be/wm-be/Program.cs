@@ -4,8 +4,14 @@ using wm_be.Databases.Models;
 using wm_be.Middlewares;
 using wm_be.Repositories.Implementations;
 using wm_be.Repositories.Interfaces;
+
+// Service namespaces
 using wm_be.Services.Implementations;
 using wm_be.Services.Interfaces;
+using wm_be.Services.Customers;
+using wm_be.Services.InternalTransferItems;
+using wm_be.Services.InternalTransfers;
+using wm_be.Services.Suppliers;
 
 namespace wm_be
 {
@@ -18,7 +24,7 @@ namespace wm_be
             // Add controllers
             builder.Services.AddControllers();
 
-            // DI DbContext
+            // ─── DI DbContext ───────────────────────────────────────
             builder.Services.AddDbContext<WarehouseManagementDbContext>(options =>
                 options.UseSqlServer(builder.Configuration.GetConnectionString("MyCnn"))
             );
@@ -31,12 +37,12 @@ namespace wm_be
             builder.Services.AddScoped<ITokenService, TokenService>();
 
             // ─── DI for Users ───────────────────────────────────────
-            builder.Services.AddScoped<IUserService, UserService>();
             builder.Services.AddScoped<IUserRepository, UserRepository>();
+            builder.Services.AddScoped<IUserService, UserService>();
 
             // ─── DI for Roles ───────────────────────────────────────
-            builder.Services.AddScoped<IRoleService, RoleService>();
             builder.Services.AddScoped<IRoleRepository, RoleRepository>();
+            builder.Services.AddScoped<IRoleService, RoleService>();
 
             // ─── DI for Categories ─────────────────────────────────
             builder.Services.AddScoped<ICategoriesRepository, CategoriesRepository>();
@@ -45,6 +51,12 @@ namespace wm_be
             // ─── DI for Products ───────────────────────────────────
             builder.Services.AddScoped<IProductRepository, ProductRepository>();
             builder.Services.AddScoped<IProductService, ProductService>();
+
+            // ─── DI for Customers, Suppliers, InternalTransfers ────
+            builder.Services.AddScoped<ICustomerService, CustomerService>();
+            builder.Services.AddScoped<ISupplierService, SupplierService>();
+            builder.Services.AddScoped<IInternalTransferService, InternalTransferService>();
+            builder.Services.AddScoped<IInternalTransferItemService, InternalTransferItemService>();
 
             // ─── Swagger / JWT / AutoMapper ───────────────────────
             builder.Services.AddEndpointsApiExplorer();
@@ -69,6 +81,7 @@ namespace wm_be
                 options.AddPolicy("Staff",       policy => policy.RequireRole("Staff", "Manager"));
             });
 
+            // Build app
             var app = builder.Build();
 
             // Global exception handler
