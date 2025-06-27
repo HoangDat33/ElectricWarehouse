@@ -17,74 +17,57 @@ namespace wm_be.Controllers
             _productService = productService;
         }
 
-        // POST: api/Product
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] CreateProductRequestDto productDto)
         {
             if (!ModelState.IsValid)
-            {
-                return BadRequest(ModelState);
-            }
+                return Error("Dữ liệu không hợp lệ", ModelState);
 
             var product = await _productService.CreateAsync(productDto);
             if (product == null)
-            {
-                return Conflict("SKU already exists.");
-            }
+                return Error("Mã SKU đã tồn tại");
 
-            return CreatedAtAction(nameof(GetById), new { id = product.Id }, product);
+            return Success(product, "Tạo sản phẩm thành công");
         }
 
-        // GET: api/Product
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
             var products = await _productService.GetAllAsync();
-            return Ok(products);
+            return Success(products, "Lấy danh sách sản phẩm thành công");
         }
 
-        // GET: api/Product/{id}
         [HttpGet("{id}")]
         public async Task<IActionResult> GetById(Guid id)
         {
             var product = await _productService.GetByIdAsync(id);
             if (product == null)
-            {
-                return NotFound();
-            }
+                return NotFoundError("Sản phẩm không tồn tại");
 
-            return Ok(product);
+            return Success(product, "Lấy thông tin sản phẩm thành công");
         }
 
-        // PUT: api/Product/{id}
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(Guid id, [FromBody] ProductDto productDto)
         {
             if (!ModelState.IsValid)
-            {
-                return BadRequest(ModelState);
-            }
+                return Error("Dữ liệu không hợp lệ", ModelState);
 
             var updatedProduct = await _productService.UpdateAsync(id, productDto);
             if (updatedProduct == null)
-            {
-                return NotFound("Product not found or SKU already exists.");
-            }
+                return Error("Không tìm thấy sản phẩm hoặc mã SKU đã tồn tại");
 
-            return Ok(updatedProduct);
+            return Success(updatedProduct, "Cập nhật sản phẩm thành công");
         }
 
-        // DELETE: api/Product/{id}
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(Guid id)
         {
             var deleted = await _productService.DeleteAsync(id);
             if (!deleted)
-            {
-                return NotFound();
-            }
+                return NotFoundError("Sản phẩm không tồn tại hoặc đã bị xoá trước đó");
 
-            return NoContent();
+            return Success("Xoá sản phẩm thành công");
         }
     }
 }
