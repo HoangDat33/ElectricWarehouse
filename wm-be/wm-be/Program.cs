@@ -21,7 +21,7 @@ namespace wm_be
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add controllers
+            // Add services to the container.
             builder.Services.AddControllers();
 
             // ─── DI DbContext ───────────────────────────────────────
@@ -68,15 +68,18 @@ namespace wm_be
             builder.Services.AddCors(options =>
             {
                 options.AddDefaultPolicy(policy =>
-                    policy.AllowAnyOrigin()
-                          .AllowAnyHeader()
-                          .AllowAnyMethod());
+                {
+                    policy
+                        .AllowAnyOrigin()
+                        .AllowAnyHeader()
+                        .AllowAnyMethod();
+                });
             });
 
             // ─── Authorization Policies ────────────────────────────
             builder.Services.AddAuthorization(options =>
             {
-                options.AddPolicy("AdminOnly",   policy => policy.RequireRole("Admin"));
+                options.AddPolicy("AdminOnly", policy => policy.RequireRole("Admin"));
                 options.AddPolicy("ManagerOnly", policy => policy.RequireRole("Manager"));
                 options.AddPolicy("Staff",       policy => policy.RequireRole("Staff", "Manager"));
             });
