@@ -21,7 +21,9 @@ namespace wm_be.Repositories.Implementations
 
         public async Task<User> CheckUserExitAsync(string username, string password)
         {
-            return await _context.Users.FirstOrDefaultAsync(u => u.Username == username);
+            return await _context.Users
+                .Include(x => x.Role)
+                .FirstOrDefaultAsync(x => x.Username == username);
         }
 
         public async Task<bool> DeleteAsync(Guid id)

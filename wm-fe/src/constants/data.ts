@@ -14,50 +14,113 @@ export type Product = {
 //Info: The following data is used for the sidebar navigation and Cmd K bar.
 export const navItems: NavItem[] = [
   {
-    title: 'Dashboard',
+    title: 'Trang tổng quan',
     url: '/dashboard/overview',
-    icon: 'dashboard',
+    icon: 'overview',
     isActive: false,
     shortcut: ['d', 'd'],
-    items: [] // Empty array as there are no child items for Dashboard
+    items: []
   },
   {
-    title: 'Product',
+    title: 'Sản phẩm',
     url: '/dashboard/product',
     icon: 'product',
     shortcut: ['p', 'p'],
     isActive: false,
-    items: [] // No child items
+    items: []
   },
   {
-    title: 'Account',
-    url: '#', // Placeholder as there is no direct link for the parent
-    icon: 'billing',
+    title: 'Danh mục sản phẩm',
+    url: '/dashboard/category',
+    icon: 'productCategory',
+    shortcut: ['c', 'c'],
+    isActive: false,
+    items: []
+  },
+  {
+    title: 'Người dùng',
+    url: '/dashboard/user',
+    icon: 'user',
+    shortcut: ['u', 'u'],
+    isActive: false,
+    items: []
+  },
+  {
+    title: 'Khách hàng',
+    url: '/dashboard/customer',
+    icon: 'customer',
+    shortcut: ['k', 'k'],
+    isActive: false,
+    items: []
+  },
+  {
+    title: 'Nhà cung cấp',
+    url: '/dashboard/supplier',
+    icon: 'supplier',
+    shortcut: ['n', 'n'],
+    isActive: false,
+    items: []
+  },
+  {
+    title: 'Nhập hàng',
+    url: '/dashboard/inbound-order',
+    icon: 'import',
+    shortcut: ['i', 'i'],
+    isActive: false,
+    items: []
+  },
+  {
+    title: 'Xuất hàng',
+    url: '/dashboard/outbound-order',
+    icon: 'export',
+    shortcut: ['x', 'x'],
+    isActive: false,
+    items: []
+  },
+  {
+    title: 'Chuyển nội bộ',
+    url: '/dashboard/internal-transfer',
+    icon: 'transfer',
+    shortcut: ['t', 't'],
+    isActive: false,
+    items: []
+  },
+  {
+    title: 'Vùng chứa hàng',
+    url: '/dashboard/zone',
+    icon: 'warehouse',
+    shortcut: ['v', 'v'],
+    isActive: false,
+    items: []
+  },
+  {
+    title: 'Phân vùng quản lí',
+    url: '/dashboard/region',
+    icon: 'region',
+    shortcut: ['q', 'q'],
+    isActive: false,
+    items: []
+  },
+  {
+    title: 'Tài khoản',
+    url: '#',
+    icon: 'account',
     isActive: true,
-
     items: [
       {
-        title: 'Profile',
+        title: 'Thông tin cá nhân',
         url: '/dashboard/profile',
         icon: 'userPen',
         shortcut: ['m', 'm']
       },
       {
-        title: 'Login',
+        title: 'Đăng nhập',
         shortcut: ['l', 'l'],
         url: '/',
         icon: 'login'
       }
     ]
   },
-  {
-    title: 'Kanban',
-    url: '/dashboard/kanban',
-    icon: 'kanban',
-    shortcut: ['k', 'k'],
-    isActive: false,
-    items: [] // No child items
-  }
 ];
 
 export interface SaleUser {
