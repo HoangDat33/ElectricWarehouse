@@ -1,12 +1,11 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using static wm_be.Databases.Models.Enums;
-using wm_be.Databases.Models;
 using wm_be.DTOs.Auth;
 using wm_be.DTOs.Users;
 using wm_be.Services.Interfaces;
 using wm_be.Helpers;
 using wm_be.Constants;
+using wm_be.Validators.Users;
 
 namespace wm_be.Controllers
 {
@@ -79,6 +78,29 @@ namespace wm_be.Controllers
         [HttpPost("register")]
         public async Task<IActionResult> Register([FromBody] RegisterRequestDto dto)
         {
+            var role = await _roleService.GetByNameAsync(RoleName.Staff);
+            var validator = new CreateUserDtoValidator();
+            var createUserDto = new CreateUserDto
+            {
+                Email = dto.Email,
+                Username = dto.Username,
+                Password = dto.Password,
+                Status = UserStatus.Active,
+                Role = role
+            };
+
+            var validationResult = await validator.ValidateAsync(createUserDto);
+            if (!validationResult.IsValid)
+            {
+                return ApiResponse<string>.ApiFail(
+                    message: "Dữ liệu không hợp lệ",
+                    errors: validationResult.Errors.Select(e => new {
+                        Field = e.PropertyName,
+                        Error = e.ErrorMessage
+                    }),
+                    code: ErrorCode.ValidationError
+                );
+            }
             if (!ModelState.IsValid)
             {
                 return ApiResponse<string>.ApiFail(
@@ -101,19 +123,8 @@ namespace wm_be.Controllers
                 );
             }
 
-            var role = await _roleService.GetByNameAsync(RoleName.Staff);
-
             try
             {
-                var createUserDto = new CreateUserDto
-                {
-                    Email = dto.Email,
-                    Username = dto.Username,
-                    Password = dto.Password,
-                    Status = UserStatus.Active,
-                    Role = role
-                };
-
                 var newUser = await _userService.RegisterAsync(createUserDto);
 
                 if (newUser == null)

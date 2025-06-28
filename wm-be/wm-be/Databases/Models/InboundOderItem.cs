@@ -10,7 +10,6 @@ namespace wm_be.Databases.Models
         // Các dòng chi tiết (item) trong một InboundOrder. Mỗi item là 1 sản phẩm cụ thể, số lượng và hạn dùng.
         [Key]
         public Guid Id { get; set; } = Guid.NewGuid();
-
         public Guid InboundOrderId { get; set; }
         [ForeignKey("InboundOrderId")]
         public InboundOrder InboundOrder { get; set; }
