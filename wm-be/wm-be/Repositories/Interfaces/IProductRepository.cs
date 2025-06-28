@@ -8,7 +8,7 @@ namespace wm_be.Repositories.Interfaces
         Task<List<ProductDto>> GetAllAsync();
         Task<ProductDto?> GetByIdAsync(Guid id);
         Task<Product?> CreateAsync(CreateProductRequestDto product);
-        Task<ProductDto?> UpdateAsync(Guid id, ProductDto productDto);
+        Task<ProductDto?> UpdateAsync(Guid id, CreateProductRequestDto productDto);
         Task<bool> DeleteAsync(Guid id);
         Task<bool> ProductExists(Guid id);
     }

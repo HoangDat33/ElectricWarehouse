@@ -723,6 +723,9 @@ namespace wm_be.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<decimal>("Price")
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<string>("SKU")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -750,6 +753,7 @@ namespace wm_be.Migrations
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "Điện thoại Apple iPhone 14 Pro 128GB",
                             Name = "iPhone 14 Pro",
+                            Price = 20000m,
                             SKU = "EL001",
                             Unit = "Cái",
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
@@ -763,6 +767,7 @@ namespace wm_be.Migrations
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "Laptop Dell XPS 13 i7 16GB",
                             Name = "Laptop Dell XPS 13",
+                            Price = 50000m,
                             SKU = "EL002",
                             Unit = "Cái",
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
@@ -776,6 +781,7 @@ namespace wm_be.Migrations
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "Điện thoại Samsung Galaxy S23 256GB",
                             Name = "Samsung Galaxy S23",
+                            Price = 50000m,
                             SKU = "EL003",
                             Unit = "Cái",
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
@@ -789,6 +795,7 @@ namespace wm_be.Migrations
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "Tai nghe không dây Sony WH-1000XM5",
                             Name = "Tai nghe Sony WH-1000XM5",
+                            Price = 30000m,
                             SKU = "EL004",
                             Unit = "Cái",
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
@@ -802,6 +809,7 @@ namespace wm_be.Migrations
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "Điện thoại Oppo Find X5 Pro 256GB",
                             Name = "Oppo Find X5 Pro",
+                            Price = 7000m,
                             SKU = "EL005",
                             Unit = "Cái",
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
@@ -815,6 +823,7 @@ namespace wm_be.Migrations
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "Bàn phím không dây Logitech MX Keys",
                             Name = "Bàn phím Logitech MX Keys",
+                            Price = 60000m,
                             SKU = "EL006",
                             Unit = "Cái",
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
