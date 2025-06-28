@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.OData;
 using wm_be.Configurations;
 using wm_be.Databases.Models;
 using wm_be.Middlewares;
@@ -22,7 +23,15 @@ namespace wm_be
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
-            builder.Services.AddControllers();
+            builder.Services.AddControllers()
+                .AddOData(options => options
+                    .Select()
+                    .Filter()
+                    .OrderBy()
+                    .SetMaxTop(100)
+                    .Count()
+                    .Expand()
+                );
 
             // ─── DI DbContext ───────────────────────────────────────
             builder.Services.AddDbContext<WarehouseManagementDbContext>(options =>

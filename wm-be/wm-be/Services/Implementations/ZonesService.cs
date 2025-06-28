@@ -37,10 +37,10 @@ public class ZonesService : IZonesService
         await _zonesRepository.DeleteZoneAsync(zone);
     }
 
-    public async Task<IEnumerable<ZoneDto>> GetAllZonesAsync()
+    public async Task<IQueryable<ZoneDto>> GetAllZonesAsync()
     {
         var zones = await _zonesRepository.GetAllZonesAsync();
-        return _mapper.Map<IEnumerable<ZoneDto>>(zones);
+        return _mapper.ProjectTo<ZoneDto>(zones);
     }
 
     public async Task<ZoneDto> GetZoneByIdAsync(Guid id)
@@ -52,7 +52,7 @@ public class ZonesService : IZonesService
         return _mapper.Map<ZoneDto>(zone);
     }
 
-    public async Task<ZoneDto> UpdateZoneAsync(Guid id, UpdateZoneRequestDto updateDto)
+    public async Task<ZoneDto> UpdateZoneAsync(Guid id, CreateZoneRequestDto updateDto)
     {
         var existingZone = await _zonesRepository.GetZoneByIdAsync(id);
         if (existingZone == null)

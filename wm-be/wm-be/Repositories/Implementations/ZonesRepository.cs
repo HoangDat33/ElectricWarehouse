@@ -29,9 +29,9 @@ public class ZonesRepository : IZonesRepository
         await _context.SaveChangesAsync();
     }
 
-    public async Task<IEnumerable<Zone>> GetAllZonesAsync()
+    public async Task<IQueryable<Zone>> GetAllZonesAsync()
     {
-        return await _context.Zones.Where(z => z.Status == RecordStatus.Active).ToListAsync();
+        return await Task.FromResult(_context.Zones.Where(z => z.Status == RecordStatus.Active));
     }
 
     public async Task<Zone?> GetZoneByIdAsync(Guid id)

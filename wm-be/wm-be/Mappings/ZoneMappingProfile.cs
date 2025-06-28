@@ -8,11 +8,8 @@ public class ZoneMappingProfile : Profile
 {
     public ZoneMappingProfile()
     {
-        //Create
+        //Create and Update
         CreateMap<CreateZoneRequestDto, Zone>();
-
-        //Update
-        CreateMap<UpdateZoneRequestDto, Zone>();
 
         //Read
         CreateMap<Zone, ZoneDto>();

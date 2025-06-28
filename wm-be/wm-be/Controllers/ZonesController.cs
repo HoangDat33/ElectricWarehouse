@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.OData.Query;
+using Microsoft.AspNetCore.OData.Routing.Controllers;
 using wm_be.DTOs.Zone;
 using wm_be.Helpers;
 using wm_be.Services.Interfaces;
@@ -18,17 +20,19 @@ namespace wm_be.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<ApiResponse<IEnumerable<ZoneDto>>>> GetAllZones()
+        [EnableQuery(MaxExpansionDepth = 3, MaxAnyAllExpressionDepth = 3)]
+        public async Task<ActionResult<IQueryable<ZoneDto>>> GetAllZones()
         {
             var result = await _zonesService.GetAllZonesAsync();
-            return ApiResponse<IEnumerable<ZoneDto>>.Ok(result, "Zones retrieved successfully");
+            return Ok(result);
         }
 
         [HttpGet("{id}")]
-        public async Task<ActionResult<ApiResponse<ZoneDto>>> GetZoneById(Guid id)
+        [EnableQuery(MaxExpansionDepth = 3, MaxAnyAllExpressionDepth = 3)]
+        public async Task<ActionResult<ZoneDto>> GetZoneById(Guid id)
         {
             var result = await _zonesService.GetZoneByIdAsync(id);
-            return ApiResponse<ZoneDto>.Ok(result, "Zone retrieved successfully");
+            return Ok(result);
         }
 
         [HttpPost]
@@ -43,7 +47,7 @@ namespace wm_be.Controllers
         [HttpPut("{id}")]
         public async Task<ActionResult<ApiResponse<ZoneDto>>> UpdateZone(
             Guid id,
-            [FromBody] UpdateZoneRequestDto updateDto
+            [FromBody] CreateZoneRequestDto updateDto
         )
         {
             var result = await _zonesService.UpdateZoneAsync(id, updateDto);
