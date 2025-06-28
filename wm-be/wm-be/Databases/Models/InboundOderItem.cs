@@ -15,6 +15,7 @@ namespace wm_be.Databases.Models
         [ForeignKey("InboundOrderId")]
         public InboundOrder InboundOrder { get; set; }
         public Guid ProductId { get; set; }
+        public string ProductInfoJson { get; set; }
         public Guid ZoneId { get; set; }
         public int Quantity { get; set; }
         public decimal UnitPrice { get; set; } // Giá đơn vị của sản phẩm

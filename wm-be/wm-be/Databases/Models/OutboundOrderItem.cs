@@ -13,7 +13,8 @@ namespace wm_be.Databases.Models
         public Guid OutboundOrderId { get; set; }
         [ForeignKey("OutboundOrderId")]
         public OutboundOrder OutboundOrder { get; set; } // Liên kết với phiếu xuất kho
-        public Guid ProductId { get; set; } // Sản phẩm cụ thể
+        public Guid ProductId { get; set; }
+        public string ProductInfoJson { get; set; }
         public Guid ZoneId { get; set; }
         public int Quantity { get; set; } // Số lượng hàng hóa xuất
         public decimal UnitPrice { get; set; } // Giá đơn vị của sản phẩm
