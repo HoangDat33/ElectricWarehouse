@@ -37,8 +37,7 @@ namespace wm_be.Controllers
             if (role == null) {
                 return ApiResponse<string>.ApiFail(
                     message: "Không tìm thấy role nào với id",
-                    errors: null,
-                    code: ErrorCode.DbRecordNotFound
+                    errorCode: ErrorCode.DbRecordNotFound
                 );
             }
             return ApiResponse<Role>.ApiOk(role, "Lấy thông tin role thành công"); ;
@@ -54,8 +53,7 @@ namespace wm_be.Controllers
             {
                 return ApiResponse<string>.ApiFail(
                     message: "Cập nhật role thất bại",
-                    errors: null,
-                    code: ErrorCode.DbUpdateFailed
+                    errorCode: ErrorCode.DbUpdateFailed
                 );
             }
 
@@ -72,8 +70,7 @@ namespace wm_be.Controllers
             {
                 return ApiResponse<string>.ApiFail(
                     message: "Thêm mới role thất bại",
-                    errors: dto,
-                    code: ErrorCode.DbRecordNotFound
+                    errorCode: ErrorCode.DbRecordNotFound
                 );
             }
             return ApiResponse<Role>.ApiOk(role, "Thêm mới role thành công"); ;
@@ -88,8 +85,7 @@ namespace wm_be.Controllers
             {
                 return ApiResponse<string>.ApiFail(
                    message: "Xóa role thất bại vì có user đang trong role này",
-                   errors: null,
-                   code: ErrorCode.ExitItemInItem
+                   errorCode: ErrorCode.ExitItemInItem
                );
             }
             var result = await _roleService.DeleteAsync(id);
@@ -97,8 +93,7 @@ namespace wm_be.Controllers
             {
                 return ApiResponse<string>.ApiFail(
                     message: "Xóa role thất bại",
-                    errors: null,
-                    code: ErrorCode.DbRecordNotFound
+                    errorCode: ErrorCode.DbRecordNotFound
                 );
             }
 

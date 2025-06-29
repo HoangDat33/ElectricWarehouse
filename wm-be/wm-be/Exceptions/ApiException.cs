@@ -1,5 +1,3 @@
-using System.Globalization;
-
 namespace wm_be.Exceptions;
 
 public class ApiException : Exception

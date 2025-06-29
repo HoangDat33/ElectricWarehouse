@@ -11,8 +11,8 @@ namespace wm_be.Databases.Models
     {
         [Key]
         public Guid Id { get; set; } = Guid.NewGuid();
-
         public Guid SupplierId { get; set; }
+        public Supplier Supplier { get; set; }
         public string Code { get; set; } // Mã phiếu nhập, có thể là mã tự sinh hoặc do người dùng nhập
         public TransferStatus Status { get; set; } // Trạng thái phiếu nhập (chờ xử lý, đã nhập, hủy...)
         public double TotalAmount { get; set; } // Tổng giá trị đơn hàng
