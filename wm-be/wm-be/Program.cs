@@ -13,6 +13,8 @@ using wm_be.Services.Customers;
 using wm_be.Services.InternalTransferItems;
 using wm_be.Services.InternalTransfers;
 using wm_be.Services.Suppliers;
+using Microsoft.AspNetCore.OData;
+using Microsoft.OData.ModelBuilder;
 
 namespace wm_be
 {
@@ -21,19 +23,20 @@ namespace wm_be
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
-
-            // Add services to the container.
-            builder.Services.AddControllers()
-                .AddOData(options => options
+            // Add controller & Odata
+            builder.Services.AddControllers().AddOData(opt =>
+            {
+                var odataBuilder = new ODataConventionModelBuilder();
+                opt.AddRouteComponents("odata", odataBuilder.GetEdmModel())
                     .Select()
                     .Filter()
                     .OrderBy()
-                    .SetMaxTop(100)
-                    .Count()
                     .Expand()
-                );
+                    .Count()
+                    .SetMaxTop(100);
+            });
 
-            // ─── DI DbContext ───────────────────────────────────────
+            // DI DbContext
             builder.Services.AddDbContext<WarehouseManagementDbContext>(options =>
                 options.UseSqlServer(builder.Configuration.GetConnectionString("MyCnn"))
             );
@@ -67,7 +70,11 @@ namespace wm_be
             builder.Services.AddScoped<IInternalTransferService, InternalTransferService>();
             builder.Services.AddScoped<IInternalTransferItemService, InternalTransferItemService>();
 
-            // ─── Swagger / JWT / AutoMapper ───────────────────────
+            // InboundOrder
+            builder.Services.AddScoped<IInboundOrderService, InboundOrderService>();
+            builder.Services.AddScoped<IInboundOrderRepository, InboundOrderRepository>();
+
+            // ─── Swagger / JWT / AutoMapper ───────────────────────────────────────
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddCustomSwagger();
             builder.Services.AddJwtAuthentication(builder.Configuration);
