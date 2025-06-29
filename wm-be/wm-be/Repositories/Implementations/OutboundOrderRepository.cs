@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Microsoft.EntityFrameworkCore;
 using wm_be.Databases.Models;
 using wm_be.DTOs.OutboundOrder;
 using wm_be.Repositories.Interfaces;
@@ -44,6 +45,18 @@ namespace wm_be.Repositories.Implementations
             await _context.SaveChangesAsync();
 
             return true;
+        }
+
+        public async Task<IQueryable<OutboundOrder>> GetAllAsync()
+        {
+            return await Task.FromResult(_context.OutboundOrders.Include(o => o.Customer));
+        }
+
+        public async Task<OutboundOrder> GetByIdAsync(Guid id)
+        {
+            return await _context.OutboundOrders
+                .Include(o => o.Customer)
+                .FirstOrDefaultAsync(i => i.Id == id);
         }
 
         public async Task<bool> UpdateAsync(UpdateOutboundOrderDto dto)

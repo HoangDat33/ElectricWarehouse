@@ -1,6 +1,8 @@
 ﻿using AutoMapper;
 using wm_be.Databases.Models;
 using wm_be.DTOs.Category;
+using wm_be.DTOs.InboundOrder;
+using wm_be.DTOs.OutboundOrder;
 using wm_be.DTOs.Product;
 
 namespace wm_be.Mappings
@@ -15,6 +17,12 @@ namespace wm_be.Mappings
             CreateMap<CreateProductRequestDto, Product>();
             CreateMap<Product, ProductDto>();
             CreateMap<ProductDto, Product>();
+            CreateMap<InboundOrder, InboundOrderDto>();
+            CreateMap<InboundOrderItem, InboundOrderItemDto>()
+                .ForMember(dest => dest.Product, opt => opt.MapFrom(src => src.ProductJsonDeSerialize));
+            CreateMap<OutboundOrder, OutboundOrderDto>();
+            CreateMap<OutboundOrderItem, OutboundOrderItemDto>()
+                .ForMember(dest => dest.Product, opt => opt.MapFrom(src => src.ProductJsonDeSerialize));
         }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Microsoft.EntityFrameworkCore;
 using System.Security.Policy;
 using System.Text.Json;
 using wm_be.Databases.Models;
@@ -49,6 +50,15 @@ namespace wm_be.Repositories.Implementations
             return true;
         }
 
+        public IQueryable<InboundOrderItem> GetAllAsync()
+        {
+            return _context.InboundOrderItems.Include(i => i.InboundOrder);
+        }
+
+        public async Task<InboundOrderItem> GetByIdAsync(Guid id)
+        {
+            return await _context.InboundOrderItems.Include(i => i.InboundOrder).FirstOrDefaultAsync(i => i.Id == id);
+        }
 
         public async Task<bool> UpdateAsync(UpdateInboundOrderItemDto dto)
         {
