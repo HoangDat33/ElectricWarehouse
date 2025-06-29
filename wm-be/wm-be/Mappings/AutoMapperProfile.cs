@@ -2,6 +2,7 @@
 using wm_be.Databases.Models;
 using wm_be.DTOs.Category;
 using wm_be.DTOs.Product;
+using wm_be.DTOs.ProductLocation;
 
 namespace wm_be.Mappings
 {
@@ -15,6 +16,10 @@ namespace wm_be.Mappings
             CreateMap<CreateProductRequestDto, Product>();
             CreateMap<Product, ProductDto>();
             CreateMap<ProductDto, Product>();
+
+            CreateMap<ProductLocation, ProductLocationDto>();
+            CreateMap<ProductLocationDto, ProductLocation>();
+            CreateMap<CreateProductLocationRequestDto, ProductLocation>();
         }
     }
 }

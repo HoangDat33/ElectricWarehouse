@@ -46,6 +46,10 @@ namespace wm_be
             builder.Services.AddScoped<IProductService, ProductService>();
             builder.Services.AddScoped<IProductRepository, ProductRepository>();
 
+            // Product Location
+            builder.Services.AddScoped<IProductLocationService, ProductLocationService>();
+            builder.Services.AddScoped<IProductLocationRepository, ProductLocationRepository>();
+
             // ─── Swagger / JWT / AutoMapper ───────────────────────────────────────
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddCustomSwagger();
