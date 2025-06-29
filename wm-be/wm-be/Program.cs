@@ -9,6 +9,8 @@ using wm_be.Services.Customers;
 using wm_be.Services.InternalTransferItems;
 using wm_be.Services.InternalTransfers;
 using wm_be.Services.Suppliers;
+using Microsoft.AspNetCore.OData;
+using Microsoft.OData.ModelBuilder;
 
 namespace wm_be
 {
@@ -18,8 +20,18 @@ namespace wm_be
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add services to the container.
-            builder.Services.AddControllers();
+            // Add controller & Odata
+            builder.Services.AddControllers().AddOData(opt =>
+            {
+                var odataBuilder = new ODataConventionModelBuilder();
+                opt.AddRouteComponents("odata", odataBuilder.GetEdmModel())
+                    .Select()
+                    .Filter()
+                    .OrderBy()
+                    .Expand()
+                    .Count()
+                    .SetMaxTop(100);
+            });
 
             // DI DbContext
             builder.Services.AddDbContext<WarehouseManagementDbContext>(options =>
@@ -45,6 +57,10 @@ namespace wm_be
             // Product
             builder.Services.AddScoped<IProductService, ProductService>();
             builder.Services.AddScoped<IProductRepository, ProductRepository>();
+
+            // InboundOrder
+            builder.Services.AddScoped<IInboundOrderService, InboundOrderService>();
+            builder.Services.AddScoped<IInboundOrderRepository, InboundOrderRepository>();
 
             // ─── Swagger / JWT / AutoMapper ───────────────────────────────────────
             builder.Services.AddEndpointsApiExplorer();

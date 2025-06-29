@@ -33,5 +33,4 @@ namespace wm_be.Helpers
         public static IActionResult ApiFail(string message, object? errors = null, ErrorCode? code = null) =>
             new BadRequestObjectResult(ApiResponse<string>.Fail(message, errors, code));
     }
-
 }
