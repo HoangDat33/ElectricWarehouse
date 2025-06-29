@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using wm_be.Helpers;
 
 namespace wm_be.Helper
@@ -11,16 +11,25 @@ namespace wm_be.Helper
         public object? Errors { get; set; }
 
         public static ServiceResult<T> Ok(T data, string message = "") =>
-            new() { Success = true, Data = data, Message = message };
+            new ServiceResult<T>
+            {
+                Success = true,
+                Data = data,
+                Message = message,
+            };
 
         public static ServiceResult<T> Fail(string message, object? errors = null) =>
-            new() { Success = false, Message = message, Errors = errors };
+            new ServiceResult<T>
+            {
+                Success = false,
+                Message = message,
+                Errors = errors,
+            };
 
-        public static IActionResult ApiOk<T>(T data, string message = "") =>
-            new OkObjectResult(ApiResponse<T>.Ok(data, message));
+        public static IActionResult ApiOk<U>(U data, string message = "") =>
+            new OkObjectResult(ApiResponse<U>.Ok(data, message));
 
         public static IActionResult ApiFail(string message, object? errors = null) =>
             new BadRequestObjectResult(ApiResponse<string>.Fail(message, errors));
     }
-
 }

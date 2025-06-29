@@ -26,9 +26,9 @@ namespace wm_be.Controllers
             if (!ModelState.IsValid)
             {
                 return ApiResponse<string>.ApiFail(
-                    "Dữ liệu không hợp lệ",
-                    ModelState,
-                    ErrorCode.ValidationFailed
+                    message: "Dữ liệu không hợp lệ",
+                    errorCode: ErrorCode.ValidationError,
+                    statusCode: StatusCodes.Status400BadRequest
                 );
             }
 
@@ -36,9 +36,9 @@ namespace wm_be.Controllers
             if (createdCategory == null)
             {
                 return ApiResponse<string>.ApiFail(
-                    "Danh mục cha không hợp lệ hoặc danh mục đã tồn tại",
-                    new { ParentId = categoryDto.ParentId, Error = "Không tìm thấy danh mục cha hoặc bị trùng" },
-                    ErrorCode.ResourceNotFound
+                    message: "Danh mục cha không hợp lệ hoặc danh mục đã tồn tại",
+                    errorCode: ErrorCode.Duplicated,
+                    statusCode: StatusCodes.Status409Conflict
                 );
             }
 
@@ -59,9 +59,9 @@ namespace wm_be.Controllers
             if (category == null)
             {
                 return ApiResponse<string>.ApiFail(
-                    "Danh mục không tồn tại",
-                    new { CategoryId = id, Error = "Không tìm thấy" },
-                    ErrorCode.ResourceNotFound
+                    message: "Danh mục không tồn tại",
+                    errorCode: ErrorCode.NotFound,
+                    statusCode: StatusCodes.Status404NotFound
                 );
             }
 
@@ -74,9 +74,9 @@ namespace wm_be.Controllers
             if (!ModelState.IsValid)
             {
                 return ApiResponse<string>.ApiFail(
-                    "Dữ liệu không hợp lệ",
-                    ModelState,
-                    ErrorCode.ValidationFailed
+                    message: "Dữ liệu không hợp lệ",
+                    errorCode: ErrorCode.ValidationError,
+                    statusCode: StatusCodes.Status400BadRequest
                 );
             }
 
@@ -84,9 +84,9 @@ namespace wm_be.Controllers
             if (updatedCategory == null)
             {
                 return ApiResponse<string>.ApiFail(
-                    "Không tìm thấy danh mục",
-                    new { CategoryId = id, Error = "Không tồn tại" },
-                    ErrorCode.ResourceNotFound
+                    message: "Không tìm thấy danh mục",
+                    errorCode: ErrorCode.NotFound,
+                    statusCode: StatusCodes.Status404NotFound
                 );
             }
 
@@ -100,9 +100,9 @@ namespace wm_be.Controllers
             if (!result)
             {
                 return ApiResponse<string>.ApiFail(
-                    "Không thể xoá danh mục. Danh mục không tồn tại hoặc đang được sử dụng.",
-                    new { CategoryId = id, Error = "Không tồn tại hoặc có phụ thuộc" },
-                    ErrorCode.DependencyFailure
+                    message: "Không thể xoá danh mục. Danh mục không tồn tại hoặc đang được sử dụng.",
+                    errorCode: ErrorCode.DependencyFailure,
+                    statusCode: StatusCodes.Status409Conflict
                 );
             }
 

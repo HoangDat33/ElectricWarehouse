@@ -42,5 +42,6 @@
         ExternalServiceError = 5000,
         Timeout = 5001,
         ServiceUnavailable = 5002,
+        None = 5003,
     }
 }

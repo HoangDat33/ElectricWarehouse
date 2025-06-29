@@ -6,6 +6,7 @@ using wm_be.Helpers;
 using wm_be.Constants;
 using Humanizer;
 using wm_be.Services.Interfaces;
+using wm_be.Constants;
 
 namespace wm_be.Controllers
 {
@@ -23,18 +24,28 @@ namespace wm_be.Controllers
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] CreateProductRequestDto productDto)
         {
+            if (!ModelState.IsValid)
             var product = await _productService.CreateAsync(productDto);
             if (product == null)
             {
                 return ApiResponse<string>.ApiFail(
                     "Dữ liệu không hợp lệ",
+                    ModelState,
+                    ErrorCode.ValidationFailed
+                    "Dữ liệu không hợp lệ",
                     new { productDto.CategoryId, Error = "Danh mục sai hoặc mã SKU đã tồn tại" },
                     ErrorCode.ValidationFailed
                 );
             }
+
+            var product = await _productService.CreateAsync(productDto);
+            if (product == null)
             if (!ModelState.IsValid)
             {
                 return ApiResponse<string>.ApiFail(
+                    "Mã SKU đã tồn tại",
+                    new { SKU = productDto.SKU, Error = "Trùng SKU" },
+                    ErrorCode.ResourceAlreadyExists
                     "Dữ liệu không hợp lệ",
                     ModelState,
                     ErrorCode.ValidationFailed
@@ -68,6 +79,7 @@ namespace wm_be.Controllers
         }
 
         [HttpPut("{id}")]
+        public async Task<IActionResult> Update(Guid id, [FromBody] ProductDto productDto)
         public async Task<IActionResult> Update(Guid id, [FromBody] CreateProductRequestDto productDto)
         {
             if (!ModelState.IsValid)
@@ -83,6 +95,9 @@ namespace wm_be.Controllers
             if (updatedProduct == null)
             {
                 return ApiResponse<string>.ApiFail(
+                    "Không tìm thấy sản phẩm hoặc mã SKU đã tồn tại",
+                    new { ProductId = id, SKU = productDto.SKU, Error = "Không tồn tại hoặc SKU trùng" },
+                    ErrorCode.ResourceAlreadyExists
                     "Không tìm thấy sản phẩm, mã SKU đã tồn tại, hoặc danh mục sai",
                     new { ProductId = id, SKU = productDto.SKU, Error = "Không tồn tại, SKU trùng hoặc sai danh mục" },
                     ErrorCode.ResourceAlreadyExists
