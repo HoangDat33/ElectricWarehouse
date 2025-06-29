@@ -5,6 +5,7 @@ using wm_be.DTOs.Users;
 using wm_be.Repositories.Interfaces;
 using System.Linq.Dynamic.Core;
 using wm_be.Helpers;
+using wm_be.DTOs.Zone;
 
 namespace wm_be.Repositories.Implementations
 {
@@ -37,54 +38,47 @@ namespace wm_be.Repositories.Implementations
         }
 
 
-        public async Task<GetListUserRespDto> GetAllAsync(GetListUserReqDto dto)
+        public async Task<List<UserResp>> GetAllAsync()
         {
-            var query = _context.Users.AsQueryable();
-
-            // Filter - Search
-            if (!string.IsNullOrWhiteSpace(dto.Search))
-            {
-                query = query.Where(u =>
-                    u.Username.Contains(dto.Search) ||
-                    u.Email.Contains(dto.Search) ||
-                    u.FullName.Contains(dto.Search));
-            }
-
-            // Filter - Role
-            if (dto.Role.HasValue)
-            {
-                query = query.Where(u => u.RoleID == dto.Role.Value);
-            }
-
-            // Filter - Status
-            if (dto.Status.HasValue)
-            {
-                query = query.Where(u => (int)u.Status == dto.Status.Value);
-            }
-
-            // Tổng số bản ghi
-            var total = await query.CountAsync();
-
-            // Sort động
-            var sortBy = !string.IsNullOrEmpty(dto.SortBy) ? dto.SortBy : "CreatedAt";
-            var sortDir = dto.SortDirection?.ToUpper() == "ASC" ? "ASC" : "DESC";
-            query = query.OrderBy($"{sortBy} {sortDir}");
-
-            // Paging
-            var users = await query
-                .Skip((dto.Page - 1) * dto.PageSize)
-                .Take(dto.PageSize)
+            var users = await _context.Users
+                .Include(u => u.Role)
                 .ToListAsync();
 
-            // Mapping
-            var mappedUsers = _mapper.Map<List<UserResp>>(users);
+            var activeAssignments = await _context.UserZoneAssignments
+                .Where(a => a.IsActive)
+                .Include(a => a.Zone)
+                .ToListAsync();
 
-            return new GetListUserRespDto
+            var result = users.Select(user =>
             {
-                Total = total,
-                Items = mappedUsers
-            };
+                var assignment = activeAssignments.FirstOrDefault(a => a.UserId == user.Id);
+
+                return new UserResp
+                {
+                    Id = user.Id,
+                    Username = user.Username,
+                    Email = user.Email,
+                    FullName = user.FullName,
+                    Phone = user.Phone,
+                    RoleName = user.Role.Name,
+                    Status = user.Status,
+                    Zone = assignment != null ? new ZoneDto
+                    {
+                        Id = assignment.Zone.Id,
+                        Name = assignment.Zone.Name,
+                        Description = assignment.Zone.Description,
+                        Capacity = assignment.Zone.Capacity,
+                        Status = assignment.Zone.Status,
+                    } : null,
+                    CreatedAt = user.CreatedAt,
+                    UpdatedAt = user.UpdatedAt,
+                    DeletedAt = user.DeletedAt
+                };
+            }).ToList();
+
+            return result;
         }
+
 
         public async Task<List<UserResp>> GetAllByRole(Guid roleId)
         {
@@ -98,9 +92,46 @@ namespace wm_be.Repositories.Implementations
 
         public async Task<UserResp> GetByIdAsync(Guid id)
         {
-            var user = await _context.Users.FindAsync(id);
-            return user == null ? null : _mapper.Map<UserResp>(user);
+            // 1️⃣ Lấy User kèm Role
+            var user = await _context.Users
+                .Include(u => u.Role)
+                .FirstOrDefaultAsync(u => u.Id == id);
+
+            if (user == null)
+                return null;
+
+            // 2️⃣ Lấy phân công Zone còn hiệu lực (IsActive=true)
+            var assignment = await _context.UserZoneAssignments
+                .Where(a => a.UserId == id && a.IsActive)
+                .Include(a => a.Zone)
+                .FirstOrDefaultAsync();
+
+            // 3️⃣ Tạo UserResp thủ công (thay vì AutoMapper, để lấy Zone)
+            var userResp = new UserResp
+            {
+                Id = user.Id,
+                Username = user.Username,
+                Email = user.Email,
+                FullName = user.FullName,
+                Phone = user.Phone,
+                RoleName = user.Role.Name,
+                Status = user.Status,
+                Zone = assignment != null ? new ZoneDto
+                {
+                    Id = assignment.Zone.Id,
+                    Name = assignment.Zone.Name,
+                    Description = assignment.Zone.Description,
+                    Capacity = assignment.Zone.Capacity,
+                    Status = assignment.Zone.Status,
+                } : null,
+                CreatedAt = user.CreatedAt,
+                UpdatedAt = user.UpdatedAt,
+                DeletedAt = user.DeletedAt
+            };
+
+            return userResp;
         }
+
 
         public async Task<User> RegisterAsync(CreateUserDto dto)
         {

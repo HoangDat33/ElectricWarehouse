@@ -5,7 +5,7 @@ namespace wm_be.Repositories.Interfaces
 {
     public interface IUserRepository
     {
-        Task<GetListUserRespDto> GetAllAsync(GetListUserReqDto dto);
+        Task<List<UserResp>> GetAllAsync();
         Task<UserResp> GetByIdAsync(Guid id);
         Task<User> RegisterAsync(CreateUserDto dto);
         Task<bool> UpdateAsync(UpdateUserDto dto);

@@ -5,7 +5,7 @@ namespace wm_be.Services.Interfaces
 {
     public interface IUserService
     {
-        Task<GetListUserRespDto> GetAllAsync(GetListUserReqDto dto);
+        Task<List<UserResp>> GetAllAsync();
         Task<UserResp> GetByIdAsync(Guid id);
         Task<User> RegisterAsync(CreateUserDto dto);
         Task<bool> UpdateAsync(UpdateUserDto dto);
