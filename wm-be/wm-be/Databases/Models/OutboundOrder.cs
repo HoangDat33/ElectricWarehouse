@@ -13,6 +13,7 @@ namespace wm_be.Databases.Models
         public Guid Id { get; set; } = Guid.NewGuid();
 
         public Guid CustomerId { get; set; }
+        public Customer Customer { get; set; }
         public string Code { get; set; } // Mã phiếu xuất kho
         public TransferStatus Status { get; set; } // Trạng thái phiếu xuất (chờ xử lý, đã giao, hủy...)
         public double TotalAmount { get; set; } // Tổng giá trị đơn hàng
