@@ -4,6 +4,7 @@ using NuGet.Packaging.Signing;
 using wm_be.Databases.Models;
 using wm_be.DTOs.InboundOrder;
 using wm_be.Repositories.Interfaces;
+using static wm_be.Databases.Models.Enums;
 
 namespace wm_be.Repositories.Implementations
 {
@@ -49,6 +50,11 @@ namespace wm_be.Repositories.Implementations
             await _context.SaveChangesAsync();
 
             return true;
+        }
+
+        public async Task<IQueryable<InboundOrder>> GetAllAsync()
+        {
+            return await Task.FromResult(_context.InboundOrders.Include(i => i.Supplier));
         }
 
         public async Task<InboundOrder> GetByIdAsync(Guid id)

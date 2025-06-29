@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using wm_be.DTOs.Product;
 
 namespace wm_be.Databases.Models
 {
@@ -15,6 +16,8 @@ namespace wm_be.Databases.Models
         public InboundOrder InboundOrder { get; set; }
         public Guid ProductId { get; set; }
         public string ProductInfoJson { get; set; }
+        [NotMapped]
+        public ProductDto ProductJsonDeSerialize { get; set; }
         public Guid ZoneId { get; set; }
         public int Quantity { get; set; }
         public decimal UnitPrice { get; set; } // Giá đơn vị của sản phẩm

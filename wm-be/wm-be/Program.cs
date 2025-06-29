@@ -71,6 +71,18 @@ namespace wm_be
             builder.Services.AddScoped<IInboundOrderService, InboundOrderService>();
             builder.Services.AddScoped<IInboundOrderRepository, InboundOrderRepository>();
 
+            // InboundOrderItem
+            builder.Services.AddScoped<IInboundOrderItemService, InboundOrderItemService>();
+            builder.Services.AddScoped<IInboundOrderItemRepository, InboundOrderItemRepository>();
+
+            // OutboundOrder
+            builder.Services.AddScoped<IOutboundOrderService, OutboundOrderService>();
+            builder.Services.AddScoped<IOutboundOrderRepository, OutboundOrderRepository>();
+
+            // OutboundOrderItem
+            builder.Services.AddScoped<IOutboundOrderItemService, OutboundOrderItemService>();
+            builder.Services.AddScoped<IOutboundOrderItemRepository, OutboundOrderItemRepository>();
+
             // ─── Swagger / JWT / AutoMapper ───────────────────────────────────────
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddCustomSwagger();

@@ -18,20 +18,18 @@ namespace wm_be.Controllers
     [ApiController]
     public class InboundOrdersController : ControllerBase
     {
-        private readonly WarehouseManagementDbContext _context;
         private readonly IInboundOrderService _service;
 
-        public InboundOrdersController(WarehouseManagementDbContext context, IInboundOrderService service)
+        public InboundOrdersController(IInboundOrderService service)
         {
-            _context = context;
             _service = service;
         }
 
         [HttpGet]
-        [EnableQuery(PageSize = 20, MaxTop = 100)] // OData query
-        public IQueryable<InboundOrder> GetInboundOrders()
+        [EnableQuery(PageSize = 20, MaxTop = 100)]
+        public async Task<IQueryable<InboundOrder>> GetInboundOrders()
         {
-            return _context.InboundOrders.Include(i => i.Supplier);
+            return await _service.GetAllAsync();
         }
 
         [HttpGet("{id}")]

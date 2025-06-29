@@ -1,12 +1,14 @@
 ﻿using wm_be.Databases.Models;
 using wm_be.DTOs.InboundOrder;
+using wm_be.DTOs.Zone;
 
 namespace wm_be.Services.Interfaces
 {
     public interface IInboundOrderService
     {
-        Task<InboundOrder> CreateAsync(CreateInboundOrderDto dto);
+        Task<IQueryable<InboundOrder>> GetAllAsync();
         Task<InboundOrder> GetByIdAsync(Guid id);
+        Task<InboundOrder> CreateAsync(CreateInboundOrderDto dto);
         Task<bool> UpdateAsync(UpdateInboundOrderDto dto);
         Task<bool> DeleteAsync(Guid id);
     }

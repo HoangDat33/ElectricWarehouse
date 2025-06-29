@@ -5,6 +5,8 @@ namespace wm_be.Services.Interfaces
 {
     public interface IOutboundOrderService
     {
+        Task<IQueryable<OutboundOrder>> GetAllAsync();
+        Task<OutboundOrder> GetByIdAsync(Guid id);
         Task<OutboundOrder> CreateAsync(CreateOutboundOrderDto dto);
         Task<bool> UpdateAsync(UpdateOutboundOrderDto dto);
         Task<bool> DeleteAsync(Guid id);
