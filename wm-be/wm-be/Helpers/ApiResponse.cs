@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using wm_be.Constants;
 
 namespace wm_be.Helpers
@@ -13,7 +13,12 @@ namespace wm_be.Helpers
 
         public static ApiResponse<T> Ok(T data, string message = "")
         {
-            return new ApiResponse<T> { Success = true, Data = data, Message = message };
+            return new ApiResponse<T>
+            {
+                Success = true,
+                Data = data,
+                Message = message,
+            };
         }
 
         public static ApiResponse<T> Fail(string message, object? errors = null, ErrorCode? errorCode = null)
@@ -23,12 +28,12 @@ namespace wm_be.Helpers
                 Success = false,
                 Message = message,
                 Errors = errors,
-                ErrorCode = (ErrorCode)errorCode
+                ErrorCode = errorCode ?? default(ErrorCode)
             };
         }
 
-        public static IActionResult ApiOk<T>(T data, string message = "") =>
-            new OkObjectResult(ApiResponse<T>.Ok(data, message));
+        public static IActionResult ApiOk<U>(U data, string message = "") =>
+            new OkObjectResult(ApiResponse<U>.Ok(data, message));
 
         public static IActionResult ApiFail(string message, object? errors = null, ErrorCode? code = null) =>
             new BadRequestObjectResult(ApiResponse<string>.Fail(message, errors, code));
