@@ -24,6 +24,11 @@ namespace wm_be.Services.Implementations
             return await _repo.DeleteAsync(id);
         }
 
+        public async Task<InboundOrder> GetByIdAsync(Guid id)
+        {
+            return await _repo.GetByIdAsync(id);
+        }
+
         public async Task<bool> UpdateAsync(UpdateInboundOrderDto dto)
         {
             return await _repo.UpdateAsync(dto);

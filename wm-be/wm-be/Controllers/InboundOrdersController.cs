@@ -1,24 +1,15 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Data;
 using System.Linq;
 using System.Threading.Tasks;
-using Azure;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using wm_be.Constants;
 using wm_be.Databases.Models;
-using wm_be.DTOs.Auth;
 using wm_be.DTOs.InboundOrder;
-using wm_be.DTOs.Users;
 using wm_be.Helpers;
 using wm_be.Services.Interfaces;
-using static wm_be.Databases.Models.Enums;
-using wm_be.Validators.Users;
 using wm_be.Validators.InboundOrder;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.OData.Formatter;
 using Microsoft.AspNetCore.OData.Query;
 
 namespace wm_be.Controllers
@@ -29,6 +20,7 @@ namespace wm_be.Controllers
     {
         private readonly WarehouseManagementDbContext _context;
         private readonly IInboundOrderService _service;
+
         public InboundOrdersController(WarehouseManagementDbContext context, IInboundOrderService service)
         {
             _context = context;
@@ -36,28 +28,26 @@ namespace wm_be.Controllers
         }
 
         [HttpGet]
-        [EnableQuery(PageSize = 20, MaxTop = 100)] // Kích hoạt OData query
+        [EnableQuery(PageSize = 20, MaxTop = 100)] // OData query
         public IQueryable<InboundOrder> GetInboundOrders()
         {
-            return _context.InboundOrders;
+            return _context.InboundOrders.Include(i => i.Supplier);
         }
 
         [HttpGet("{id}")]
-        [EnableQuery]
-        public async Task<ActionResult<InboundOrder>> GetInboundOrder([FromODataUri] Guid id)
+        public async Task<IActionResult> GetInboundOrder(Guid id)
         {
-            var inboundOrder = await _context.InboundOrders.FirstOrDefaultAsync(x => x.Id == id);
-
+            var inboundOrder = await _service.GetByIdAsync(id);
             if (inboundOrder == null)
             {
-                return NotFound(ApiResponse<string>.ApiFail(
+                return ApiResponse<string>.ApiFail(
                     message: "Không tìm thấy đơn nhập hàng",
-                    errors: null,
-                    code: ErrorCode.NotFound
-                ));
+                    errorCode: ErrorCode.NotFound,
+                    statusCode: StatusCodes.Status404NotFound
+                );
             }
 
-            return Ok(inboundOrder);
+            return ApiResponse<InboundOrder>.ApiOk(inboundOrder, "Lấy thông tin đơn nhập hàng thành công");
         }
 
         [HttpPut("{id}")]
@@ -70,24 +60,22 @@ namespace wm_be.Controllers
             {
                 return ApiResponse<string>.ApiFail(
                     message: "Dữ liệu không hợp lệ",
-                    errors: validationResult.Errors.Select(e => new {
-                        Field = e.PropertyName,
-                        Error = e.ErrorMessage
-                    }),
-                    code: ErrorCode.ValidationError
-                );
-            }
-            var result = await _service.UpdateAsync(dto);
-            if (!result)
-            {
-                ApiResponse<string>.ApiFail(
-                    message: "Cập nhật đơn nhập hàng thất bại",
-                    errors: dto,
-                    code: ErrorCode.ServerError
+                    errorCode: ErrorCode.ValidationError,
+                    statusCode: StatusCodes.Status400BadRequest
                 );
             }
 
-            return StatusCode(201, ApiResponse<CreateInboundOrderDto>.Ok(null, "Cập nhật đơn nhập hàng thành công"));
+            var result = await _service.UpdateAsync(dto);
+            if (!result)
+            {
+                return ApiResponse<string>.ApiFail(
+                    message: "Cập nhật đơn nhập hàng thất bại",
+                    errorCode: ErrorCode.ServerError,
+                    statusCode: StatusCodes.Status500InternalServerError
+                );
+            }
+
+            return ApiResponse<string>.ApiOk<string>(null, "Cập nhật đơn nhập hàng thành công");
         }
 
         [HttpPost]
@@ -100,20 +88,18 @@ namespace wm_be.Controllers
             {
                 return ApiResponse<string>.ApiFail(
                     message: "Dữ liệu không hợp lệ",
-                    errors: validationResult.Errors.Select(e => new {
-                        Field = e.PropertyName,
-                        Error = e.ErrorMessage
-                    }),
-                    code: ErrorCode.ValidationError
+                    errorCode: ErrorCode.ValidationError,
+                    statusCode: StatusCodes.Status400BadRequest
                 );
             }
+
             var inboundOrder = await _service.CreateAsync(dto);
             if (inboundOrder == null)
             {
                 return ApiResponse<string>.ApiFail(
                     message: "Thêm mới đơn nhập hàng thất bại",
-                    errors: dto,
-                    code: ErrorCode.ServerError
+                    errorCode: ErrorCode.ServerError,
+                    statusCode: StatusCodes.Status500InternalServerError
                 );
             }
 
@@ -128,11 +114,12 @@ namespace wm_be.Controllers
             if (!result)
             {
                 return ApiResponse<string>.ApiFail(
-                    message: "Xóa đơn hàng thất bại",
-                    errors: null,
-                    code: ErrorCode.BadRequest
+                    message: "Xóa đơn hàng thất bại hoặc không tồn tại",
+                    errorCode: ErrorCode.NotFound,
+                    statusCode: StatusCodes.Status404NotFound
                 );
             }
+
             return NoContent();
         }
     }

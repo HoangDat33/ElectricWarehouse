@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Microsoft.EntityFrameworkCore;
 using NuGet.Packaging.Signing;
 using wm_be.Databases.Models;
 using wm_be.DTOs.InboundOrder;
@@ -48,6 +49,15 @@ namespace wm_be.Repositories.Implementations
             await _context.SaveChangesAsync();
 
             return true;
+        }
+
+        public async Task<InboundOrder> GetByIdAsync(Guid id)
+        {
+            var inbound = await _context.InboundOrders
+                .Include(i => i.Supplier)
+                .FirstOrDefaultAsync(i => i.Id == id);
+
+            return inbound;
         }
 
 
