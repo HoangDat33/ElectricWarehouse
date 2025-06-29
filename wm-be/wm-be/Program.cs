@@ -5,15 +5,12 @@ using wm_be.Databases.Models;
 using wm_be.Middlewares;
 using wm_be.Repositories.Implementations;
 using wm_be.Repositories.Interfaces;
-
-// Service namespaces
 using wm_be.Services.Implementations;
 using wm_be.Services.Interfaces;
 using wm_be.Services.Customers;
 using wm_be.Services.InternalTransferItems;
 using wm_be.Services.InternalTransfers;
 using wm_be.Services.Suppliers;
-using Microsoft.AspNetCore.OData;
 using Microsoft.OData.ModelBuilder;
 
 namespace wm_be
@@ -97,7 +94,7 @@ namespace wm_be
             {
                 options.AddPolicy("AdminOnly", policy => policy.RequireRole("Admin"));
                 options.AddPolicy("ManagerOnly", policy => policy.RequireRole("Manager"));
-                options.AddPolicy("Staff",       policy => policy.RequireRole("Staff", "Manager"));
+                options.AddPolicy("Staff", policy => policy.RequireRole("Staff", "Manager"));
             });
 
             // Build app

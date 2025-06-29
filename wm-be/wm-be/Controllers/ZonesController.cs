@@ -10,7 +10,7 @@ namespace wm_be.Controllers
 {
     [Route("api/zones")]
     [ApiController]
-    public class ZonesController : BaseController
+    public class ZonesController : ControllerBase
     {
         private readonly IZonesService _zonesService;
 
