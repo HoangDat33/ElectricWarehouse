@@ -6,8 +6,21 @@ export const API_ENDPOINTS = {
     USER_LIST: '/users',
     USER_DETAIL: '/users',
 
+    SUPPLIER_LIST: '/supplier',
+    SUPPLIER_DETAIL: '/supplier',
+
     ZONE_LIST: '/zones',
 
-    ROLE_LIST: '/roles'
+    ROLE_LIST: '/roles',
+
+    INBOUND_ORDER_LIST: '/InboundOrders',
+    INBOUND_ORDER_DETAIL: '/InboundOrders',
+    INBOUND_ORDER_UPDATE: '/InboundOrders',
+    INBOUND_ORDER_ITEM_LIST: '/InboundOrderItems',
+
+    OUTBOUND_ORDER_LIST: '/OutboundOrders',
+    OUTBOUND_ORDER_DETAIL: '/OutboundOrders',
+    OUTBOUND_ORDER_ITEM_LIST: '/OutboundOrderItems'
+
   };
   

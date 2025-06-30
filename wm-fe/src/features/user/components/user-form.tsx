@@ -163,7 +163,7 @@ export default function UserForm({
                         value={field.value}
                         onValueChange={field.onChange}
                       >
-                        <SelectTrigger>
+                        <SelectTrigger className='w-full'>
                           <SelectValue placeholder='Chọn vai trò' />
                         </SelectTrigger>
                         <SelectContent>
@@ -190,7 +190,7 @@ export default function UserForm({
                         value={String(field.value ?? 0)}
                         onValueChange={value => field.onChange(Number(value))}
                       >
-                        <SelectTrigger>
+                        <SelectTrigger className='w-full'>
                           <SelectValue placeholder='Chọn trạng thái' />
                         </SelectTrigger>
                         <SelectContent>
@@ -214,7 +214,7 @@ export default function UserForm({
                         value={field.value}
                         onValueChange={field.onChange}
                       >
-                        <SelectTrigger>
+                        <SelectTrigger className='w-full'>
                           <SelectValue placeholder='Chọn kho' />
                         </SelectTrigger>
                         <SelectContent>

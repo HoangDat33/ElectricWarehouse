@@ -58,3 +58,133 @@ export function buildODataQuery({ page, limit, status, search }: { page: string;
 
   return params.join('&');
 }
+
+export function buildODataInboundOrdersQuery({ page, limit, status, search }: { page: string; limit: string; status?: string; search?: string }) {
+  const params: string[] = [];
+
+  // Phân trang
+  const skip = (parseInt(page) - 1) * parseInt(limit);
+  params.push(`$top=${limit}`);
+  params.push(`$skip=${skip}`);
+
+  // Lọc status
+  let filter = '';
+  if (status) {
+    filter += `Status eq ${status}`;
+  }
+
+  // Lọc phone hoặc username
+  if (search) {
+    const searchFilter = `contains(supplier/name,'${search}')`;
+    filter += filter ? ` and ${searchFilter}` : searchFilter;
+  }
+
+  if (filter) {
+    params.push(`$filter=${encodeURIComponent(filter)}`);
+  }
+
+  // Thêm sắp xếp nếu cần
+  // params.push(`$orderby=CreatedAt desc`);
+
+  return params.join('&');
+}
+
+export function buildODataInboundOrderItemsQuery({ page, limit, status, search, inboundOrderId }: { page: string; limit: string; status?: string; search?: string; inboundOrderId: string }) {
+  const params: string[] = [];
+
+  // Phân trang
+  const skip = (parseInt(page) - 1) * parseInt(limit);
+  params.push(`$top=${limit}`);
+  params.push(`$skip=${skip}`);
+
+  // Lọc status
+  let filter = '';
+  if (status) {
+    filter += `Status eq ${status}`;
+  }
+
+  // Lọc theo search
+  if (search) {
+    const searchFilter = `contains(supplier/name,'${search}')`;
+    filter += filter ? ` and ${searchFilter}` : searchFilter;
+  }
+
+  // Luôn filter theo inboundOrderId
+  if (inboundOrderId) {
+    const idFilter = `InboundOrderId eq ${inboundOrderId}`; // Bỏ dấu nháy đơn
+    filter += filter ? ` and ${idFilter}` : idFilter;
+  }
+  if (filter) {
+    params.push(`$filter=${encodeURIComponent(filter)}`);
+  }
+
+  // Thêm sắp xếp nếu cần
+  // params.push(`$orderby=CreatedAt desc`);
+
+  return params.join('&');
+}
+
+export function buildODataOutboundOrdersQuery({ page, limit, status, search }: { page: string; limit: string; status?: string; search?: string }) {
+  const params: string[] = [];
+
+  // Phân trang
+  const skip = (parseInt(page) - 1) * parseInt(limit);
+  params.push(`$top=${limit}`);
+  params.push(`$skip=${skip}`);
+
+  // Lọc status
+  let filter = '';
+  if (status) {
+    filter += `Status eq ${status}`;
+  }
+
+  // Lọc phone hoặc username
+  if (search) {
+    const searchFilter = `contains(customer/name,'${search}')`;
+    filter += filter ? ` and ${searchFilter}` : searchFilter;
+  }
+
+  if (filter) {
+    params.push(`$filter=${encodeURIComponent(filter)}`);
+  }
+
+  // Thêm sắp xếp nếu cần
+  // params.push(`$orderby=CreatedAt desc`);
+
+  return params.join('&');
+}
+
+export function buildODataOutboundOrderItemsQuery({ page, limit, status, search, outboundOrderId }: { page: string; limit: string; status?: string; search?: string; outboundOrderId: string }) {
+  const params: string[] = [];
+
+  // Phân trang
+  const skip = (parseInt(page) - 1) * parseInt(limit);
+  params.push(`$top=${limit}`);
+  params.push(`$skip=${skip}`);
+
+  // Lọc status
+  let filter = '';
+  if (status) {
+    filter += `Status eq ${status}`;
+  }
+
+  // Lọc theo search
+  if (search) {
+    const searchFilter = `contains(supplier/name,'${search}')`;
+    filter += filter ? ` and ${searchFilter}` : searchFilter;
+  }
+
+  // Luôn filter theo inboundOrderId
+  if (outboundOrderId) {
+    const idFilter = `OutboundOrderId eq ${outboundOrderId}`; // Bỏ dấu nháy đơn
+    filter += filter ? ` and ${idFilter}` : idFilter;
+  }
+  if (filter) {
+    params.push(`$filter=${encodeURIComponent(filter)}`);
+  }
+
+  // Thêm sắp xếp nếu cần
+  // params.push(`$orderby=CreatedAt desc`);
+
+  return params.join('&');
+}

@@ -1,0 +1,221 @@
+'use client';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue
+} from '@/components/ui/select';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm } from 'react-hook-form';
+import * as z from 'zod';
+
+import { type InboundOrderFormValues, inboundOrderFormSchema } from '@/lib/validations';
+import { toast } from 'sonner';
+import { useEffect, useState } from 'react';
+import { Supplier } from '@/models/models';
+import { getSuppliers } from '@/services/supplier';
+import { buildODataQuery } from '@/lib/utils';
+//import { getSuppliers } from '@/services/supplier';
+
+export default function InboundOrderForm({
+  initialData,
+  id,
+  pageTitle
+}: {
+  initialData: InboundOrderFormValues | null;
+  id: string;
+  pageTitle: string;
+}) {
+  const defaultValues = {
+    supplierId: initialData?.supplierId || '',
+    code: initialData?.code || '',
+    status: initialData?.status ?? 0,
+    totalAmount: initialData?.totalAmount ?? 0,
+    expectedDate: initialData?.expectedDate ? initialData.expectedDate.slice(0, 10) : '',
+    receivedDate: initialData?.receivedDate ? initialData.receivedDate.slice(0, 10) : '',
+    note: initialData?.note || '',
+    createdById: initialData?.createdById || '',
+    approvedById: initialData?.approvedById || '',
+  };
+
+  const form = useForm<z.infer<typeof inboundOrderFormSchema>>({
+    resolver: zodResolver(inboundOrderFormSchema),
+    values: defaultValues
+  });
+
+  const [suppliers, setSuppliers] = useState<Supplier[]>([]);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      // Lấy danh sách nhà cung cấp
+      const queryString = buildODataQuery({
+        page: '1',
+        limit: '100',
+        status: '',
+        search: '',
+      });
+      const data = await getSuppliers(queryString);
+      setSuppliers(data);
+    };
+    fetchData();
+  }, []);
+
+  function onSubmit(values: InboundOrderFormValues) {
+    console.log('Update: ', values);
+  }
+
+  const handleDelete = async () => {
+    try {
+      toast.success('Xóa đơn nhập hàng thành công');
+    } catch (error: any) {
+      const message = typeof error === 'string' ? error : error?.message || 'Có lỗi xảy ra';
+      toast.error(message);
+    }
+  };
+
+  return (
+    <Card className='mx-auto w-full'>
+      <CardHeader>
+        <CardTitle className='text-left text-2xl font-bold'>{pageTitle}</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className='space-y-8'>
+            <div className='grid grid-cols-1 gap-6 md:grid-cols-2'>
+              <FormField
+                control={form.control}
+                name='supplierId'
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Nhà cung cấp</FormLabel>
+                    <FormControl>
+                      <Select value={field.value} onValueChange={field.onChange}>
+                        <SelectTrigger className='w-full'>
+                          <SelectValue placeholder='Chọn nhà cung cấp' />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {suppliers.map((supplier) => (
+                            <SelectItem key={supplier.id} value={supplier.id}>
+                              {supplier.name}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name='code'
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Mã phiếu nhập</FormLabel>
+                    <FormControl>
+                      <Input placeholder='Nhập mã phiếu nhập' {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name='status'
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Trạng thái</FormLabel>
+                    <FormControl>
+                      <Select value={String(field.value ?? 0)} onValueChange={value => field.onChange(Number(value))}>
+                        <SelectTrigger className='w-full'>
+                          <SelectValue placeholder='Chọn trạng thái' />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value='0'>Chờ duyệt</SelectItem>
+                          <SelectItem value='1'>Đã duyệt</SelectItem>
+                          <SelectItem value='2'>Đã nhận</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name='totalAmount'
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Tổng tiền</FormLabel>
+                    <FormControl>
+                      <Input type='number' placeholder='Nhập tổng tiền' {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name='expectedDate'
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Ngày dự kiến</FormLabel>
+                    <FormControl>
+                      <Input type='date' placeholder='Chọn ngày dự kiến' {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name='receivedDate'
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Ngày nhận</FormLabel>
+                    <FormControl>
+                      <Input type='date' placeholder='Chọn ngày nhận' {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name='note'
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Ghi chú</FormLabel>
+                    <FormControl>
+                      <Input placeholder='Nhập ghi chú' {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              {/* Các trường createdById, approvedById, approvedAt, createdAt, updatedAt có thể ẩn hoặc readonly nếu không cho nhập tay */}
+            </div>
+            <div className='flex justify-start gap-2'>
+              <Button type='submit'>Lưu phiếu nhập</Button>
+              {id && (
+                <Button type='button' onClick={handleDelete}>Xóa</Button>
+              )}
+            </div>
+          </form>
+        </Form>
+      </CardContent>
+    </Card>
+  );
+}

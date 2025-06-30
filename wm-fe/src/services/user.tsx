@@ -1,4 +1,4 @@
-import { post, get } from './api'
+import { get } from './api'
 import { API_ENDPOINTS } from '@/constants/api_endpoint';
 
 export const getUsers = async (query: string) => {

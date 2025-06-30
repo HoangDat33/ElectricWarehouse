@@ -1,2 +1,4 @@
 export * from './login.schema';
-export * from './user.schema'
+export * from './user.schema';
+export * from './inboundOrder.schema';
+export * from './outboundOrder.schema';
