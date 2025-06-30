@@ -29,7 +29,7 @@ apiClient.interceptors.response.use(
         if (response?.data.success !== undefined) {
             if (response.data.success) {
                 console.log('Response data:', response.data);
-                return response.data;
+                return response;
             } else {
                 return Promise.reject({
                     message: response.data.message || 'Yêu cầu không thành công',
@@ -38,7 +38,7 @@ apiClient.interceptors.response.use(
                 });
             }
         }
-        return response.data;
+        return response;
     },
     async (error) => {
         const originalRequest = error.config;
