@@ -1,13 +1,10 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using wm_be.DTOs.ProductLocation;
 using wm_be.Helpers;
-using wm_be.Repositories.Interfaces;
 using wm_be.Constants;
-using System;
-using System.Collections.Generic;
-using System.Threading.Tasks;
 using wm_be.Services.Interfaces;
 using Microsoft.AspNetCore.OData.Query;
+using wm_be.Validators.ProductLocation;
 
 namespace wm_be.Controllers
 {
@@ -25,7 +22,9 @@ namespace wm_be.Controllers
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] CreateProductLocationRequestDto productLocationDto)
         {
-            if (!ModelState.IsValid)
+            var validator = new UpdateCreateProductLocationValidator();
+            var validationResult = await validator.ValidateAsync(productLocationDto);
+            if (!validationResult.IsValid)
             {
                 return ApiResponse<string>.ApiFail(
                     message: "Dữ liệu không hợp lệ",
@@ -74,7 +73,9 @@ namespace wm_be.Controllers
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(Guid id, [FromBody] CreateProductLocationRequestDto productLocationDto)
         {
-            if (!ModelState.IsValid)
+            var validator = new UpdateCreateProductLocationValidator();
+            var validationResult = await validator.ValidateAsync(productLocationDto);
+            if (!validationResult.IsValid)
             {
                 return ApiResponse<string>.ApiFail(
                     message: "Dữ liệu không hợp lệ",
