@@ -27,8 +27,6 @@ export default function UserViewPage({
         try {
           const data = await getUser(userId);
           if (data && data.data) {
-            //const mappedData = mapCategoryToFormValues(data.data);
-            console.log(data.data)
             setData(data.data);
           }
         } catch (error) {

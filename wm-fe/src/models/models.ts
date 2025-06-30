@@ -22,3 +22,12 @@ export type User = {
     updatedAt: string; // hoặc Date nếu bạn parse
     deletedAt: string | null; // nullable
 };
+
+export type Role = {
+    id: string,
+    name: string;
+    description: string;
+    createdAt: string; // hoặc Date nếu bạn parse
+    updatedAt: string; // hoặc Date nếu bạn parse
+    deletedAt: string | null; // nullable
+}

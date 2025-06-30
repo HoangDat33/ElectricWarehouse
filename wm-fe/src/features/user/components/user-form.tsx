@@ -23,7 +23,11 @@ import * as z from 'zod';
 
 import { type UserFormValues, userFormSchema } from '@/lib/validations';
 import { toast } from 'sonner';
-import { isGuid } from '@/lib/utils';
+import { buildODataQuery, isGuid } from '@/lib/utils';
+import { useEffect, useState } from 'react';
+import { Role, Zone } from '@/models/models';
+import { getZones } from '@/services/zone';
+import { getRoles } from '@/services/role';
 
 export default function UserForm({
   initialData,
@@ -43,14 +47,33 @@ export default function UserForm({
     status: initialData?.status ?? 0,
     zone: '',
   };
-
+  
   const form = useForm<z.infer<typeof userFormSchema>>({
     resolver: zodResolver(userFormSchema),
     values: defaultUserValues
   });
+  
+  const [zones, setZones] = useState<Zone[]>([])
+  const [roles, setRoles] = useState<Role[]>([])
 
-  function onSubmit(values: z.infer<typeof userFormSchema>) {
-    // Form submission logic would be implemented here
+  useEffect(() => {
+    const fetchData = async () => {
+      const queryString = buildODataQuery({
+        page: '1',
+        limit: '100',
+        status: '',
+        search: '',
+      });
+      const dataZones = await getZones(queryString);
+      const dataRoles = await getRoles(queryString);
+      setZones(dataZones);
+      setRoles(dataRoles.data)
+    }
+    fetchData();
+  },[])
+  
+  function onSubmit(values: UserFormValues) {
+    console.log("Update: " , values)
   }
 
   const handleDelete = async () => {
@@ -136,7 +159,21 @@ export default function UserForm({
                   <FormItem>
                     <FormLabel>Vai trò</FormLabel>
                     <FormControl>
-                      <Input placeholder='Nhập vai trò' {...field} />
+                      <Select
+                        value={field.value}
+                        onValueChange={field.onChange}
+                      >
+                        <SelectTrigger>
+                          <SelectValue placeholder='Chọn vai trò' />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {roles.map((role) => (
+                            <SelectItem key={role.id} value={role.name}>
+                              {role.name}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -173,7 +210,21 @@ export default function UserForm({
                   <FormItem>
                     <FormLabel>Kho (Zone)</FormLabel>
                     <FormControl>
-                      <Input placeholder='Nhập tên kho' {...field} />
+                      <Select
+                        value={field.value}
+                        onValueChange={field.onChange}
+                      >
+                        <SelectTrigger>
+                          <SelectValue placeholder='Chọn kho' />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {zones.map((zone) => (
+                            <SelectItem key={zone.id} value={zone.id}>
+                              {zone.name}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
                     </FormControl>
                     <FormMessage />
                   </FormItem>
