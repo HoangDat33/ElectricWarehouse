@@ -6,6 +6,8 @@ using wm_be.Helpers;
 using wm_be.Services.Interfaces;
 using wm_be.Constants;
 using Microsoft.AspNetCore.OData.Query;
+using Humanizer;
+using wm_be.Validators.Product;
 
 namespace wm_be.Controllers
 {
@@ -23,7 +25,9 @@ namespace wm_be.Controllers
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] CreateProductRequestDto productDto)
         {
-            if (!ModelState.IsValid)
+            var validator = new CreateUpdateProductDtoValidator();
+            var validationResult = await validator.ValidateAsync(productDto);
+            if (!validationResult.IsValid)
             {
                 return ApiResponse<string>.ApiFail(
                     message: "Dữ liệu không hợp lệ",
@@ -72,7 +76,9 @@ namespace wm_be.Controllers
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(Guid id, [FromBody] CreateProductRequestDto productDto)
         {
-            if (!ModelState.IsValid)
+            var validator = new CreateUpdateProductDtoValidator();
+            var validationResult = await validator.ValidateAsync(productDto);
+            if (!validationResult.IsValid)
             {
                 return ApiResponse<string>.ApiFail(
                     message: "Dữ liệu không hợp lệ",
