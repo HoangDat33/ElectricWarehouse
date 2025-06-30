@@ -16,4 +16,11 @@ export interface Product {
     updatedAt: string;
     deletedAt: string | null;
   }
+
+export interface Category {
+  name: string;
+  description: string;
+}
+
+  
   

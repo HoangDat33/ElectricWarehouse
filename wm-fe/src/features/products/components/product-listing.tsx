@@ -1,8 +1,6 @@
 "use client"
 
 import { useMemo, useEffect, useState } from 'react';
-import { useQueryState, parseAsInteger, parseAsString } from 'nuqs';
-
 import { getProducts } from '@/services/products';
 import { ProductTable } from './product-tables';
 import { columns } from './product-tables/columns';
