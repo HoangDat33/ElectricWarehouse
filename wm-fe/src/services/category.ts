@@ -17,23 +17,23 @@ export const getCategoryById = async (id: string) => {
   }
 };
 
-export const createCategory = async (name: string, description: string) => {
+export const createCategory = async (name: string, description: string, parentId?: string) => {
   try {
       return await post(API_ENDPOINTS.CATEGORIES_CREATE, {
           name: name,
-          description: description
+          description: description,
+          parentId: parentId,
       });
   } catch (error: any) {
       throw new Error("Lỗi khi tạo danh mục: " + (error?.message || String(error)));
   }
 };
 
-export const updateCategory = async (id: string, name: string, description: string) => {
+export const updateCategory = async (id: string, data: { name: string, description: string, parentId?: string }) => {
   try {
       return await put(API_ENDPOINTS.CATEGORIES_UPDATE, {
           id: id,
-          name: name,
-          description: description
+          ...data
       });
   } catch (error: any) {
       throw new Error("Lỗi khi cập nhật danh mục: " + (error?.message || String(error)));

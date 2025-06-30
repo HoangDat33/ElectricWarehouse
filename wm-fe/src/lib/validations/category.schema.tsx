@@ -6,7 +6,8 @@ export const categoryFormSchema = z.object({
     }),
     description: z.string().min(10, {
         message: 'Mô tả phải có nhiều hơn 10 kí tự'
-    })
+    }),
+    parentId: z.string().optional(),
 });
 
 export type CategoryFormValues = z.infer<typeof categoryFormSchema>;

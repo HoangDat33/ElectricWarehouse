@@ -4,20 +4,18 @@ import { Category } from '@/models/models';
 import { Column, ColumnDef } from '@tanstack/react-table';
 import { Text } from 'lucide-react';
 import { CellAction } from './cell-action';
-import { format } from 'date-fns';
-import { vi } from 'date-fns/locale';
 
 export const columns: ColumnDef<Category>[] = [
   {
     id: 'name',
     accessorKey: 'name',
     header: ({ column }: { column: Column<Category, unknown> }) => (
-      <DataTableColumnHeader column={column} title='Tên sản phẩm' />
+      <DataTableColumnHeader column={column} title='Tên danh mục' />
     ),
     cell: ({ cell }: { cell: any }) => <div>{cell.getValue()}</div>,
     meta: {
-      label: 'Tên thể loại sản phẩm',
-      placeholder: 'Tìm kiếm thể loại sản phẩm',
+      label: 'Tên danh mục',
+      placeholder: 'Tìm kiếm danh mục...',
       variant: 'text',
       icon: Text
     },
@@ -29,6 +27,13 @@ export const columns: ColumnDef<Category>[] = [
     header: 'Mô tả',
     meta: {
       label: 'Mô tả',
+    }
+  },
+  {
+    accessorKey: 'parentId',
+    header: 'Danh mục cha',
+    meta: {
+      label: 'Danh mục cha'
     }
   },
   {
