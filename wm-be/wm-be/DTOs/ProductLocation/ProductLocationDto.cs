@@ -1,4 +1,5 @@
 ﻿using wm_be.DTOs.Product;
+using wm_be.DTOs.Zone;
 
 namespace wm_be.DTOs.ProductLocation
 {
@@ -9,6 +10,6 @@ namespace wm_be.DTOs.ProductLocation
         public int Quantity { get; set; } // Số lượng hàng hóa tại vị trí này
         public ProductDto Product { get; set; } // Navigation property to Product
         public DateTime UpdateAt { get; set; } = DateTime.Now; // Ngày cập nhật vị trí hàng hóa
-        //public Zone Zone { get; set; } // Navigation property to Zone
+        public ZoneDto Zone { get; set; } // Navigation property to Zone
     }
 }

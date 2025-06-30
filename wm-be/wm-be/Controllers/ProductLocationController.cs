@@ -7,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using wm_be.Services.Interfaces;
+using Microsoft.AspNetCore.OData.Query;
 
 namespace wm_be.Controllers
 {
@@ -27,9 +28,9 @@ namespace wm_be.Controllers
             if (!ModelState.IsValid)
             {
                 return ApiResponse<string>.ApiFail(
-                    "Dữ liệu không hợp lệ",
-                    ModelState,
-                    ErrorCode.ValidationFailed
+                    message: "Dữ liệu không hợp lệ",
+                    errorCode: ErrorCode.ValidationError,
+                    statusCode: StatusCodes.Status400BadRequest
                 );
             }
 
@@ -37,9 +38,9 @@ namespace wm_be.Controllers
             if (createdProductLocation == null)
             {
                 return ApiResponse<string>.ApiFail(
-                    "Sản phẩm hoặc vùng kho không hợp lệ",
-                    new { ProductId = productLocationDto.ProductId, ZoneId = productLocationDto.ZoneId, Error = "Không tìm thấy sản phẩm hoặc vùng kho" },
-                    ErrorCode.ResourceNotFound
+                    message: "Dữ liệu không hợp lệ",
+                    errorCode: ErrorCode.ValidationError,
+                    statusCode: StatusCodes.Status400BadRequest
                 );
             }
 
@@ -47,6 +48,7 @@ namespace wm_be.Controllers
         }
 
         [HttpGet]
+        [EnableQuery(PageSize = 20, MaxTop = 100)]
         public async Task<IActionResult> GetAll()
         {
             var productLocations = await _productLocationService.GetAllAsync();
@@ -60,9 +62,9 @@ namespace wm_be.Controllers
             if (productLocation == null)
             {
                 return ApiResponse<string>.ApiFail(
-                    "Vị trí sản phẩm không tồn tại",
-                    new { ProductLocationId = id, Error = "Không tìm thấy" },
-                    ErrorCode.ResourceNotFound
+                    message: "Vị trí sản phẩm không tồn tại",
+                    errorCode: ErrorCode.NotFound,
+                    statusCode: StatusCodes.Status404NotFound
                 );
             }
 
@@ -75,9 +77,9 @@ namespace wm_be.Controllers
             if (!ModelState.IsValid)
             {
                 return ApiResponse<string>.ApiFail(
-                    "Dữ liệu không hợp lệ",
-                    ModelState,
-                    ErrorCode.ValidationFailed
+                    message: "Dữ liệu không hợp lệ",
+                    errorCode: ErrorCode.ValidationError,
+                    statusCode: StatusCodes.Status400BadRequest
                 );
             }
 
@@ -85,9 +87,9 @@ namespace wm_be.Controllers
             if (updatedProductLocation == null)
             {
                 return ApiResponse<string>.ApiFail(
-                    "Không tìm thấy vị trí sản phẩm",
-                    new { ProductLocationId = id, Error = "Không tồn tại" },
-                    ErrorCode.ResourceNotFound
+                    message: "Vị trí sản phẩm không tồn tại",
+                    errorCode: ErrorCode.NotFound,
+                    statusCode: StatusCodes.Status404NotFound
                 );
             }
 
@@ -101,9 +103,9 @@ namespace wm_be.Controllers
             if (!result)
             {
                 return ApiResponse<string>.ApiFail(
-                    "Không thể xóa vị trí sản phẩm. Vị trí không tồn tại hoặc đang được sử dụng.",
-                    new { ProductLocationId = id, Error = "Không tồn tại hoặc có phụ thuộc" },
-                    ErrorCode.DependencyFailure
+                    message: "Không thể xóa vì có ràng buộc",
+                    errorCode: ErrorCode.DependencyFailure,
+                    statusCode: StatusCodes.Status424FailedDependency
                 );
             }
 

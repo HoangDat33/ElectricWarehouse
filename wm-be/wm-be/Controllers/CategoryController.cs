@@ -6,6 +6,7 @@ using wm_be.Constants;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.OData.Query;
 
 namespace wm_be.Controllers
 {
@@ -46,6 +47,7 @@ namespace wm_be.Controllers
         }
 
         [HttpGet]
+        [EnableQuery(PageSize = 20, MaxTop = 100)]
         public async Task<IActionResult> GetAll()
         {
             var categories = await _categoriesService.GetAllAsync();

@@ -28,6 +28,6 @@ namespace wm_be.Mappings
             CreateMap<OutboundOrder, OutboundOrderDto>();
             CreateMap<OutboundOrderItem, OutboundOrderItemDto>()
                 .ForMember(dest => dest.Product, opt => opt.MapFrom(src => src.ProductJsonDeSerialize));
-                .ForMember(dest => dest.Product, opt => opt.MapFrom(src => src.ProductJsonDeSerialize));        }
+        }
     }
 }
