@@ -83,6 +83,10 @@ namespace wm_be
             builder.Services.AddScoped<IOutboundOrderItemService, OutboundOrderItemService>();
             builder.Services.AddScoped<IOutboundOrderItemRepository, OutboundOrderItemRepository>();
 
+            // Product Location
+            builder.Services.AddScoped<IProductLocationService, ProductLocationService>();
+            builder.Services.AddScoped<IProductLocationRepository, ProductLocationRepository>();
+
             // ─── Swagger / JWT / AutoMapper ───────────────────────────────────────
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddCustomSwagger();

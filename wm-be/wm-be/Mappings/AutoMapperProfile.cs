@@ -4,6 +4,7 @@ using wm_be.DTOs.Category;
 using wm_be.DTOs.InboundOrder;
 using wm_be.DTOs.OutboundOrder;
 using wm_be.DTOs.Product;
+using wm_be.DTOs.ProductLocation;
 
 namespace wm_be.Mappings
 {
@@ -17,6 +18,10 @@ namespace wm_be.Mappings
             CreateMap<CreateProductRequestDto, Product>();
             CreateMap<Product, ProductDto>();
             CreateMap<ProductDto, Product>();
+
+            CreateMap<ProductLocation, ProductLocationDto>();
+            CreateMap<ProductLocationDto, ProductLocation>();
+            CreateMap<CreateProductLocationRequestDto, ProductLocation>();
             CreateMap<InboundOrder, InboundOrderDto>();
             CreateMap<InboundOrderItem, InboundOrderItemDto>()
                 .ForMember(dest => dest.Product, opt => opt.MapFrom(src => src.ProductJsonDeSerialize));

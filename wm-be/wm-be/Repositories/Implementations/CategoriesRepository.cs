@@ -6,15 +6,10 @@ using wm_be.Repositories.Interfaces;
 
 namespace wm_be.Repositories.Implementations
 {
-    public class CategoriesRepository : ICategoriesRepository
+    public class CategoriesRepository : BaseRepository,ICategoriesRepository
     {
-        private readonly WarehouseManagementDbContext _context;
-        private readonly IMapper _mapper;
-
-        public CategoriesRepository(WarehouseManagementDbContext context, IMapper mapper)
+        public CategoriesRepository(WarehouseManagementDbContext context, IMapper mapper) : base(context, mapper)
         {
-            _context = context;
-            _mapper = mapper;
         }
 
         public async Task<Category?> CreateAsync(CreateCategoryRequestDto category)
