@@ -11,7 +11,7 @@ namespace wm_be.Services.Interfaces
         Task<bool> UpdateAsync(UpdateUserDto dto);
         Task<bool> DeleteAsync(Guid id);
         Task<User> CheckUserExitAsync(string username, string password);
-        Task<bool> CheckEmailOrUsernameExitAsync(string email, string username); 
+        Task<bool> CheckEmailOrUsernameExitAsync(string email, string username);
         Task<List<UserResp>> GetAllByRole(Guid roleId);
     }
 }

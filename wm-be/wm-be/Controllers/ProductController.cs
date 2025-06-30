@@ -25,9 +25,9 @@ namespace wm_be.Controllers
             if (!ModelState.IsValid)
             {
                 return ApiResponse<string>.ApiFail(
-                    "Dữ liệu không hợp lệ",
-                    ModelState,
-                    ErrorCode.ValidationFailed
+                    message: "Dữ liệu không hợp lệ",
+                    errorCode: ErrorCode.ValidationError,
+                    statusCode: StatusCodes.Status400BadRequest
                 );
             }
 
@@ -35,9 +35,9 @@ namespace wm_be.Controllers
             if (product == null)
             {
                 return ApiResponse<string>.ApiFail(
-                    "Mã SKU đã tồn tại",
-                    new { SKU = productDto.SKU, Error = "Trùng SKU" },
-                    ErrorCode.ResourceAlreadyExists
+                    message: "Mã SKU đã tồn tại",
+                    errorCode: ErrorCode.Duplicated,
+                    statusCode: StatusCodes.Status409Conflict
                 );
             }
 
@@ -58,9 +58,9 @@ namespace wm_be.Controllers
             if (product == null)
             {
                 return ApiResponse<string>.ApiFail(
-                    "Sản phẩm không tồn tại",
-                    new { ProductId = id, Error = "Không tìm thấy" },
-                    ErrorCode.ResourceNotFound
+                    message: "Sản phẩm không tồn tại",
+                    errorCode: ErrorCode.NotFound,
+                    statusCode: StatusCodes.Status404NotFound
                 );
             }
 
@@ -73,9 +73,9 @@ namespace wm_be.Controllers
             if (!ModelState.IsValid)
             {
                 return ApiResponse<string>.ApiFail(
-                    "Dữ liệu không hợp lệ",
-                    ModelState,
-                    ErrorCode.ValidationFailed
+                    message: "Dữ liệu không hợp lệ",
+                    errorCode: ErrorCode.ValidationError,
+                    statusCode: StatusCodes.Status400BadRequest
                 );
             }
 
@@ -83,9 +83,9 @@ namespace wm_be.Controllers
             if (updatedProduct == null)
             {
                 return ApiResponse<string>.ApiFail(
-                    "Không tìm thấy sản phẩm hoặc mã SKU đã tồn tại",
-                    new { ProductId = id, SKU = productDto.SKU, Error = "Không tồn tại hoặc SKU trùng" },
-                    ErrorCode.ResourceAlreadyExists
+                    message: "Không tìm thấy sản phẩm hoặc mã SKU đã tồn tại",
+                    errorCode: ErrorCode.Duplicated,
+                    statusCode: StatusCodes.Status409Conflict
                 );
             }
 
@@ -99,9 +99,9 @@ namespace wm_be.Controllers
             if (!deleted)
             {
                 return ApiResponse<string>.ApiFail(
-                    "Sản phẩm không tồn tại hoặc đã bị xoá trước đó",
-                    new { ProductId = id, Error = "Không tìm thấy hoặc đã xoá" },
-                    ErrorCode.ResourceNotFound
+                    message: "Sản phẩm không tồn tại hoặc đã bị xoá trước đó",
+                    errorCode: ErrorCode.NotFound,
+                    statusCode: StatusCodes.Status404NotFound
                 );
             }
 

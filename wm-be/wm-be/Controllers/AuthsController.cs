@@ -1,12 +1,11 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using static wm_be.Databases.Models.Enums;
-using wm_be.Databases.Models;
 using wm_be.DTOs.Auth;
 using wm_be.DTOs.Users;
 using wm_be.Services.Interfaces;
 using wm_be.Helpers;
 using wm_be.Constants;
+using wm_be.Validators.Users;
 
 namespace wm_be.Controllers
 {
@@ -29,17 +28,14 @@ namespace wm_be.Controllers
         public async Task<IActionResult> Login([FromBody] LoginRequestDto dto)
         {
             await Console.Out.WriteLineAsync(dto.Username);
+
             var user = await _userService.CheckUserExitAsync(dto.Username, dto.Password);
             if (user == null)
             {
                 return ApiResponse<string>.ApiFail(
                     message: "Xác thực người dùng thất bại",
-                    errors: new
-                    {
-                        Field = "Username",
-                        Error = "Không tồn tại"
-                    },
-                    code: ErrorCode.UserNotFound
+                    errorCode: ErrorCode.Unauthorized,
+                    statusCode: StatusCodes.Status401Unauthorized
                 );
             }
 
@@ -47,12 +43,8 @@ namespace wm_be.Controllers
             {
                 return ApiResponse<string>.ApiFail(
                     message: "Xác thực người dùng thất bại",
-                    errors: new
-                    {
-                        Field = "Password",
-                        Error = "Mật khẩu không chính xác"
-                    },
-                    code: ErrorCode.UserNotFound
+                    errorCode: ErrorCode.Unauthorized,
+                    statusCode: StatusCodes.Status401Unauthorized
                 );
             }
 
@@ -79,12 +71,34 @@ namespace wm_be.Controllers
         [HttpPost("register")]
         public async Task<IActionResult> Register([FromBody] RegisterRequestDto dto)
         {
+            var role = await _roleService.GetByNameAsync(RoleName.Staff);
+            var validator = new CreateUserDtoValidator();
+
+            var createUserDto = new CreateUserDto
+            {
+                Email = dto.Email,
+                Username = dto.Username,
+                Password = dto.Password,
+                Status = UserStatus.Active,
+                Role = role
+            };
+
+            var validationResult = await validator.ValidateAsync(createUserDto);
+            if (!validationResult.IsValid)
+            {
+                return ApiResponse<string>.ApiFail(
+                    message: "Dữ liệu không hợp lệ",
+                    errorCode: ErrorCode.ValidationError,
+                    statusCode: StatusCodes.Status400BadRequest
+                );
+            }
+
             if (!ModelState.IsValid)
             {
                 return ApiResponse<string>.ApiFail(
                     message: "Dữ liệu không hợp lệ",
-                    errors: ModelState,
-                    code: ErrorCode.ValidationError
+                    errorCode: ErrorCode.ValidationError,
+                    statusCode: StatusCodes.Status400BadRequest
                 );
             }
 
@@ -92,35 +106,21 @@ namespace wm_be.Controllers
             {
                 return ApiResponse<string>.ApiFail(
                     message: "Email hoặc Username đã tồn tại",
-                    errors: new
-                    {
-                        Email = dto.Email,
-                        Username = dto.Username
-                    },
-                    code: ErrorCode.Duplicated
+                    errorCode: ErrorCode.Duplicated,
+                    statusCode: StatusCodes.Status409Conflict
                 );
             }
 
-            var role = await _roleService.GetByNameAsync(RoleName.Staff);
-
             try
             {
-                var createUserDto = new CreateUserDto
-                {
-                    Email = dto.Email,
-                    Username = dto.Username,
-                    Password = dto.Password,
-                    Status = UserStatus.Active,
-                    Role = role
-                };
-
                 var newUser = await _userService.RegisterAsync(createUserDto);
 
                 if (newUser == null)
                 {
                     return ApiResponse<string>.ApiFail(
                         message: "Đăng ký thất bại, vui lòng thử lại sau!",
-                        code: ErrorCode.ServerError
+                        errorCode: ErrorCode.ServerError,
+                        statusCode: StatusCodes.Status500InternalServerError
                     );
                 }
 
@@ -132,14 +132,14 @@ namespace wm_be.Controllers
                     RegisteredAt = newUser.CreatedAt
                 };
 
-                return StatusCode(201, ApiResponse<RegisterResponseDto>.Ok(response, "Đăng ký thành công"));
+                return ApiResponse<RegisterResponseDto>.ApiOk(response, "Đăng ký thành công");
             }
             catch (Exception ex)
             {
                 return ApiResponse<string>.ApiFail(
                     message: "Đã xảy ra lỗi trong quá trình xử lý",
-                    errors: ex.Message,
-                    code: ErrorCode.ServerError
+                    errorCode: ErrorCode.ServerError,
+                    statusCode: StatusCodes.Status500InternalServerError
                 );
             }
         }

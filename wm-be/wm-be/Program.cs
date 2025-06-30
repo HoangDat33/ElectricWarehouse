@@ -1,14 +1,17 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.OData;
 using wm_be.Configurations;
 using wm_be.Databases.Models;
-using wm_be.Services.Interfaces;
-using wm_be.Services.Implementations;
+using wm_be.Middlewares;
 using wm_be.Repositories.Implementations;
 using wm_be.Repositories.Interfaces;
+using wm_be.Services.Implementations;
+using wm_be.Services.Interfaces;
 using wm_be.Services.Customers;
 using wm_be.Services.InternalTransferItems;
 using wm_be.Services.InternalTransfers;
 using wm_be.Services.Suppliers;
+using Microsoft.OData.ModelBuilder;
 
 namespace wm_be
 {
@@ -17,34 +20,68 @@ namespace wm_be
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
-
-            // Add services to the container.
-            builder.Services.AddControllers();
+            // Add controller & Odata
+            builder.Services.AddControllers().AddOData(opt =>
+            {
+                var odataBuilder = new ODataConventionModelBuilder();
+                opt.AddRouteComponents("odata", odataBuilder.GetEdmModel())
+                    .Select()
+                    .Filter()
+                    .OrderBy()
+                    .Expand()
+                    .Count()
+                    .SetMaxTop(100);
+            });
 
             // DI DbContext
             builder.Services.AddDbContext<WarehouseManagementDbContext>(options =>
                 options.UseSqlServer(builder.Configuration.GetConnectionString("MyCnn"))
             );
 
-            // Add DI Service & Repository
+            // ─── DI for Zones ───────────────────────────────────────
+            builder.Services.AddScoped<IZonesRepository, ZonesRepository>();
+            builder.Services.AddScoped<IZonesService, ZonesService>();
 
-            // Token
+            // ─── DI for Token ───────────────────────────────────────
             builder.Services.AddScoped<ITokenService, TokenService>();
 
-            // User
-            builder.Services.AddScoped<IUserService, UserService>();
+            // ─── DI for Users ───────────────────────────────────────
             builder.Services.AddScoped<IUserRepository, UserRepository>();
+            builder.Services.AddScoped<IUserService, UserService>();
 
-            // Role
-            builder.Services.AddScoped<IRoleService, RoleService>();
+            // ─── DI for Roles ───────────────────────────────────────
             builder.Services.AddScoped<IRoleRepository, RoleRepository>();
-            // Category
-            builder.Services.AddScoped<ICategoriesService, CategoriesService>();
-            builder.Services.AddScoped<ICategoriesRepository, CategoriesRepository>();
+            builder.Services.AddScoped<IRoleService, RoleService>();
 
-            // Product
-            builder.Services.AddScoped<IProductService, ProductService>();
+            // ─── DI for Categories ─────────────────────────────────
+            builder.Services.AddScoped<ICategoriesRepository, CategoriesRepository>();
+            builder.Services.AddScoped<ICategoriesService, CategoriesService>();
+
+            // ─── DI for Products ───────────────────────────────────
             builder.Services.AddScoped<IProductRepository, ProductRepository>();
+            builder.Services.AddScoped<IProductService, ProductService>();
+
+            // ─── DI for Customers, Suppliers, InternalTransfers ────
+            builder.Services.AddScoped<ICustomerService, CustomerService>();
+            builder.Services.AddScoped<ISupplierService, SupplierService>();
+            builder.Services.AddScoped<IInternalTransferService, InternalTransferService>();
+            builder.Services.AddScoped<IInternalTransferItemService, InternalTransferItemService>();
+
+            // InboundOrder
+            builder.Services.AddScoped<IInboundOrderService, InboundOrderService>();
+            builder.Services.AddScoped<IInboundOrderRepository, InboundOrderRepository>();
+
+            // InboundOrderItem
+            builder.Services.AddScoped<IInboundOrderItemService, InboundOrderItemService>();
+            builder.Services.AddScoped<IInboundOrderItemRepository, InboundOrderItemRepository>();
+
+            // OutboundOrder
+            builder.Services.AddScoped<IOutboundOrderService, OutboundOrderService>();
+            builder.Services.AddScoped<IOutboundOrderRepository, OutboundOrderRepository>();
+
+            // OutboundOrderItem
+            builder.Services.AddScoped<IOutboundOrderItemService, OutboundOrderItemService>();
+            builder.Services.AddScoped<IOutboundOrderItemRepository, OutboundOrderItemRepository>();
 
             // Product Location
             builder.Services.AddScoped<IProductLocationService, ProductLocationService>();
@@ -54,8 +91,9 @@ namespace wm_be
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddCustomSwagger();
             builder.Services.AddJwtAuthentication(builder.Configuration);
+            builder.Services.AddAutoMapper(typeof(Program).Assembly);
 
-            // Cors
+            // ─── CORS ───────────────────────────────────────────────
             builder.Services.AddCors(options =>
             {
                 options.AddDefaultPolicy(policy =>
@@ -67,7 +105,7 @@ namespace wm_be
                 });
             });
 
-            // Add Policy
+            // ─── Authorization Policies ────────────────────────────
             builder.Services.AddAuthorization(options =>
             {
                 options.AddPolicy("AdminOnly", policy => policy.RequireRole("Admin"));
@@ -75,17 +113,13 @@ namespace wm_be
                 options.AddPolicy("Staff", policy => policy.RequireRole("Staff", "Manager"));
             });
 
-            // Mapper: Dùng để map giữa DTO - Entity
-            builder.Services.AddAutoMapper(typeof(Program));
-            builder.Services.AddScoped<ICustomerService, CustomerService>();
-            builder.Services.AddScoped<ISupplierService, SupplierService>();
-            builder.Services.AddScoped<IInternalTransferService, InternalTransferService>();
-            builder.Services.AddScoped<IInternalTransferItemService, InternalTransferItemService>();
-
-            // Build App
+            // Build app
             var app = builder.Build();
 
-            // Environment-based Swagger UI
+            // Global exception handler
+            app.UseMiddleware<GlobalExceptionMiddleware>();
+
+            // Swagger UI in Development/Staging
             if (app.Environment.IsDevelopment() || app.Environment.IsStaging())
             {
                 app.UseSwagger();
@@ -95,26 +129,20 @@ namespace wm_be
                     c.RoutePrefix = "swagger";
                 });
             }
-            // Use cors
-            app.UseCors();
 
-            // Configure the HTTP request pipeline
+            // CORS, HTTPS, Static files, Routing, Auth
+            app.UseCors();
             if (!app.Environment.IsDevelopment())
             {
                 app.UseExceptionHandler("/Error");
                 app.UseHsts();
             }
-
             app.UseHttpsRedirection();
             app.UseStaticFiles();
-
             app.UseRouting();
-
             app.UseAuthentication();
             app.UseAuthorization();
-
             app.MapControllers();
-
             app.Run();
         }
     }
