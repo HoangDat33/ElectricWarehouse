@@ -4,7 +4,11 @@ export const API_ENDPOINTS = {
     REGISTER: '/auth/register',
 
 
-    PRODUCT_LIST: '/product',
+    PRODUCT_LIST: '/product/list',
+    PRODUCT_CREATE: '/product/create',
+    PRODUCT_UPDATE: '/product/update',
+    PRODUCT_DELETE: '/product/delete',
+    PRODUCT_DETAIL: '/product/detail',
 
 
     CATEGORY_LIST: '/category/list',

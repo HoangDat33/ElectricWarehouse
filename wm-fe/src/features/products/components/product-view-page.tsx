@@ -1,24 +1,26 @@
-import { fakeProducts, Product } from '@/constants/mock-api';
 import { notFound } from 'next/navigation';
 import ProductForm from './product-form';
+import { getProductById } from '@/services/products';
 
-type TProductViewPageProps = {
+interface TProductViewPageProps {
   productId: string;
-};
+}
 
-export default async function ProductViewPage({
-  productId
-}: TProductViewPageProps) {
+export default async function ProductViewPage({ productId }: TProductViewPageProps) {
   let product = null;
   let pageTitle = 'Create New Product';
 
   if (productId !== 'new') {
-    const data = await fakeProducts.getProductById(Number(productId));
-    product = data.product as Product;
-    if (!product) {
+    try {
+      const response = await getProductById(productId);
+      if (!response?.data?.data) {
+        notFound();
+      }
+      product = response.data.data;
+      pageTitle = 'Edit Product';
+    } catch (error) {
       notFound();
     }
-    pageTitle = `Edit Product`;
   }
 
   return <ProductForm initialData={product} pageTitle={pageTitle} />;

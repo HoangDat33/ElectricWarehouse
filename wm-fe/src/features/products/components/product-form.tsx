@@ -20,10 +20,15 @@ import {
   SelectValue
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import { Product } from '@/constants/mock-api';
+import { Product } from '@/models/models';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import * as z from 'zod';
+import { useEffect, useState } from 'react';
+import { getCategory } from '@/services/category';
+import { createProduct, updateProduct } from '@/services/products';
+import { toast } from 'sonner';
+import { useRouter } from 'next/navigation';
 
 const MAX_FILE_SIZE = 5000000;
 const ACCEPTED_IMAGE_TYPES = [
@@ -34,25 +39,19 @@ const ACCEPTED_IMAGE_TYPES = [
 ];
 
 const formSchema = z.object({
-  image: z
-    .any()
-    .refine((files) => files?.length == 1, 'Image is required.')
-    .refine(
-      (files) => files?.[0]?.size <= MAX_FILE_SIZE,
-      `Max file size is 5MB.`
-    )
-    .refine(
-      (files) => ACCEPTED_IMAGE_TYPES.includes(files?.[0]?.type),
-      '.jpg, .jpeg, .png and .webp files are accepted.'
-    ),
+  sku: z.string().optional(),
   name: z.string().min(2, {
     message: 'Product name must be at least 2 characters.'
   }),
-  category: z.string(),
-  price: z.number(),
   description: z.string().min(10, {
     message: 'Description must be at least 10 characters.'
-  })
+  }),
+  price: z.number(),
+  categoryId: z.string(),
+  unit: z.string().min(1, { message: 'Unit is required.' }),
+  barcode: z.string().min(1, { message: 'Barcode is required.' }),
+  batchTracking: z.boolean(),
+  expiryDate: z.string().optional(),
 });
 
 export default function ProductForm({
@@ -62,11 +61,32 @@ export default function ProductForm({
   initialData: Product | null;
   pageTitle: string;
 }) {
+  const [categories, setCategories] = useState<any[]>([]);
+  const router = useRouter();
+
+  useEffect(() => {
+    async function fetchCategories() {
+      try {
+        const response = await getCategory();
+        setCategories(response.data?.data || []);
+      } catch (error) {
+        toast.error('Không thể tải danh sách danh mục');
+        setCategories([]);
+      }
+    }
+    fetchCategories();
+  }, []);
+
   const defaultValues = {
+    sku: initialData?.sku || '',
     name: initialData?.name || '',
-    category: initialData?.category || '',
+    description: initialData?.description || '',
     price: initialData?.price || 0,
-    description: initialData?.description || ''
+    categoryId: initialData?.categoryId || '',
+    unit: initialData?.unit || '',
+    barcode: initialData?.barcode || '',
+    batchTracking: initialData?.batchTracking || false,
+    expiryDate: initialData?.expiryDate || '',
   };
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -74,8 +94,30 @@ export default function ProductForm({
     values: defaultValues
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    // Form submission logic would be implemented here
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    try {
+      const payload = {
+        SKU: values.sku,
+        Name: values.name,
+        Description: values.description,
+        Price: Number(values.price),
+        CategoryId: values.categoryId,
+        Unit: values.unit,
+        Barcode: values.barcode,
+        BatchTracking: values.batchTracking,
+        ExpiryDate: values.expiryDate ? new Date(values.expiryDate).toISOString() : null,
+      };
+      if (initialData && initialData.sku) {
+        await updateProduct(initialData.sku, payload);
+        toast.success('Cập nhật sản phẩm thành công');
+      } else {
+        await createProduct(payload);
+        toast.success('Thêm sản phẩm thành công');
+      }
+      router.push('/dashboard/product');
+    } catch (error: any) {
+      toast.error(error?.message || 'Có lỗi xảy ra');
+    }
   }
 
   return (
@@ -88,33 +130,24 @@ export default function ProductForm({
       <CardContent>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className='space-y-8'>
-            <FormField
-              control={form.control}
-              name='image'
-              render={({ field }) => (
-                <div className='space-y-6'>
-                  <FormItem className='w-full'>
-                    <FormLabel>Images</FormLabel>
+            <div className='grid grid-cols-1 gap-6 md:grid-cols-2'>
+              <FormField
+                control={form.control}
+                name='sku'
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>SKU</FormLabel>
                     <FormControl>
-                      <FileUploader
-                        value={field.value}
-                        onValueChange={field.onChange}
-                        maxFiles={4}
-                        maxSize={4 * 1024 * 1024}
-                        // disabled={loading}
-                        // progresses={progresses}
-                        // pass the onUpload function here for direct upload
-                        // onUpload={uploadFiles}
-                        // disabled={isUploading}
+                      <Input
+                        placeholder='Nhập mã SKU'
+                        {...field}
+                        disabled={!!initialData && !!initialData.sku}
                       />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
-                </div>
-              )}
-            />
-
-            <div className='grid grid-cols-1 gap-6 md:grid-cols-2'>
+                )}
+              />
               <FormField
                 control={form.control}
                 name='name'
@@ -130,27 +163,23 @@ export default function ProductForm({
               />
               <FormField
                 control={form.control}
-                name='category'
+                name='categoryId'
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Category</FormLabel>
                     <Select
-                      onValueChange={(value) => field.onChange(value)}
-                      value={field.value[field.value.length - 1]}
+                      onValueChange={field.onChange}
+                      value={field.value}
                     >
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder='Select categories' />
+                          <SelectValue placeholder='Select category' />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value='beauty'>Beauty Products</SelectItem>
-                        <SelectItem value='electronics'>Electronics</SelectItem>
-                        <SelectItem value='clothing'>Clothing</SelectItem>
-                        <SelectItem value='home'>Home & Garden</SelectItem>
-                        <SelectItem value='sports'>
-                          Sports & Outdoors
-                        </SelectItem>
+                        {categories.map((cat) => (
+                          <SelectItem key={cat.id} value={cat.id}>{cat.name}</SelectItem>
+                        ))}
                       </SelectContent>
                     </Select>
                     <FormMessage />
@@ -169,6 +198,7 @@ export default function ProductForm({
                         step='0.01'
                         placeholder='Enter price'
                         {...field}
+                        onChange={e => field.onChange(e.target.value === '' ? '' : Number(e.target.value))}
                       />
                     </FormControl>
                     <FormMessage />
@@ -188,6 +218,69 @@ export default function ProductForm({
                       className='resize-none'
                       {...field}
                     />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name='unit'
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Unit</FormLabel>
+                  <FormControl>
+                    <Input placeholder='Enter unit' {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name='barcode'
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Barcode</FormLabel>
+                  <FormControl>
+                    <Input placeholder='Enter barcode' {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name='batchTracking'
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Batch Tracking</FormLabel>
+                  <FormControl>
+                    <Select
+                      onValueChange={val => field.onChange(val === 'true')}
+                      value={field.value ? 'true' : 'false'}
+                    >
+                      <SelectTrigger>
+                        <SelectValue placeholder='Select batch tracking' />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value='true'>Có</SelectItem>
+                        <SelectItem value='false'>Không</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name='expiryDate'
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Expiry Date</FormLabel>
+                  <FormControl>
+                    <Input type='date' {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>

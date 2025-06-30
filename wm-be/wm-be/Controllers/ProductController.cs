@@ -22,7 +22,7 @@ namespace wm_be.Controllers
             _productService = productService;
         }
 
-        [HttpPost]
+        [HttpPost("create")]
         public async Task<IActionResult> Create([FromBody] CreateProductRequestDto productDto)
         {
             var validator = new CreateProductDtoValidator();
@@ -49,7 +49,7 @@ namespace wm_be.Controllers
             return ApiResponse<ProductDto>.ApiOk(product, "Tạo sản phẩm thành công");
         }
 
-        [HttpGet]
+        [HttpGet("list")]
         [EnableQuery(PageSize = 20, MaxTop = 100)]
         public async Task<IActionResult> GetAll()
         {
@@ -57,7 +57,7 @@ namespace wm_be.Controllers
             return ApiResponse<object>.ApiOk(products, "Lấy danh sách sản phẩm thành công");
         }
 
-        [HttpGet("{id}")]
+        [HttpGet("detail/{id}")]
         public async Task<IActionResult> GetById(Guid id)
         {
             var product = await _productService.GetByIdAsync(id);
@@ -73,7 +73,7 @@ namespace wm_be.Controllers
             return ApiResponse<ProductDto>.ApiOk(product, "Lấy thông tin sản phẩm thành công");
         }
 
-        [HttpPut("{id}")]
+        [HttpPut("update")]
         public async Task<IActionResult> Update([FromBody] UpdateProductRequestDto productDto)
         {
             var validator = new UpdateProductDtoValiodator();
@@ -100,7 +100,7 @@ namespace wm_be.Controllers
             return ApiResponse<ProductDto>.ApiOk(updatedProduct, "Cập nhật sản phẩm thành công");
         }
 
-        [HttpDelete("{id}")]
+        [HttpDelete("delete/{id}")]
         public async Task<IActionResult> Delete(Guid id)
         {
             var deleted = await _productService.DeleteAsync(id);
