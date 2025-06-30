@@ -6,27 +6,27 @@ using wm_be.Repositories.Interfaces;
 using System.Linq.Dynamic.Core;
 using wm_be.Helpers;
 using wm_be.DTOs.Zone;
+using wm_be.DTOs.UserZoneAssignment;
 
 namespace wm_be.Repositories.Implementations
 {
     public class UserRepository : BaseRepository, IUserRepository
     {
-        public UserRepository(WarehouseManagementDbContext context, IMapper mapper) : base(context, mapper)
+        private readonly IZonesRepository _zoneRepository;
+        public UserRepository(WarehouseManagementDbContext context, IMapper mapper, IZonesRepository zoneRepository) : base(context, mapper)
         {
+            _zoneRepository = zoneRepository;
         }
-
         public async Task<bool> CheckEmailOrUsernameExitAsync(string email, string username)
         {
             return await _context.Users.AnyAsync(u => u.Email == email || u.Username == username);
         }
-
         public async Task<User> CheckUserExitAsync(string username, string password)
         {
             return await _context.Users
                 .Include(x => x.Role)
                 .FirstOrDefaultAsync(x => x.Username == username);
         }
-
         public async Task<bool> DeleteAsync(Guid id)
         {
             var user = await _context.Users.FindAsync(id);
@@ -36,8 +36,6 @@ namespace wm_be.Repositories.Implementations
             await _context.SaveChangesAsync();
             return true;
         }
-
-
         public async Task<List<UserResp>> GetAllAsync()
         {
             var users = await _context.Users
@@ -78,8 +76,6 @@ namespace wm_be.Repositories.Implementations
 
             return result;
         }
-
-
         public async Task<List<UserResp>> GetAllByRole(Guid roleId)
         {
             var users = await _context.Users
@@ -88,8 +84,6 @@ namespace wm_be.Repositories.Implementations
 
             return _mapper.Map<List<UserResp>>(users);
         }
-
-
         public async Task<UserResp> GetByIdAsync(Guid id)
         {
             // 1️⃣ Lấy User kèm Role
@@ -131,8 +125,6 @@ namespace wm_be.Repositories.Implementations
 
             return userResp;
         }
-
-
         public async Task<User> RegisterAsync(CreateUserDto dto)
         {
             var user = new User
@@ -149,7 +141,6 @@ namespace wm_be.Repositories.Implementations
             await _context.SaveChangesAsync();
             return user;
         }
-
         public async Task<bool> UpdateAsync(UpdateUserDto dto)
         {
             var user = await _context.Users.FindAsync(dto.Id);
@@ -163,5 +154,50 @@ namespace wm_be.Repositories.Implementations
             await _context.SaveChangesAsync();
             return true;
         }
+
+        public async Task<bool> ZoneAssignmentAsync(ZoneAssignmentDto dto)
+        {
+            var user = await GetByIdAsync(dto.UserId);
+            var zone = await _zoneRepository.GetZoneByIdAsync(dto.ZoneId);
+
+            if (user == null || zone == null )
+            {
+                return false;
+            }
+
+            var zoneAssignment = new UserZoneAssignment
+            {
+                ZoneId = dto.ZoneId,
+                UserId = dto.UserId,
+                StartDate = DateTimeOffset.FromUnixTimeSeconds(dto.StartDate).DateTime,
+                EndDate = DateTimeOffset.FromUnixTimeSeconds(dto.EndDate).DateTime,
+                Note = dto.Note,
+                IsActive = dto.IsActive,
+                AssignedById = dto.AssignedById,
+            };
+            await _context.UserZoneAssignments.AddAsync(zoneAssignment);
+            await _context.SaveChangesAsync();
+            return true;
+        }
+
+        public async Task<bool> ZoneUnassignmentAsync(ZoneUnassignmentDto dto)
+        {
+            var zoneAssignment = await _context.UserZoneAssignments
+                .FirstOrDefaultAsync(uz => uz.UserId == dto.UserId && uz.ZoneId == dto.ZoneId && uz.IsActive);
+
+            if (zoneAssignment == null)
+            {
+                return false;
+            }
+
+            zoneAssignment.IsActive = false;
+            zoneAssignment.EndDate = DateTime.UtcNow;
+
+            _context.UserZoneAssignments.Update(zoneAssignment);
+            await _context.SaveChangesAsync();
+
+            return true;
+        }
+
     }
 }

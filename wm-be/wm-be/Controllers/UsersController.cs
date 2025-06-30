@@ -1,11 +1,16 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.OData.Query;
 using wm_be.Constants;
 using wm_be.Databases.Models;
+using wm_be.DTOs.InboundOrder;
 using wm_be.DTOs.Users;
+using wm_be.DTOs.UserZoneAssignment;
 using wm_be.Helpers;
 using wm_be.Services.Interfaces;
+using wm_be.Validators.InboundOrder;
+using wm_be.Validators.UserZoneAssignment;
 
 namespace wm_be.Controllers
 {
@@ -41,6 +46,61 @@ namespace wm_be.Controllers
             }
 
             return ApiResponse<UserResp>.ApiOk(user, "Lấy thông tin người dùng thành công");
+        }
+
+        [HttpPost("AssignmentUser")]
+        [Authorize(Policy = "Manager")]
+        public async Task<IActionResult> PostUserZoneAssignment([FromBody] ZoneAssignmentDto dto)
+        {
+            var validator = new ZoneAssignmentDtoValidator();
+            var validationResult = await validator.ValidateAsync(dto);
+            if (!validationResult.IsValid)
+            {
+                return ApiResponse<string>.ApiFail(
+                    message: "Dữ liệu không hợp lệ",
+                    errorCode: ErrorCode.ValidationError,
+                    statusCode: StatusCodes.Status400BadRequest
+                );
+            }
+
+            var result = await _service.ZoneAssignmentAsync(dto);
+            if (!result)
+            {
+                return ApiResponse<string>.ApiFail(
+                    message: "Phân công người dùng thất bại",
+                    errorCode: ErrorCode.ServerError,
+                    statusCode: StatusCodes.Status500InternalServerError
+                );
+            }
+
+            return ApiResponse<bool>.ApiOk(result, "Phân công người dùng thành công");
+        }
+
+        [HttpPut("UnAssignmentUser")]
+        public async Task<IActionResult> PostUserZoneUnAssignment([FromBody] ZoneUnassignmentDto dto)
+        {
+            var validator = new ZoneUnassignmentDtoValidator();
+            var validationResult = await validator.ValidateAsync(dto);
+            if (!validationResult.IsValid)
+            {
+                return ApiResponse<string>.ApiFail(
+                    message: "Dữ liệu không hợp lệ",
+                    errorCode: ErrorCode.ValidationError,
+                    statusCode: StatusCodes.Status400BadRequest
+                );
+            }
+
+            var result = await _service.ZoneUnassignmentAsync(dto);
+            if (!result)
+            {
+                return ApiResponse<string>.ApiFail(
+                    message: "Bỏ phân công người dùng thất bại",
+                    errorCode: ErrorCode.ServerError,
+                    statusCode: StatusCodes.Status500InternalServerError
+                );
+            }
+
+            return ApiResponse<bool>.ApiOk(result, "Bỏ phân công người dùng thành công");
         }
     }
 }

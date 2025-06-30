@@ -1,5 +1,6 @@
 ﻿using wm_be.Databases.Models;
 using wm_be.DTOs.Users;
+using wm_be.DTOs.UserZoneAssignment;
 
 namespace wm_be.Repositories.Interfaces
 {
@@ -13,5 +14,7 @@ namespace wm_be.Repositories.Interfaces
         Task<User> CheckUserExitAsync(string username, string password);
         Task<bool> CheckEmailOrUsernameExitAsync(string email, string username);
         Task<List<UserResp>> GetAllByRole(Guid roleId);
+        Task<bool> ZoneAssignmentAsync(ZoneAssignmentDto dto);
+        Task<bool> ZoneUnassignmentAsync(ZoneUnassignmentDto dto);
     }
 }

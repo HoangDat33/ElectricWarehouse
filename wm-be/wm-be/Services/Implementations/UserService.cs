@@ -2,6 +2,7 @@
 using wm_be.Constants;
 using wm_be.Databases.Models;
 using wm_be.DTOs.Users;
+using wm_be.DTOs.UserZoneAssignment;
 using wm_be.Repositories.Interfaces;
 using wm_be.Services.Interfaces;
 
@@ -52,6 +53,16 @@ namespace wm_be.Services.Implementations
         public async Task<bool> UpdateAsync(UpdateUserDto dto)
         {
             return await _repo.UpdateAsync(dto);
+        }
+
+        public async Task<bool> ZoneAssignmentAsync(ZoneAssignmentDto dto)
+        {
+            return await _repo.ZoneAssignmentAsync(dto);
+        }
+
+        public async Task<bool> ZoneUnassignmentAsync(ZoneUnassignmentDto dto)
+        {
+            return await _repo.ZoneUnassignmentAsync(dto);
         }
     }
 }
