@@ -1,5 +1,5 @@
 import { API_ENDPOINTS } from "@/constants/api_endpoint";
-import { get, post, del } from "./api";
+import { get, post, del, put } from "./api";
 
 export const getProducts = async (
 ) => {
@@ -29,9 +29,9 @@ export const createProduct = async (data: any) => {
   }
 };
 
-export const updateProduct = async (id: string | number, data: any) => {
+export const updateProduct = async (data: any) => {
   try {
-    const response = await post(`${API_ENDPOINTS.PRODUCT_UPDATE}/${id}`, data);
+    const response = await put(API_ENDPOINTS.PRODUCT_UPDATE, data);
     return response;
   } catch (error: any) {
     throw new Error(error?.message || 'Lỗi gọi API updateProduct');

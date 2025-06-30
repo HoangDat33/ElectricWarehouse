@@ -97,6 +97,7 @@ export default function ProductForm({
   async function onSubmit(values: z.infer<typeof formSchema>) {
     try {
       const payload = {
+        Id: initialData?.id,
         SKU: values.sku,
         Name: values.name,
         Description: values.description,
@@ -107,8 +108,8 @@ export default function ProductForm({
         BatchTracking: values.batchTracking,
         ExpiryDate: values.expiryDate ? new Date(values.expiryDate).toISOString() : null,
       };
-      if (initialData && initialData.sku) {
-        await updateProduct(initialData.sku, payload);
+      if (initialData && initialData.id) {
+        await updateProduct(payload);
         toast.success('Cập nhật sản phẩm thành công');
       } else {
         await createProduct(payload);
@@ -141,7 +142,6 @@ export default function ProductForm({
                       <Input
                         placeholder='Nhập mã SKU'
                         {...field}
-                        disabled={!!initialData && !!initialData.sku}
                       />
                     </FormControl>
                     <FormMessage />
@@ -286,7 +286,9 @@ export default function ProductForm({
                 </FormItem>
               )}
             />
-            <Button type='submit'>Add Product</Button>
+            <Button type='submit'>
+              {initialData && initialData.sku ? 'Cập nhật' : 'Thêm sản phẩm'}
+            </Button>
           </form>
         </Form>
       </CardContent>
