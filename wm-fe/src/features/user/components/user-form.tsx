@@ -1,0 +1,195 @@
+'use client';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue
+} from '@/components/ui/select';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm } from 'react-hook-form';
+import * as z from 'zod';
+
+import { type UserFormValues, userFormSchema } from '@/lib/validations';
+import { toast } from 'sonner';
+import { isGuid } from '@/lib/utils';
+
+export default function UserForm({
+  initialData,
+  id,
+  pageTitle
+}: {
+  initialData: UserFormValues | null;
+  id: string;
+  pageTitle: string;
+}) {
+  const defaultUserValues = {
+    username: initialData?.username || '',
+    email: initialData?.email || '',
+    fullName: initialData?.fullName || '',
+    phone: initialData?.phone || '',
+    roleName: initialData?.roleName || '',
+    status: initialData?.status ?? 0,
+    zone: '',
+  };
+
+  const form = useForm<z.infer<typeof userFormSchema>>({
+    resolver: zodResolver(userFormSchema),
+    values: defaultUserValues
+  });
+
+  function onSubmit(values: z.infer<typeof userFormSchema>) {
+    // Form submission logic would be implemented here
+  }
+
+  const handleDelete = async () => {
+    try {
+      toast.success('Xóa danh mục sản phẩm thành công');
+    } catch (error: any) {
+      const message = typeof error === 'string'
+        ? error
+        : error?.message || 'Có lỗi xảy ra';
+
+      toast.error(message);
+    }
+  };
+
+
+  return (
+    <Card className='mx-auto w-full'>
+      <CardHeader>
+        <CardTitle className='text-left text-2xl font-bold'>
+          {pageTitle}
+        </CardTitle>
+      </CardHeader>
+      <CardContent>
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className='space-y-8'>
+            <div className='grid grid-cols-1 gap-6 md:grid-cols-2'>
+              <FormField
+                control={form.control}
+                name='username'
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Tên đăng nhập</FormLabel>
+                    <FormControl>
+                      <Input placeholder='Nhập tên đăng nhập' {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name='email'
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Email</FormLabel>
+                    <FormControl>
+                      <Input placeholder='Nhập email' {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name='fullName'
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Họ và tên</FormLabel>
+                    <FormControl>
+                      <Input placeholder='Nhập họ và tên' {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name='phone'
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Số điện thoại</FormLabel>
+                    <FormControl>
+                      <Input placeholder='Nhập số điện thoại' {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name='roleName'
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Vai trò</FormLabel>
+                    <FormControl>
+                      <Input placeholder='Nhập vai trò' {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name='status'
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Trạng thái</FormLabel>
+                    <FormControl>
+                      <Select
+                        value={String(field.value ?? 0)}
+                        onValueChange={value => field.onChange(Number(value))}
+                      >
+                        <SelectTrigger>
+                          <SelectValue placeholder='Chọn trạng thái' />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value='0'>Hoạt động</SelectItem>
+                          <SelectItem value='1'>Ngừng hoạt động</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name='zone'
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Kho (Zone)</FormLabel>
+                    <FormControl>
+                      <Input placeholder='Nhập tên kho' {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+
+            <div className='flex justify-start gap-2'>
+              <Button type='submit'>{isGuid(id) ? 'Cập nhật' : 'Thêm'}</Button>
+              {isGuid(id) && (
+                <Button type='button' onClick={handleDelete}>Xóa</Button>
+              )}
+            </div>
+          </form>
+        </Form>
+      </CardContent>
+    </Card>
+  );
+}
