@@ -1,6 +1,3 @@
-// Định nghĩa các models ở đây để parse dữ liệu nhé
-// Ví dụ: Product, User, Customer, ...
-
 export type Zone = {
     id: string;
     name: string;
@@ -33,30 +30,38 @@ export type Role = {
 }
 
 
-export type Category = {
-    id: string;
-    name: string;
-    description: string;
-    createdAt: string;
-    updatedAt: string;
-    deletedAt: string | null;
-};
+export interface Category {
+  id: string;
+  name: string;
+  description: string;
+  parentId: string | null;
+}
   
-export type Product = {
+export interface Product {
+  id: string;
     sku: string;
     name: string;
     description: string;
     price: number;
     categoryId: string;
-    category: Category;
+    category: {
+      name: string;
+      description: string;
+    };
     unit: string;
     barcode: string;
     batchTracking: boolean;
-    expiryDate: string;
+    expiryDate: string | null;
     createdAt: string;
     updatedAt: string;
-    deletedAt: string;
-};
+    deletedAt: string | null;
+  }
+
+export interface DataTableSearchableColumn<TData> {
+  id: keyof TData;
+  title: string;
+}
+
   
 export type InboundOrderItem = {
   id: string;
@@ -147,34 +152,3 @@ export type InboundOrderItem = {
     updatedAt: string;
     outboundOrderItems: OutboundOrderItem[];
   };
-export interface Product {
-    id: string;
-    sku: string;
-    name: string;
-    description: string;
-    price: number;
-    categoryId: string;
-    category: {
-      name: string;
-      description: string;
-    };
-    unit: string;
-    barcode: string;
-    batchTracking: boolean;
-    expiryDate: string | null;
-    createdAt: string;
-    updatedAt: string;
-    deletedAt: string | null;
-  }
-
-export interface DataTableSearchableColumn<TData> {
-  id: keyof TData;
-  title: string;
-}
-
-export interface Category {
-  id: string;
-  name: string;
-  description: string;
-  parentId: string | null;
-}
