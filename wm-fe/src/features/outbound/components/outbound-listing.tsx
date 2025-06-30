@@ -1,0 +1,44 @@
+'use client'
+import { OutboundTable } from './outbound-tables';
+import { columns } from './outbound-tables/columns';
+import { useEffect, useState } from 'react';
+import { useQueryState } from 'nuqs';
+import { buildODataOutboundOrdersQuery } from '@/lib/utils';
+import { getOutboundOrders } from '@/services/outboudOrder';
+
+export default function OutboundOrderListingPage() {
+
+  const [totalItem, setTotalItem] = useState(0);
+  const [data, setData] = useState<any[]>([]);
+  // Showcasing the use of search params cache in nested RSCs
+  const [search] = useQueryState('name');
+  const [page] = useQueryState('page', { defaultValue: '1' });
+  const [limit] = useQueryState('perPage', { defaultValue: '10' });
+  const [status] = useQueryState('status');
+
+  useEffect(() => {
+    const fetchUsers = async () => {
+      try {
+        const queryString = buildODataOutboundOrdersQuery({
+          page: page ?? undefined,
+          limit: limit ?? undefined,
+          status: status ?? undefined,
+          search: search ?? undefined,
+        });
+        const data = await getOutboundOrders(queryString);
+        setData(data);
+      } catch (err) {
+        console.error("Error fetching users", err);
+      }
+    };
+    fetchUsers();
+  }, [search, page, limit, status]);
+
+  return (
+    <OutboundTable
+      data={data || []}
+      totalItems={totalItem || 0}
+      columns={columns}
+    />
+  );
+}
