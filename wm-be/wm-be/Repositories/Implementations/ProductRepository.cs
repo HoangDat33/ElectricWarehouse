@@ -9,15 +9,10 @@ using wm_be.Repositories.Interfaces;
 
 namespace wm_be.Repositories.Implementations
 {
-    public class ProductRepository : IProductRepository
+    public class ProductRepository : BaseRepository,IProductRepository
     {
-        private readonly WarehouseManagementDbContext _context;
-        private readonly IMapper _mapper;
-
-        public ProductRepository(WarehouseManagementDbContext context, IMapper mapper)
+        public ProductRepository(WarehouseManagementDbContext context, IMapper mapper) : base(context, mapper)
         {
-            _context = context;
-            _mapper = mapper;
         }
 
         public async Task<Product?> CreateAsync(CreateProductRequestDto productDto)
@@ -25,9 +20,8 @@ namespace wm_be.Repositories.Implementations
             // Kiểm tra SKU đã tồn tại chưa
             if (await _context.Products.AnyAsync(p => p.SKU == productDto.SKU && p.DeletedAt == null))
             {
-                return null; // SKU đã tồn tại
+                return null;
             }
-
             var product = _mapper.Map<Product>(productDto);
             product.Id = Guid.NewGuid();
             product.CreatedAt = DateTime.Now;
@@ -57,7 +51,7 @@ namespace wm_be.Repositories.Implementations
             return _mapper.Map<List<ProductDto>>(products);
         }
 
-        public async Task<ProductDto?> UpdateAsync(Guid id, ProductDto productDto)
+        public async Task<ProductDto?> UpdateAsync(Guid id, CreateProductRequestDto productDto)
         {
             var product = await _context.Products
                 .FirstOrDefaultAsync(p => p.Id == id && p.DeletedAt == null);
@@ -67,10 +61,10 @@ namespace wm_be.Repositories.Implementations
                 return null;
             }
 
-            // Kiểm tra SKU có bị trùng không
-            if (await _context.Products.AnyAsync(p => p.SKU == productDto.SKU && p.Id != id && p.DeletedAt == null))
+            if (productDto.SKU != product.SKU &&
+                await _context.Products.AnyAsync(p => p.SKU == productDto.SKU && p.Id != id && p.DeletedAt == null))
             {
-                return null; // SKU đã tồn tại
+                return null; // SKU đã tồn tại cho sản phẩm khác
             }
 
             _mapper.Map(productDto, product);

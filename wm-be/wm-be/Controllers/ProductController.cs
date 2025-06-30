@@ -5,6 +5,9 @@ using wm_be.DTOs.Product;
 using wm_be.Helpers;
 using wm_be.Services.Interfaces;
 using wm_be.Constants;
+using Microsoft.AspNetCore.OData.Query;
+using Humanizer;
+using wm_be.Validators.Product;
 
 namespace wm_be.Controllers
 {
@@ -22,7 +25,9 @@ namespace wm_be.Controllers
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] CreateProductRequestDto productDto)
         {
-            if (!ModelState.IsValid)
+            var validator = new CreateUpdateProductDtoValidator();
+            var validationResult = await validator.ValidateAsync(productDto);
+            if (!validationResult.IsValid)
             {
                 return ApiResponse<string>.ApiFail(
                     message: "Dữ liệu không hợp lệ",
@@ -35,7 +40,7 @@ namespace wm_be.Controllers
             if (product == null)
             {
                 return ApiResponse<string>.ApiFail(
-                    message: "Mã SKU đã tồn tại",
+                    message: "Mã SKU đã tồn tại hoặc danh mục sai",
                     errorCode: ErrorCode.Duplicated,
                     statusCode: StatusCodes.Status409Conflict
                 );
@@ -45,6 +50,7 @@ namespace wm_be.Controllers
         }
 
         [HttpGet]
+        [EnableQuery(PageSize = 20, MaxTop = 100)]
         public async Task<IActionResult> GetAll()
         {
             var products = await _productService.GetAllAsync();
@@ -68,9 +74,11 @@ namespace wm_be.Controllers
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> Update(Guid id, [FromBody] ProductDto productDto)
+        public async Task<IActionResult> Update(Guid id, [FromBody] CreateProductRequestDto productDto)
         {
-            if (!ModelState.IsValid)
+            var validator = new CreateUpdateProductDtoValidator();
+            var validationResult = await validator.ValidateAsync(productDto);
+            if (!validationResult.IsValid)
             {
                 return ApiResponse<string>.ApiFail(
                     message: "Dữ liệu không hợp lệ",
@@ -83,7 +91,7 @@ namespace wm_be.Controllers
             if (updatedProduct == null)
             {
                 return ApiResponse<string>.ApiFail(
-                    message: "Không tìm thấy sản phẩm hoặc mã SKU đã tồn tại",
+                    message: "Không tìm thấy sản phẩm, mã SKU đã tồn tại hoặc danh mục sai!",
                     errorCode: ErrorCode.Duplicated,
                     statusCode: StatusCodes.Status409Conflict
                 );
