@@ -25,7 +25,7 @@ namespace wm_be.Controllers
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] CreateProductRequestDto productDto)
         {
-            var validator = new CreateUpdateProductDtoValidator();
+            var validator = new CreateProductDtoValidator();
             var validationResult = await validator.ValidateAsync(productDto);
             if (!validationResult.IsValid)
             {
@@ -74,9 +74,9 @@ namespace wm_be.Controllers
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> Update(Guid id, [FromBody] CreateProductRequestDto productDto)
+        public async Task<IActionResult> Update([FromBody] UpdateProductRequestDto productDto)
         {
-            var validator = new CreateUpdateProductDtoValidator();
+            var validator = new UpdateProductDtoValiodator();
             var validationResult = await validator.ValidateAsync(productDto);
             if (!validationResult.IsValid)
             {
@@ -87,7 +87,7 @@ namespace wm_be.Controllers
                 );
             }
 
-            var updatedProduct = await _productService.UpdateAsync(id, productDto);
+            var updatedProduct = await _productService.UpdateAsync(productDto);
             if (updatedProduct == null)
             {
                 return ApiResponse<string>.ApiFail(

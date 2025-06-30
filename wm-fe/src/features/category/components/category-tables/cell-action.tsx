@@ -8,21 +8,35 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
-import { Product } from '@/constants/data';
+import { Category } from '@/models/models';
+import { deleteCategory } from '@/services/category';
 import { IconEdit, IconDotsVertical, IconTrash } from '@tabler/icons-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { toast } from 'sonner';
 
 interface CellActionProps {
-  data: Product;
+  data: Category;
 }
 
 export const CellAction: React.FC<CellActionProps> = ({ data }) => {
-  const [loading] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
   const router = useRouter();
 
-  const onConfirm = async () => {};
+  const onConfirm = async () => {
+    try {
+      setLoading(true);
+      await deleteCategory(data.id);
+      toast.success('Xóa danh mục thành công');
+      window.location.reload();
+    } catch (error: any) {
+      toast.error(error.message || 'Xóa danh mục thất bại');
+    } finally {
+      setOpen(false);
+      setLoading(false);
+    }
+  };
 
   return (
     <>
@@ -45,7 +59,7 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
           <DropdownMenuItem
             onClick={() => router.push(`/dashboard/category/${data.id}`)}
           >
-            <IconEdit className='mr-2 h-4 w-4' /> Chỉnh sửa
+            <IconEdit className='mr-2 h-4 w-4' /> Chi tiết
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => setOpen(true)}>
             <IconTrash className='mr-2 h-4 w-4' /> Xóa

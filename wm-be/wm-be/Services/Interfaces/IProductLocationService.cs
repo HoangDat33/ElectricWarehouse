@@ -8,7 +8,7 @@ namespace wm_be.Services.Interfaces
         Task<List<ProductLocationDto>> GetAllAsync();
         Task<ProductLocationDto?> GetByIdAsync(Guid id);
         Task<ProductLocationDto?> CreateAsync(CreateProductLocationRequestDto productDto);
-        Task<ProductLocationDto?> UpdateAsync(Guid id, CreateProductLocationRequestDto productDto);
+        Task<ProductLocationDto?> UpdateAsync(UpdateProductLocationRequestDto productDto);
         Task<bool> DeleteAsync(Guid id);
     }
 }

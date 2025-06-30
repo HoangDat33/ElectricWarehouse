@@ -19,10 +19,10 @@ namespace wm_be.Controllers
             _categoriesService = categoriesService;
         }
 
-        [HttpPost]
+        [HttpPost("create")]
         public async Task<IActionResult> Create([FromBody] CreateCategoryRequestDto categoryDto)
         {
-            var validator = new UpdateCreateCategoryDtoValidator();
+            var validator = new CreateCategoryDtoValidator();
             var validationResult = await validator.ValidateAsync(categoryDto);
             if (!validationResult.IsValid)
             {
@@ -45,8 +45,7 @@ namespace wm_be.Controllers
 
             return ApiResponse<CategoryDto>.ApiOk(createdCategory, "Tạo danh mục thành công");
         }
-
-        [HttpGet]
+        [HttpGet("list")]
         [EnableQuery(PageSize = 20, MaxTop = 100)]
         public async Task<IActionResult> GetAll()
         {
@@ -54,7 +53,7 @@ namespace wm_be.Controllers
             return ApiResponse<List<CategoryDto>>.ApiOk(categories, "Lấy danh sách danh mục thành công");
         }
 
-        [HttpGet("{id}")]
+        [HttpGet("detail/{id}")]
         public async Task<IActionResult> GetById(Guid id)
         {
             var category = await _categoriesService.GetByIdAsync(id);
@@ -70,10 +69,10 @@ namespace wm_be.Controllers
             return ApiResponse<CategoryDto>.ApiOk(category, "Lấy thông tin danh mục thành công");
         }
 
-        [HttpPut("{id}")]
-        public async Task<IActionResult> Update(Guid id, [FromBody] CreateCategoryRequestDto categoryDto)
+        [HttpPut("update")]
+        public async Task<IActionResult> Update([FromBody] UpdateCategoryRequestDto categoryDto)
         {
-            var validator = new UpdateCreateCategoryDtoValidator();
+            var validator = new UpdateCategoryDtoValidator();
             var validationResult = await validator.ValidateAsync(categoryDto);
             if (!validationResult.IsValid)
             {
@@ -84,7 +83,7 @@ namespace wm_be.Controllers
                 );
             }
 
-            var updatedCategory = await _categoriesService.UpdateAsync(id, categoryDto);
+            var updatedCategory = await _categoriesService.UpdateAsync(categoryDto);
             if (updatedCategory == null)
             {
                 return ApiResponse<string>.ApiFail(
@@ -97,7 +96,7 @@ namespace wm_be.Controllers
             return ApiResponse<CategoryDto>.ApiOk(updatedCategory, "Cập nhật danh mục thành công");
         }
 
-        [HttpDelete("{id}")]
+        [HttpDelete("delete/{id}")]
         public async Task<IActionResult> Delete(Guid id)
         {
             var result = await _categoriesService.DeleteAsync(id);

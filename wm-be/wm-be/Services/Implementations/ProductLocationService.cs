@@ -33,9 +33,9 @@ namespace wm_be.Services.Implementations
             return await _repo.GetByIdAsync(id);
         }
 
-        public async Task<ProductLocationDto?> UpdateAsync(Guid id, CreateProductLocationRequestDto productDto)
+        public async Task<ProductLocationDto?> UpdateAsync(UpdateProductLocationRequestDto productDto)
         {
-            return await _repo.UpdateAsync(id, productDto);
+            return await _repo.UpdateAsync(productDto);
         }
     }
 }

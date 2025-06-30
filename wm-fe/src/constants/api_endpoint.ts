@@ -7,11 +7,11 @@ export const API_ENDPOINTS = {
     PRODUCT_LIST: '/product',
 
 
-    CATEGORY_LIST: '/category',
-    CATEGORIES_CREATE: '/category',
-    CATEGORIES_UPDATE: '/category',
-    CATEGORIES_DELETE: '/category',
-    CATEGORIES_DETAIL: '/category',
+    CATEGORY_LIST: '/category/list',
+    CATEGORIES_CREATE: '/category/create',
+    CATEGORIES_UPDATE: '/category/update',
+    CATEGORIES_DELETE: '/category/delete',
+    CATEGORIES_DETAIL: '/category/detail',
 
   };
   

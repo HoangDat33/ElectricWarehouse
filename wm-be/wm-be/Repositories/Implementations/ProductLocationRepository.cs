@@ -73,12 +73,12 @@ namespace wm_be.Repositories.Implementations
             return productLocation == null ? null : _mapper.Map<ProductLocationDto>(productLocation);
         }
 
-        public async Task<ProductLocationDto?> UpdateAsync(Guid id, CreateProductLocationRequestDto productDto)
+        public async Task<ProductLocationDto?> UpdateAsync(UpdateProductLocationRequestDto productDto)
         {
             var existingProductLocation = await _context.ProductLocations
                 .Include(pl => pl.Product)
                 .Include(pl => pl.Zone)
-                .FirstOrDefaultAsync(pl => pl.Id == id);
+                .FirstOrDefaultAsync(pl => pl.Id == productDto.Id);
             if (existingProductLocation == null)
             {
                 return null;

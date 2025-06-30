@@ -28,7 +28,7 @@ export default function CategoryForm({
 }: {
   initialData: CategoryFormValues | null;
   pageTitle: string;
-  categoryId: number;
+  categoryId: string;
 }) {
   const form = useForm<CategoryFormValues>({
     resolver: zodResolver(categoryFormSchema),
@@ -47,7 +47,7 @@ export default function CategoryForm({
 
   async function onSubmit(data: CategoryFormValues) {
     try {
-      if (categoryId != 0) {
+      if (categoryId !== 'new') {
         await updateCategory(categoryId, data.name, data.description);
         toast.success('Cập nhật danh mục sản phẩm thành công');
         router.push('/dashboard/category');
@@ -122,10 +122,10 @@ export default function CategoryForm({
               )}
             />
             <div className='flex justify-start gap-2'>
-              <Button type='submit'>{categoryId ? 'Cập nhật' : 'Thêm'}</Button>
+              <Button type='submit'>{categoryId !== 'new' ? 'Cập nhật' : 'Thêm'}</Button>
               {
-                categoryId != 0 && (
-                  <Button type='button' onClick={handleDeleteCategory}>Xóa</Button>
+                categoryId !== 'new' && (
+                  <Button type='button' variant="destructive" onClick={handleDeleteCategory}>Xóa</Button>
                 )
               }
             </div>

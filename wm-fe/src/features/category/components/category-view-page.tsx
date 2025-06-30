@@ -25,9 +25,9 @@ export default function CategoryViewPage({ categoryId }: TCategoryViewPageProps)
 
   useEffect(() => {
     const fetchCategory = async () => {
-      if (categoryId !== 'new' && !isNaN(Number(categoryId))) {
+      if (categoryId !== 'new') {
         try {
-          const data = await getCategoryById(Number(categoryId));
+          const data = await getCategoryById(categoryId);
           if (data && data.data) {
             const mappedData = mapCategoryToFormValues(data.data);
             setCategory(mappedData);
@@ -37,18 +37,16 @@ export default function CategoryViewPage({ categoryId }: TCategoryViewPageProps)
         } finally {
           setLoading(false);
         }
-      } else if (categoryId !== 'new') {
-        router.push('/not-found');
       } else {
         setLoading(false);
       }
     };
     fetchCategory();
-  }, [categoryId]);
+  }, [categoryId, router]);
 
   const pageTitle = categoryId === 'new' ? 'Tạo mới danh mục sản phẩm' : 'Chỉnh sửa danh mục sản phẩm';
 
   if (loading) return <div>Đang tải...</div>;
 
-  return <CategoryForm initialData={category || mapCategoryToFormValues({})} categoryId={Number(categoryId) || 0} pageTitle={pageTitle} />;
+  return <CategoryForm initialData={category || mapCategoryToFormValues({})} categoryId={categoryId} pageTitle={pageTitle} />;
 }

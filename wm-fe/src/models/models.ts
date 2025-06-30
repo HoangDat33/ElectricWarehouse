@@ -17,7 +17,13 @@ export interface Product {
     deletedAt: string | null;
   }
 
+export interface DataTableSearchableColumn<TData> {
+  id: keyof TData;
+  title: string;
+}
+
 export interface Category {
+  id: string;
   name: string;
   description: string;
 }

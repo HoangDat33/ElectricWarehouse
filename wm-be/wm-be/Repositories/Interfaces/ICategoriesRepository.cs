@@ -8,7 +8,7 @@ namespace wm_be.Repositories.Interfaces
         Task<List<CategoryDto>> GetAllAsync();
         Task<CategoryDto?> GetByIdAsync(Guid id);
         Task<Category?> CreateAsync(CreateCategoryRequestDto category);
-        Task<CategoryDto?> UpdateAsync(Guid id, CreateCategoryRequestDto categoriesDto);
+        Task<CategoryDto?> UpdateAsync(UpdateCategoryRequestDto categoriesDto);
         Task<bool> DeleteAsync(Guid id);
     }
 }

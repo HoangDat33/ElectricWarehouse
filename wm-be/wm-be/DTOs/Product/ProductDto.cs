@@ -5,6 +5,7 @@ namespace wm_be.DTOs.Product
 {
     public class ProductDto
     {
+        public Guid Id { get; set; }
         public string SKU { get; set; } // Mã sản phẩm duy nhất (SKU - Stock Keeping Unit)
         public string Name { get; set; }
         public string Description { get; set; } // Mô tả sản phẩm

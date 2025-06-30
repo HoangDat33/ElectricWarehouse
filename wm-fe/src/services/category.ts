@@ -1,5 +1,5 @@
 import { API_ENDPOINTS } from "@/constants/api_endpoint";
-import { get, post } from "@/services/api";
+import { get, post, del, put } from "@/services/api";
 
 export const getCategory = async () => {
   try {
@@ -9,7 +9,7 @@ export const getCategory = async () => {
   }
 };
 
-export const getCategoryById = async (id: number) => {
+export const getCategoryById = async (id: string) => {
   try {
       return await get(API_ENDPOINTS.CATEGORIES_DETAIL + '/' + id);
   } catch (error: any) {
@@ -28,9 +28,9 @@ export const createCategory = async (name: string, description: string) => {
   }
 };
 
-export const updateCategory = async (id: number, name: string, description: string) => {
+export const updateCategory = async (id: string, name: string, description: string) => {
   try {
-      return await post(API_ENDPOINTS.CATEGORIES_UPDATE, {
+      return await put(API_ENDPOINTS.CATEGORIES_UPDATE, {
           id: id,
           name: name,
           description: description
@@ -40,7 +40,7 @@ export const updateCategory = async (id: number, name: string, description: stri
   }
 };
 
-export const deleteCategory = async (id: number) => {
+export const deleteCategory = async (id: string) => {
   try {
       return await del(API_ENDPOINTS.CATEGORIES_DELETE + '/' + id);
   } catch (error: any) {

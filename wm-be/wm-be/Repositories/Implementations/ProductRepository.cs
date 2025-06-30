@@ -51,10 +51,10 @@ namespace wm_be.Repositories.Implementations
             return _mapper.Map<List<ProductDto>>(products);
         }
 
-        public async Task<ProductDto?> UpdateAsync(Guid id, CreateProductRequestDto productDto)
+        public async Task<ProductDto?> UpdateAsync(UpdateProductRequestDto productDto)
         {
             var product = await _context.Products
-                .FirstOrDefaultAsync(p => p.Id == id && p.DeletedAt == null);
+                .FirstOrDefaultAsync(p => p.Id == productDto.Id && p.DeletedAt == null);
 
             if (product == null)
             {
@@ -62,7 +62,7 @@ namespace wm_be.Repositories.Implementations
             }
 
             if (productDto.SKU != product.SKU &&
-                await _context.Products.AnyAsync(p => p.SKU == productDto.SKU && p.Id != id && p.DeletedAt == null))
+                await _context.Products.AnyAsync(p => p.SKU == productDto.SKU && p.Id != productDto.Id && p.DeletedAt == null))
             {
                 return null; // SKU đã tồn tại cho sản phẩm khác
             }

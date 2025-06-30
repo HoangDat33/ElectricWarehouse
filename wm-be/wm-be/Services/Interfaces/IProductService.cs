@@ -8,7 +8,7 @@ namespace wm_be.Services.Interfaces
         Task<List<ProductDto>> GetAllAsync();
         Task<ProductDto?> GetByIdAsync(Guid id);
         Task<Product?> CreateAsync(CreateProductRequestDto productDto);
-        Task<ProductDto?> UpdateAsync(Guid id, CreateProductRequestDto productDto);
+        Task<ProductDto?> UpdateAsync(UpdateProductRequestDto productDto);
         Task<bool> DeleteAsync(Guid id);
         Task<bool> ProductExists(Guid id);
     }

@@ -22,7 +22,7 @@ namespace wm_be.Controllers
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] CreateProductLocationRequestDto productLocationDto)
         {
-            var validator = new UpdateCreateProductLocationValidator();
+            var validator = new CreateProductLocationValidator();
             var validationResult = await validator.ValidateAsync(productLocationDto);
             if (!validationResult.IsValid)
             {
@@ -71,9 +71,9 @@ namespace wm_be.Controllers
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> Update(Guid id, [FromBody] CreateProductLocationRequestDto productLocationDto)
+        public async Task<IActionResult> Update([FromBody] UpdateProductLocationRequestDto productLocationDto)
         {
-            var validator = new UpdateCreateProductLocationValidator();
+            var validator = new UpdateProductLocationValidator();
             var validationResult = await validator.ValidateAsync(productLocationDto);
             if (!validationResult.IsValid)
             {
@@ -84,7 +84,7 @@ namespace wm_be.Controllers
                 );
             }
 
-            var updatedProductLocation = await _productLocationService.UpdateAsync(id, productLocationDto);
+            var updatedProductLocation = await _productLocationService.UpdateAsync(productLocationDto);
             if (updatedProductLocation == null)
             {
                 return ApiResponse<string>.ApiFail(

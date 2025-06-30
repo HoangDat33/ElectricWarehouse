@@ -50,14 +50,14 @@ namespace wm_be.Services.Implementations
             return await _productRepository.ProductExists(id);
         }
 
-        public async Task<ProductDto?> UpdateAsync(Guid id, CreateProductRequestDto productDto)
+        public async Task<ProductDto?> UpdateAsync(UpdateProductRequestDto productDto)
         {
             var category = await _categoriesRepository.GetByIdAsync(productDto.CategoryId);
             if (category == null)
             {
                 return null;
             }
-            return await _productRepository.UpdateAsync(id, productDto);
+            return await _productRepository.UpdateAsync(productDto);
         }
     }
 }
