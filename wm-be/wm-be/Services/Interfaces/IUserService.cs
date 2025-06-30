@@ -1,11 +1,12 @@
 ﻿using wm_be.Databases.Models;
 using wm_be.DTOs.Users;
+using wm_be.DTOs.UserZoneAssignment;
 
 namespace wm_be.Services.Interfaces
 {
     public interface IUserService
     {
-        Task<GetListUserRespDto> GetAllAsync(GetListUserReqDto dto);
+        Task<List<UserResp>> GetAllAsync();
         Task<UserResp> GetByIdAsync(Guid id);
         Task<User> RegisterAsync(CreateUserDto dto);
         Task<bool> UpdateAsync(UpdateUserDto dto);
@@ -13,5 +14,7 @@ namespace wm_be.Services.Interfaces
         Task<User> CheckUserExitAsync(string username, string password);
         Task<bool> CheckEmailOrUsernameExitAsync(string email, string username);
         Task<List<UserResp>> GetAllByRole(Guid roleId);
+        Task<bool> ZoneAssignmentAsync(ZoneAssignmentDto dto);
+        Task<bool> ZoneUnassignmentAsync(ZoneUnassignmentDto dto);
     }
 }
