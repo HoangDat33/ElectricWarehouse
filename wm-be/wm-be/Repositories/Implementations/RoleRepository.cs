@@ -36,36 +36,9 @@ namespace wm_be.Repositories.Implementations
             return true;
         }
 
-        public async Task<GetListRoleRespDto> GetAllAsync(GetListRoleReqDto dto)
+        public async Task<IQueryable<Role>> GetAllAsync()
         {
-            var query = _context.Roles.AsQueryable();
-
-            // Filter - Search
-            if (!string.IsNullOrWhiteSpace(dto.Search))
-            {
-                query = query.Where(u =>
-                    u.Name.Contains(dto.Search));
-            }
-
-            // Tổng số bản ghi
-            var total = await query.CountAsync();
-
-            // Sort động
-            var sortBy = !string.IsNullOrEmpty(dto.SortBy) ? dto.SortBy : "CreatedAt";
-            var sortDir = dto.SortDirection?.ToUpper() == "ASC" ? "ASC" : "DESC";
-            query = query.OrderBy($"{sortBy} {sortDir}");
-
-            // Paging
-            var roles = await query
-                .Skip((dto.Page - 1) * dto.PageSize)
-                .Take(dto.PageSize)
-                .ToListAsync();
-
-            return new GetListRoleRespDto
-            {
-                Total = total,
-                Items = roles
-            }; throw new NotImplementedException();
+            return await Task.FromResult(_context.Roles);
         }
 
         public async Task<Role> GetByIdAsync(Guid roldId)

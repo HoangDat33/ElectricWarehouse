@@ -3,7 +3,6 @@ export const API_ENDPOINTS = {
     LOGIN: '/auth/login',
     REGISTER: '/auth/register',
 
-
     PRODUCT_LIST: '/product/list',
     PRODUCT_CREATE: '/product/create',
     PRODUCT_UPDATE: '/product/update',
@@ -16,6 +15,24 @@ export const API_ENDPOINTS = {
     CATEGORIES_UPDATE: '/category/update',
     CATEGORIES_DELETE: '/category/delete',
     CATEGORIES_DETAIL: '/category/detail',
+    USER_LIST: '/users',
+    USER_DETAIL: '/users',
+
+    SUPPLIER_LIST: '/supplier',
+    SUPPLIER_DETAIL: '/supplier',
+
+    ZONE_LIST: '/zones',
+
+    ROLE_LIST: '/roles',
+
+    INBOUND_ORDER_LIST: '/InboundOrders',
+    INBOUND_ORDER_DETAIL: '/InboundOrders',
+    INBOUND_ORDER_UPDATE: '/InboundOrders',
+    INBOUND_ORDER_ITEM_LIST: '/InboundOrderItems',
+
+    OUTBOUND_ORDER_LIST: '/OutboundOrders',
+    OUTBOUND_ORDER_DETAIL: '/OutboundOrders',
+    OUTBOUND_ORDER_ITEM_LIST: '/OutboundOrderItems'
 
   };
   

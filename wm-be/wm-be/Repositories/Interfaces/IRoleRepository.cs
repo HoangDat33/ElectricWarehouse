@@ -5,7 +5,7 @@ namespace wm_be.Repositories.Interfaces
 {
     public interface IRoleRepository
     {
-        Task<GetListRoleRespDto> GetAllAsync(GetListRoleReqDto dto);
+        Task<IQueryable<Role>> GetAllAsync();
         Task<Role> GetByIdAsync(Guid roldId);
         Task<Role> GetByNameAsync(string name);
         Task<Role> CreateAsync(CreateRoleDto dto);

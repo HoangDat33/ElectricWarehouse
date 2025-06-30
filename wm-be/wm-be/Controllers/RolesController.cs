@@ -22,14 +22,12 @@ namespace wm_be.Controllers
 
         // GET: api/Roles
         [HttpGet]
-        public async Task<IActionResult> GetRoles([FromQuery] GetListRoleReqDto dto)
+        public async Task<IActionResult> GetRoles()
         {
-            var result = await _roleService.GetAllAsync(dto);
+            var result = await _roleService.GetAllAsync();
             return ApiResponse<GetListRoleRespDto>.ApiOk(result, "Lấy danh sách role thành công");
         }
 
-
-        // GET: api/Roles/5
         [HttpGet("{id}")]
         public async Task<IActionResult> GetRole(Guid id)
         {
@@ -43,8 +41,6 @@ namespace wm_be.Controllers
             return ApiResponse<Role>.ApiOk(role, "Lấy thông tin role thành công"); ;
         }
 
-        // PUT: api/Roles/5
-        // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPut("{id}")]
         public async Task<IActionResult> PutRole([FromBody] UpdateRoleDto dto)
         {
@@ -60,8 +56,6 @@ namespace wm_be.Controllers
             return NoContent();
         }
 
-        // POST: api/Roles
-        // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPost]
         public async Task<IActionResult> PostRole([FromBody]CreateRoleDto dto)
         {
@@ -76,7 +70,6 @@ namespace wm_be.Controllers
             return ApiResponse<Role>.ApiOk(role, "Thêm mới role thành công"); ;
         }
 
-        // DELETE: api/Roles/5
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteRole(Guid id)
         {

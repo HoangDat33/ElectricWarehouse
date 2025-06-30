@@ -25,9 +25,9 @@ namespace wm_be.Services.Implementations
             return await _repo.DeleteAsync(id);
         }
 
-        public async Task<GetListRoleRespDto> GetAllAsync(GetListRoleReqDto dto)
+        public async Task<IQueryable<Role>> GetAllAsync()
         {
-            return await _repo.GetAllAsync(dto);
+            return await _repo.GetAllAsync();
         }
 
         public async Task<Role> GetByIdAsync(Guid roldId)
