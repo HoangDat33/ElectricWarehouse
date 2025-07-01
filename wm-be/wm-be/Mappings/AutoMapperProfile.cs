@@ -14,14 +14,21 @@ namespace wm_be.Mappings
         {
             CreateMap<Category, CategoryDto>();
             CreateMap<CreateCategoryRequestDto, Category>();
+            CreateMap<CategoryDto, Category>();
+            CreateMap<UpdateCategoryRequestDto, Category>();
+            CreateMap<CreateCategoryRequestDto, Category>();
 
             CreateMap<CreateProductRequestDto, Product>();
             CreateMap<Product, ProductDto>();
             CreateMap<ProductDto, Product>();
+            CreateMap<UpdateProductRequestDto, Product>();
+            CreateMap<CreateProductRequestDto, Product>();
 
             CreateMap<ProductLocation, ProductLocationDto>();
             CreateMap<ProductLocationDto, ProductLocation>();
+            CreateMap<UpdateProductLocationRequestDto, ProductLocation>();
             CreateMap<CreateProductLocationRequestDto, ProductLocation>();
+
             CreateMap<InboundOrder, InboundOrderDto>();
             CreateMap<InboundOrderItem, InboundOrderItemDto>()
                 .ForMember(dest => dest.Product, opt => opt.MapFrom(src => src.ProductJsonDeSerialize));

@@ -1,34 +1,53 @@
-import { Product } from '@/constants/data';
-import { fakeProducts } from '@/constants/mock-api';
-import { searchParamsCache } from '@/lib/searchparams';
+"use client"
+
+import { useMemo, useEffect, useState } from 'react';
+import { getProducts } from '@/services/products';
 import { ProductTable } from './product-tables';
 import { columns } from './product-tables/columns';
+import { Product } from '@/models/models';
+// import { getCategories } from '@/services/categories';
 
-type ProductListingPage = {};
+export default function ProductListingPage() {
+  const [products, setProducts] = useState<Product[]>([]);
+  const [totalItem, setTotalItem] = useState(0);
+  const [categories, setCategories] = useState<any[]>([]);
 
-export default async function ProductListingPage({}: ProductListingPage) {
-  // Showcasing the use of search params cache in nested RSCs
-  const page = searchParamsCache.get('page');
-  const search = searchParamsCache.get('name');
-  const pageLimit = searchParamsCache.get('perPage');
-  const categories = searchParamsCache.get('category');
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        const response = await getProducts();
+        if (response.data.success && Array.isArray(response.data.data)) {
+          setProducts(response.data.data);
+          setTotalItem(response.data.data.length); 
+        }
+      } catch (err) {
+        console.error('Error fetching products', err);
+        setProducts([]);
+        setTotalItem(0);
+      }
+    };
+    fetchProducts();
+  }, []);
 
-  const filters = {
-    page,
-    limit: pageLimit,
-    ...(search && { search }),
-    ...(categories && { categories: categories })
-  };
+  const categoryOptions = useMemo(
+    () =>
+      categories.map((category: any) => ({
+        label: category.name,
+        value: String(category.id)
+      })),
+    [categories]
+  );
 
-  const data = await fakeProducts.getProducts(filters);
-  const totalProducts = data.total_products;
-  const products: Product[] = data.products;
+  const productColumns = useMemo(
+    () => columns(categoryOptions),
+    [categoryOptions]
+  );
 
   return (
     <ProductTable
-      data={products}
-      totalItems={totalProducts}
-      columns={columns}
+      data={products || []}
+      totalItems={totalItem || 0}
+      columns={productColumns}
     />
   );
 }

@@ -12,17 +12,31 @@ import { Product } from '@/constants/data';
 import { IconEdit, IconDotsVertical, IconTrash } from '@tabler/icons-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { deleteProduct } from '@/services/products';
+import { toast } from 'sonner';
 
 interface CellActionProps {
   data: Product;
 }
 
 export const CellAction: React.FC<CellActionProps> = ({ data }) => {
-  const [loading] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
   const router = useRouter();
 
-  const onConfirm = async () => {};
+  const onConfirm = async () => {
+    setLoading(true);
+    try {
+      await deleteProduct(data.id);
+      toast.success('Xóa sản phẩm thành công');
+      setOpen(false);
+      window.location.reload();
+    } catch (error: any) {
+      toast.error(error?.message || 'Xóa sản phẩm thất bại');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <>

@@ -61,16 +61,16 @@ namespace wm_be.Repositories.Implementations
             return _mapper.Map<CategoryDto>(category);
         }
 
-        public async Task<CategoryDto?> UpdateAsync(Guid id, CreateCategoryRequestDto categoriesDto)
+        public async Task<CategoryDto?> UpdateAsync(UpdateCategoryRequestDto categoriesDto)
         {
-            var category = await _context.Categories.FindAsync(id);
+            var category = await _context.Categories.FindAsync(categoriesDto.Id);
             if (category == null)
                 return null;
 
             if (categoriesDto.ParentId.HasValue)
             {
                 var parentExists = await _context.Categories.AnyAsync(c => c.Id == categoriesDto.ParentId);
-                if (!parentExists || categoriesDto.ParentId == id)
+                if (!parentExists || categoriesDto.ParentId == categoriesDto.Id)
                     return null;
             }
 

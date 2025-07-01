@@ -37,9 +37,9 @@ namespace wm_be.Services.Implementations
             return await _repo.GetByIdAsync(id);
         }
 
-        public Task<CategoryDto?> UpdateAsync(Guid id, CreateCategoryRequestDto categoriesDto)
+        public Task<CategoryDto?> UpdateAsync(UpdateCategoryRequestDto categoriesDto)
         {
-            return _repo.UpdateAsync(id, categoriesDto);
+            return _repo.UpdateAsync(categoriesDto);
         }
     }
 }
