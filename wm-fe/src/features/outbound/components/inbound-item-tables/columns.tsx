@@ -7,7 +7,7 @@ import { OutboundOrderItem } from '@/models/models';
 export const columns: ColumnDef<OutboundOrderItem>[] = [
   {
     accessorKey: 'productName',
-    id: 'productName',
+    id: 'name',
     header: 'Tên sản phẩm',
     cell: ({ row }) => <div>{row.original.product?.name || ''}</div>,
     meta: {

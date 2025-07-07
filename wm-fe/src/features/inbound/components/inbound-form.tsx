@@ -27,7 +27,7 @@ import { useEffect, useState } from 'react';
 import { Supplier } from '@/models/models';
 import { getSuppliers } from '@/services/supplier';
 import { buildODataQuery } from '@/lib/utils';
-//import { getSuppliers } from '@/services/supplier';
+import { Switch } from '@/components/ui/switch';
 
 export default function InboundOrderForm({
   initialData,
@@ -42,7 +42,7 @@ export default function InboundOrderForm({
     supplierId: initialData?.supplierId || '',
     code: initialData?.code || '',
     status: initialData?.status ?? 0,
-    totalAmount: initialData?.totalAmount ?? 0,
+    totalAmount: initialData?.totalAmount ?? '',
     expectedDate: initialData?.expectedDate ? initialData.expectedDate.slice(0, 10) : '',
     receivedDate: initialData?.receivedDate ? initialData.receivedDate.slice(0, 10) : '',
     note: initialData?.note || '',
@@ -56,6 +56,7 @@ export default function InboundOrderForm({
   });
 
   const [suppliers, setSuppliers] = useState<Supplier[]>([]);
+  const [showFileInput, setShowFileInput] = useState(false);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -71,6 +72,15 @@ export default function InboundOrderForm({
     };
     fetchData();
   }, []);
+  const watchedFile = form.watch('file');
+
+  useEffect(() => {
+    if (watchedFile) {
+      console.log('Watched file:', watchedFile);
+      console.log('File name:', watchedFile.name);
+      console.log('File size:', watchedFile.size);
+    }
+  }, [watchedFile]);
 
   function onSubmit(values: InboundOrderFormValues) {
     console.log('Update: ', values);
@@ -89,6 +99,16 @@ export default function InboundOrderForm({
     <Card className='mx-auto w-full'>
       <CardHeader>
         <CardTitle className='text-left text-2xl font-bold'>{pageTitle}</CardTitle>
+        <div className="mb-4 flex items-center gap-2">
+          <Switch
+            checked={showFileInput}
+            onCheckedChange={setShowFileInput}
+            id="toggle-file-input"
+          />
+          <label htmlFor="toggle-file-input" className="cursor-pointer select-none">
+            Thêm danh sách nhập hàng từ file
+          </label>
+        </div>
       </CardHeader>
       <CardContent>
         <Form {...form}>
@@ -205,7 +225,27 @@ export default function InboundOrderForm({
                   </FormItem>
                 )}
               />
-              {/* Các trường createdById, approvedById, approvedAt, createdAt, updatedAt có thể ẩn hoặc readonly nếu không cho nhập tay */}
+              {showFileInput && (
+                <FormField
+                  control={form.control}
+                  name="file"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>File danh sách sản phẩm nhập kho</FormLabel>
+                      <FormControl>
+                        <Input
+                          type="file"
+                          onChange={e => {
+                            const file = e.target.files?.[0];
+                            field.onChange(file);
+                          }}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              )}
             </div>
             <div className='flex justify-start gap-2'>
               <Button type='submit'>Lưu phiếu nhập</Button>

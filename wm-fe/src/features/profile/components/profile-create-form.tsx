@@ -41,10 +41,10 @@ const ProfileCreateForm: React.FC<ProfileFormType> = ({ initialData }) => {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
-  const title = initialData ? 'Edit product' : 'Create Your Profile';
+  const title = initialData ? 'Chỉnh sửa sản phẩm' : 'Tạo thông tin của bạn';
   const description = initialData
-    ? 'Edit a product.'
-    : 'To create your resume, we first need some basic information about you.';
+    ? 'Chỉnh sửa sản phẩm.'
+    : 'Để tạo sơ yếu lý lịch, trước tiên chúng tôi cần một số thông tin cơ bản về bạn.';
   const [previousStep, setPreviousStep] = useState(0);
   const [currentStep, setCurrentStep] = useState(0);
   const [data, setData] = useState({});

@@ -232,7 +232,7 @@ export function DataTableSliderFilter<TData>({
           size='sm'
           onClick={onReset}
         >
-          Clear
+          Xóa
         </Button>
       </PopoverContent>
     </Popover>

@@ -36,11 +36,35 @@ export const columns: ColumnDef<InboundOrder>[] = [
       if (status === 2) label = 'Đã nhận';
       return <Badge>{label}</Badge>;
     },
+    meta: {
+      label: 'Danh mục',
+      variant: 'multiSelect',
+      options:  [
+        { label: 'Chờ duyệt', value: "0" },
+        { label: 'Đã duyệt', value: "1" },
+        { label: 'Đã nhận', value: "2" },
+      ],
+    },
+    enableColumnFilter: true,
+    enableSorting: false
   },
   {
     accessorKey: 'totalAmount',
     header: 'Tổng tiền',
     cell: ({ cell }) => <div>{cell.getValue<InboundOrder['totalAmount']>()}</div>,
+    meta: {
+      label: 'Giá trị đơn hàng',
+      variant: 'multiSelect',
+      options:  [
+        { label: '>100M', value: "0" },
+        { label: '<100M', value: "1" },
+        { label: '>500M', value: "2" },
+        { label: '>1000M', value: "3" },
+        { label: '>2000M', value: "4" },
+      ],
+    },
+    enableColumnFilter: true,
+    enableSorting: false
   },
   {
     accessorKey: 'expectedDate',

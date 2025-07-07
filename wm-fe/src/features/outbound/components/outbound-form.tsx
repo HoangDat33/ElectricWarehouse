@@ -20,6 +20,7 @@ import {
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import * as z from 'zod';
+import { Switch } from '@/components/ui/switch';
 
 import { type OutboundOrderFormValues, outboundOrderFormSchema } from '@/lib/validations/outboundOrder.schema';
 import { toast } from 'sonner';
@@ -54,6 +55,7 @@ export default function OutboundOrderForm({
   });
 
   const [customers, setCustomers] = useState<Customer[]>([]);
+  const [showFileInput, setShowFileInput] = useState(false);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -84,6 +86,16 @@ export default function OutboundOrderForm({
       <CardContent>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className='space-y-8'>
+            <div className="mb-4 flex items-center gap-2">
+              <Switch
+                checked={showFileInput}
+                onCheckedChange={setShowFileInput}
+                id="toggle-file-input"
+              />
+              <label htmlFor="toggle-file-input" className="cursor-pointer select-none">
+                Thêm danh sách xuất hàng từ file
+              </label>
+            </div>
             <div className='grid grid-cols-1 gap-6 md:grid-cols-2'>
               <FormField
                 control={form.control}
@@ -196,7 +208,24 @@ export default function OutboundOrderForm({
                   </FormItem>
                 )}
               />
-              {/* Các trường createdById, approvedById có thể ẩn hoặc readonly nếu không cho nhập tay */}
+              {showFileInput && (
+                <FormField
+                  control={form.control}
+                  name="file"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>File danh sách sản phẩm xuất kho</FormLabel>
+                      <FormControl>
+                        <Input
+                          type="file"
+                          onChange={e => field.onChange(e.target.files?.[0])}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              )}
             </div>
             <div className='flex justify-start gap-2'>
               <Button type='submit'>Lưu phiếu xuất</Button>

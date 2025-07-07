@@ -1,12 +1,7 @@
+import { User } from "@/models/models";
 import { createReducer, createAction, PayloadAction } from "@reduxjs/toolkit";
 
-interface User {
-  id: string;
-  first_name: string;
-  last_name: string;
-  email: string;
-  phone: string;
-}
+
 
 interface UserState {
   isAuthenticated: boolean;

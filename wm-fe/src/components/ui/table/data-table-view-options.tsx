@@ -50,7 +50,7 @@ export function DataTableViewOptions<TData>({
           className='ml-auto hidden h-8 lg:flex'
         >
           <Settings2 />
-          View
+          Xem
           <CaretSortIcon className='ml-auto opacity-50' />
         </Button>
       </PopoverTrigger>
@@ -58,7 +58,7 @@ export function DataTableViewOptions<TData>({
         <Command>
           <CommandInput placeholder='Search columns...' />
           <CommandList>
-            <CommandEmpty>No columns found.</CommandEmpty>
+            <CommandEmpty>Không tìm thấy cột nào.</CommandEmpty>
             <CommandGroup>
               {columns.map((column) => (
                 <CommandItem
