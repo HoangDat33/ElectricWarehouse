@@ -6,7 +6,7 @@ export const userFormSchema = z.object({
   fullName: z.string().optional(),
   phone: z.string().optional(),
   roleName: z.string().optional(),
-  status: z.number().optional(),
+  status: z.string().optional(),
   zone: z.string().optional(),
 });
 

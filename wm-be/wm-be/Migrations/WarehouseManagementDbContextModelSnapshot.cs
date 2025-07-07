@@ -182,6 +182,8 @@ namespace wm_be.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("SupplierId");
+
                     b.ToTable("InboundOrders");
 
                     b.HasData(
@@ -354,6 +356,7 @@ namespace wm_be.Migrations
                         .HasColumnType("int");
 
                     b.Property<decimal>("UnitPrice")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<Guid>("ZoneId")
@@ -622,6 +625,8 @@ namespace wm_be.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CustomerId");
+
                     b.ToTable("OutboundOrders");
 
                     b.HasData(
@@ -665,6 +670,7 @@ namespace wm_be.Migrations
                         .HasColumnType("int");
 
                     b.Property<decimal>("UnitPrice")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<Guid>("ZoneId")
@@ -1292,6 +1298,17 @@ namespace wm_be.Migrations
                         });
                 });
 
+            modelBuilder.Entity("wm_be.Databases.Models.InboundOrder", b =>
+                {
+                    b.HasOne("wm_be.Databases.Models.Supplier", "Supplier")
+                        .WithMany()
+                        .HasForeignKey("SupplierId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Supplier");
+                });
+
             modelBuilder.Entity("wm_be.Databases.Models.InboundOrderItem", b =>
                 {
                     b.HasOne("wm_be.Databases.Models.InboundOrder", "InboundOrder")
@@ -1312,6 +1329,17 @@ namespace wm_be.Migrations
                         .IsRequired();
 
                     b.Navigation("InternalTransfer");
+                });
+
+            modelBuilder.Entity("wm_be.Databases.Models.OutboundOrder", b =>
+                {
+                    b.HasOne("wm_be.Databases.Models.Customer", "Customer")
+                        .WithMany()
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Customer");
                 });
 
             modelBuilder.Entity("wm_be.Databases.Models.OutboundOrderItem", b =>
