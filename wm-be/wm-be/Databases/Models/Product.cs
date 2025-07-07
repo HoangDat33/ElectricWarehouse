@@ -9,6 +9,7 @@ namespace wm_be.Databases.Models
     {
         [Key]
         public Guid Id { get; set; } = Guid.NewGuid();
+        public string SerialNumber { get; set; }
         public string SKU { get; set; } // Mã sản phẩm duy nhất (SKU - Stock Keeping Unit)
         public string Name { get; set; }
         public string Description { get; set; } // Mô tả sản phẩm
@@ -18,6 +19,7 @@ namespace wm_be.Databases.Models
         public Category Category { get; set; } // Danh mục sản phẩm
         public string Unit { get; set; } // Đơn vị tính (ví dụ: cái, hộp, kg)
         public string Barcode { get; set; } // Mã vạch sản phẩm
+        public int Status { get; set; }
         public bool BatchTracking { get; set; } // Có theo dõi lô hàng hay không
         public DateTime? ExpiryDate { get; set; } // Ngày hết hạn, nullable nếu không có hạn dùng
         public DateTime CreatedAt { get; set; } = DateTime.Now;

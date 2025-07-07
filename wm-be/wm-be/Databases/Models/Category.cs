@@ -16,6 +16,7 @@ namespace wm_be.Databases.Models
         public string Description { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.Now;
         public DateTime UpdatedAt { get; set; } = DateTime.Now;
+        public DateTime? DeletedAt { get; set; } // nullable
     }
 
 }
