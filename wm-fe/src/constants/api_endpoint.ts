@@ -16,6 +16,12 @@ export const API_ENDPOINTS = {
     CATEGORIES_DELETE: '/category/delete',
     CATEGORIES_DETAIL: '/category/detail',
 
+    PRODUCT_LOCATION_LIST: '/productlocation/list',
+    PRODUCT_LOCATION_CREATE: '/productlocation/create',
+    PRODUCT_LOCATION_UPDATE: '/productlocation/update',
+    PRODUCT_LOCATION_DELETE: '/productlocation/delete',
+    PRODUCT_LOCATION_DETAIL: '/productlocation/detail',
+
     USER_LIST: '/users',
     USER_DETAIL: '/users',
     UPDATE_PROFILE: '/Users/UpdateProfile',

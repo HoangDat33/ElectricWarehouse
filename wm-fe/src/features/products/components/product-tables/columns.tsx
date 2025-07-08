@@ -9,10 +9,19 @@ import { Product } from '@/models/models';
 export function columns(categoryOptions: any[]): ColumnDef<Product>[] {
   return [
     {
-      accessorKey: 'sku',
-      header: 'SKU',
+      accessorKey: 'serialNumber',
+      header: 'Số seri',
+      cell: ({ cell }) => <span>{cell.getValue<string>()}</span>,
       meta: {
-        label: 'Mã sản phẩm'
+        label: 'Số seri'
+      }
+    },
+    {
+      accessorKey: 'sku',
+      header: 'Mã lưu kho',
+      cell: ({ cell }) => <span>{cell.getValue<string>()}</span>,
+      meta: {
+        label: 'Mã lưu kho'
       }
     },
     {
@@ -82,6 +91,44 @@ export function columns(categoryOptions: any[]): ColumnDef<Product>[] {
       meta: {
         label: 'Mô tả'
       }
+    },
+    {
+      accessorKey: 'status',
+      header: 'Trạng thái',
+      cell: ({ cell }) => {
+        const value = cell.getValue<number>();
+        let label = '';
+        let color: 'default' | 'outline' | 'destructive' = 'default';
+        switch (value) {
+          case 0:
+            label = 'Không hoạt động';
+            color = 'destructive';
+            break;
+          case 1:
+            label = 'Hoạt động';
+            color = 'default';
+            break;
+          case 2:
+            label = 'Tạm dừng';
+            color = 'outline';
+            break;
+          default:
+            label = 'Không xác định';
+            color = 'outline';
+        }
+        return <Badge variant={color}>{label}</Badge>;
+      },
+      meta: {
+        label: 'Trạng thái',
+        variant: 'multiSelect',
+        options: [
+          { label: 'Hoạt động', value: '1' },
+          { label: 'Không hoạt động', value: '0' },
+          { label: 'Tạm dừng', value: '2' }
+        ]
+      },
+      enableColumnFilter: true,
+      enableSorting: false
     },
     {
       accessorKey: 'createdAt',

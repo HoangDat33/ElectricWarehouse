@@ -39,6 +39,7 @@ export interface Category {
   
 export interface Product {
   id: string;
+    serialNumber: string;
     sku: string;
     name: string;
     description: string;
@@ -50,6 +51,7 @@ export interface Product {
     };
     unit: string;
     barcode: string;
+    status: number;
     batchTracking: boolean;
     expiryDate: string | null;
     createdAt: string;
