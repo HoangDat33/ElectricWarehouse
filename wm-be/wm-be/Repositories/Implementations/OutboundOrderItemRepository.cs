@@ -19,7 +19,6 @@ namespace wm_be.Repositories.Implementations
             var inboundItem = new OutboundOrderItem
             {
                 OutboundOrderId = dto.OutboundOrderId,
-                ProductId = dto.ProductId,
                 ProductInfoJson = JsonSerializer.Serialize(product),
                 ZoneId = dto.ZoneId,
                 Quantity = dto.Quantity,
@@ -67,7 +66,6 @@ namespace wm_be.Repositories.Implementations
                 return false;
             }
 
-            outboundOrderItem.ProductId = dto.ProductId;
             outboundOrderItem.Quantity = dto.Quantity;
             outboundOrderItem.UnitPrice = dto.UnitPrice;
             outboundOrderItem.BatchNumber = dto.BatchNumber;

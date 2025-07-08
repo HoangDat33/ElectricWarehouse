@@ -20,13 +20,12 @@ namespace wm_be.Repositories.Implementations
             var inboundItem = new InboundOrderItem
             {
                 InboundOrderId = dto.InboundOrderId,
-                ProductId = dto.ProductId,
                 ProductInfoJson = JsonSerializer.Serialize(product),
                 ZoneId = dto.ZoneId,
                 Quantity = dto.Quantity,
                 UnitPrice = dto.UnitPrice,
                 BatchNumber = dto.BatchNumber,
-                ExpiryDate = DateTimeOffset.FromUnixTimeSeconds(dto.ExpiryDate).DateTime,
+                WarrantyPeriod = DateTimeOffset.FromUnixTimeSeconds(dto.ExpiryDate).DateTime,
             };
 
             await _context.InboundOrderItems.AddAsync(inboundItem);
@@ -69,11 +68,10 @@ namespace wm_be.Repositories.Implementations
                 return false;
             }
 
-            inboundOrderItem.ProductId = dto.ProductId;
             inboundOrderItem.Quantity = dto.Quantity;
             inboundOrderItem.UnitPrice = dto.UnitPrice;
             inboundOrderItem.BatchNumber = dto.BatchNumber;
-            inboundOrderItem.ExpiryDate = DateTimeOffset.FromUnixTimeSeconds(dto.ExpiryDate).DateTime;
+            inboundOrderItem.WarrantyPeriod = DateTimeOffset.FromUnixTimeSeconds(dto.ExpiryDate).DateTime;
 
             await _context.SaveChangesAsync();
 
