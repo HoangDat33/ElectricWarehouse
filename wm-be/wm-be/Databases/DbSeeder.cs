@@ -227,12 +227,12 @@ namespace wm_be.Databases
 
             // Seed Product Locations
             modelBuilder.Entity<ProductLocation>().HasData(
-                new ProductLocation { Id = Guid.Parse("88888888-8888-8888-8888-888888888888"), ProductId = Guid.Parse("44444444-4444-4444-4444-444444444444"), ZoneId = Guid.Parse("77777777-7777-7777-7777-777777777777"), Quantity = 100, UpdateAt = baseDate },
-                new ProductLocation { Id = Guid.Parse("88888888-8888-8888-8888-888888888889"), ProductId = Guid.Parse("44444444-4444-4444-4444-444444444445"), ZoneId = Guid.Parse("77777777-7777-7777-7777-777777777778"), Quantity = 200, UpdateAt = baseDate },
-                new ProductLocation { Id = Guid.Parse("88888888-8888-8888-8888-888888888890"), ProductId = Guid.Parse("44444444-4444-4444-4444-444444444446"), ZoneId = Guid.Parse("77777777-7777-7777-7777-777777777779"), Quantity = 150, UpdateAt = baseDate },
-                new ProductLocation { Id = Guid.Parse("88888888-8888-8888-8888-888888888891"), ProductId = Guid.Parse("44444444-4444-4444-4444-444444444447"), ZoneId = Guid.Parse("77777777-7777-7777-7777-777777777780"), Quantity = 250, UpdateAt = baseDate },
-                new ProductLocation { Id = Guid.Parse("88888888-8888-8888-8888-888888888892"), ProductId = Guid.Parse("44444444-4444-4444-4444-444444444448"), ZoneId = Guid.Parse("77777777-7777-7777-7777-777777777781"), Quantity = 300, UpdateAt = baseDate },
-                new ProductLocation { Id = Guid.Parse("88888888-8888-8888-8888-888888888893"), ProductId = Guid.Parse("44444444-4444-4444-4444-444444444449"), ZoneId = Guid.Parse("77777777-7777-7777-7777-777777777782"), Quantity = 120, UpdateAt = baseDate }
+                new ProductLocation { Id = Guid.Parse("88888888-8888-8888-8888-888888888888"), ProductId = Guid.Parse("44444444-4444-4444-4444-444444444444"), ZoneId = Guid.Parse("77777777-7777-7777-7777-777777777777"), Quantity = 100, CreatedAt = baseDate, UpdateAt = baseDate },
+                new ProductLocation { Id = Guid.Parse("88888888-8888-8888-8888-888888888889"), ProductId = Guid.Parse("44444444-4444-4444-4444-444444444445"), ZoneId = Guid.Parse("77777777-7777-7777-7777-777777777778"), Quantity = 200, CreatedAt = baseDate, UpdateAt = baseDate },
+                new ProductLocation { Id = Guid.Parse("88888888-8888-8888-8888-888888888890"), ProductId = Guid.Parse("44444444-4444-4444-4444-444444444446"), ZoneId = Guid.Parse("77777777-7777-7777-7777-777777777779"), Quantity = 150, CreatedAt = baseDate, UpdateAt = baseDate },
+                new ProductLocation { Id = Guid.Parse("88888888-8888-8888-8888-888888888891"), ProductId = Guid.Parse("44444444-4444-4444-4444-444444444447"), ZoneId = Guid.Parse("77777777-7777-7777-7777-777777777780"), Quantity = 250, CreatedAt = baseDate, UpdateAt = baseDate },
+                new ProductLocation { Id = Guid.Parse("88888888-8888-8888-8888-888888888892"), ProductId = Guid.Parse("44444444-4444-4444-4444-444444444448"), ZoneId = Guid.Parse("77777777-7777-7777-7777-777777777781"), Quantity = 300, CreatedAt = baseDate, UpdateAt = baseDate },
+                new ProductLocation { Id = Guid.Parse("88888888-8888-8888-8888-888888888893"), ProductId = Guid.Parse("44444444-4444-4444-4444-444444444449"), ZoneId = Guid.Parse("77777777-7777-7777-7777-777777777782"), Quantity = 120, CreatedAt = baseDate, UpdateAt = baseDate }
             );
 
             // Seed User Zone Assignments
