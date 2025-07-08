@@ -73,6 +73,16 @@ export const columns: ColumnDef<User>[] = [
         </Badge>
       );
     },
+    meta: {
+      label: 'Trạng thái',
+      variant: 'multiSelect',
+      options:  [
+        { label: 'Hoạt động', value: "0" },
+        { label: 'Không hoạt động', value: "1" },
+      ],
+    },
+    enableColumnFilter: true,
+    enableSorting: false
   },
   {
     accessorKey: 'zone.name',
