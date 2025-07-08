@@ -7,7 +7,7 @@ export const userFormSchema = z.object({
   phone: z.string().optional(),
   roleName: z.string().optional(),
   status: z.string().optional(),
-  zone: z.string().optional(),
+  zone: z.array(z.string()).optional(),
 });
 
 export type UserFormValues = z.infer<typeof userFormSchema>;

@@ -29,9 +29,12 @@ export function UserNav() {
         dispatch(loadUserSuccess(parsedUser));
       } catch (error) {
         console.error('Error parsing stored user:', error);
+        router.push('/auth/sign-in');
       }
+    } else {
+      router.push('/auth/sign-in');
     }
-  }, [dispatch]);
+  }, [dispatch, router]);
   
   const handleLogout = () => {
     localStorage.removeItem('user');
@@ -93,10 +96,10 @@ export function UserNav() {
         <DropdownMenuLabel className='font-normal'>
           <div className='flex flex-col space-y-1'>
             <p className='text-sm leading-none font-medium'>
-              Phạm Anh Dũng
+              {user.username}
             </p>
             <p className='text-muted-foreground text-xs leading-none'>
-              DungPAHE173131@fpt.edu.vn
+              {user.email}
             </p>
           </div>
         </DropdownMenuLabel>

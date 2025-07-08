@@ -55,6 +55,11 @@ namespace wm_be.Services.Implementations
             return await _repo.UpdateAsync(dto);
         }
 
+        public async Task<bool> UpdateProfile(UpdateProfileDto dto, Guid userId)
+        {
+            return await _repo.UpdateProfile(dto, userId);
+        }
+
         public async Task<bool> ZoneAssignmentAsync(ZoneAssignmentDto dto)
         {
             return await _repo.ZoneAssignmentAsync(dto);

@@ -18,7 +18,7 @@ namespace wm_be.Databases.Models
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
         public bool IsActive { get; set; } = true;
-        public String Note { get; set; }
+        public string? Note { get; set; }
         public Guid AssignedById { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.Now;
         public DateTime UpdatedAt { get; set; } = DateTime.Now;

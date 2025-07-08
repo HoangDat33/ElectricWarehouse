@@ -1,5 +1,6 @@
 import axios, { AxiosRequestConfig } from 'axios';
 import { API_ENDPOINTS } from '@/constants/api_endpoint';
+import Cookies from 'js-cookie';
 
 const API_URL = process.env.NEXT_PUBLIC_BASE_API_URL;
 
@@ -14,9 +15,10 @@ export const apiClient = axios.create({
 
 // Axios Request Interceptor
 apiClient.interceptors.request.use((config) => {
-    const token = localStorage.getItem('token');
+    const token = Cookies.get('token'); // Lấy token từ cookie
     if (token) {
         config.headers['Authorization'] = `Bearer ${token}`;
+        console.log("Token: ",token)
     }
     return config;
 }, (error) => {

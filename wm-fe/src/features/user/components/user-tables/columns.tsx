@@ -64,7 +64,7 @@ export const columns: ColumnDef<User>[] = [
     header: 'Trạng thái',
     cell: ({ cell }) => {
       const status = cell.getValue<User['status']>();
-      const isActive = status === 1;
+      const isActive = status === 0;
       const Icon = isActive ? CheckCircle2 : XCircle;
       return (
         <Badge variant={isActive ? 'default' : 'destructive'} className='flex items-center gap-1'>
@@ -73,6 +73,16 @@ export const columns: ColumnDef<User>[] = [
         </Badge>
       );
     },
+    meta: {
+      label: 'Trạng thái',
+      variant: 'multiSelect',
+      options:  [
+        { label: 'Hoạt động', value: "0" },
+        { label: 'Không hoạt động', value: "1" },
+      ],
+    },
+    enableColumnFilter: true,
+    enableSorting: false
   },
   {
     accessorKey: 'zone.name',

@@ -1,6 +1,5 @@
 'use client';
 
-import { FileUploader } from '@/components/file-uploader';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
@@ -29,14 +28,6 @@ import { getCategory } from '@/services/category';
 import { createProduct, updateProduct } from '@/services/products';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
-
-const MAX_FILE_SIZE = 5000000;
-const ACCEPTED_IMAGE_TYPES = [
-  'image/jpeg',
-  'image/jpg',
-  'image/png',
-  'image/webp'
-];
 
 const formSchema = z.object({
   sku: z.string().optional(),

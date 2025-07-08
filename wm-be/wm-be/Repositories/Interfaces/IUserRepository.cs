@@ -16,5 +16,6 @@ namespace wm_be.Repositories.Interfaces
         Task<List<UserResp>> GetAllByRole(Guid roleId);
         Task<bool> ZoneAssignmentAsync(ZoneAssignmentDto dto);
         Task<bool> ZoneUnassignmentAsync(ZoneUnassignmentDto dto);
+        Task<bool> UpdateProfile(UpdateProfileDto dto, Guid userId);
     }
 }

@@ -13,7 +13,7 @@ namespace wm_be.DTOs.Users
         public string? Phone { get; set; }
         public string RoleName { get; set; }
         public UserStatus Status { get; set; }
-        public ZoneDto Zone { get; set; }
+        public List<ZoneDto> Zone { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.Now;
         public DateTime UpdatedAt { get; set; } = DateTime.Now;
         public DateTime? DeletedAt { get; set; } // nullable
