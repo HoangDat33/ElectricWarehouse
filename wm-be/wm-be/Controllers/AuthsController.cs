@@ -9,7 +9,7 @@ using wm_be.Validators.Users;
 
 namespace wm_be.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("api/auth")]
     [ApiController]
     public class AuthsController : ControllerBase
     {
@@ -27,8 +27,6 @@ namespace wm_be.Controllers
         [HttpPost("login")]
         public async Task<IActionResult> Login([FromBody] LoginRequestDto dto)
         {
-            await Console.Out.WriteLineAsync(dto.Username);
-
             var user = await _userService.CheckUserExitAsync(dto.Username, dto.Password);
             if (user == null)
             {
@@ -42,7 +40,7 @@ namespace wm_be.Controllers
             if (!PasswordHelper.Verify(dto.Password, user.Password))
             {
                 return ApiResponse<string>.ApiFail(
-                    message: "Xác thực người dùng thất bại",
+                    message: "Xác thực người dùng thất bại, mật khẩu không chính xác",
                     errorCode: ErrorCode.Unauthorized,
                     statusCode: StatusCodes.Status401Unauthorized
                 );

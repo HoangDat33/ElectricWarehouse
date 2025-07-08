@@ -7,7 +7,7 @@ import { InboundOrderItem } from '@/models/models';
 export const columns: ColumnDef<InboundOrderItem>[] = [
   {
     accessorKey: 'productName',
-    id: 'productName',
+    id: 'name',
     header: 'Tên sản phẩm',
     cell: ({ row }) => <div>{row.original.product?.name || ''}</div>,
     meta: {

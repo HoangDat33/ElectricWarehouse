@@ -1,3 +1,4 @@
+import PageContainer from '@/components/layout/page-container';
 import ProfileViewPage from '@/features/profile/components/profile-view-page';
 
 export const metadata = {
@@ -5,5 +6,13 @@ export const metadata = {
 };
 
 export default async function Page() {
-  return <ProfileViewPage />;
+  return (
+    <>
+      <PageContainer scrollable>
+        <div className='flex-1 space-y-4'>
+          <ProfileViewPage />
+        </div>
+      </PageContainer>
+    </>
+  );
 }

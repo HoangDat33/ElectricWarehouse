@@ -4,8 +4,6 @@ using static wm_be.Databases.Models.Enums;
 
 namespace wm_be.Databases.Models
 {
-    // Lưu thông tin khách hàng nhận hàng (tên, sđt, địa chỉ...). Dùng trong phiếu xuất kho.
-
     [Table("Customers")]
     public class Customer
     {
@@ -17,6 +15,6 @@ namespace wm_be.Databases.Models
         public string Address { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.Now;
         public DateTime UpdatedAt { get; set; } = DateTime.Now;
-        public DateTime? DeletedAt { get; set; } // nullable
+        public DateTime? DeletedAt { get; set; }
     }
 }

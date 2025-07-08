@@ -10,6 +10,12 @@ export const outboundOrderFormSchema = z.object({
   note: z.string().optional(),
   createdById: z.string().optional(),
   approvedById: z.string().optional(),
+  file: z
+    .any()
+    .refine((file) => file instanceof File || file === undefined, {
+      message: 'Vui lòng chọn file hợp lệ',
+    })
+    .optional(),
 });
 
 export type OutboundOrderFormValues = z.infer<typeof outboundOrderFormSchema>;

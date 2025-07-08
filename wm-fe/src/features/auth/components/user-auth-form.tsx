@@ -39,21 +39,35 @@ export default function UserAuthForm() {
   const onSubmit = async (data: LoginFormValues) => {
     try {
       const res = await login(data.email, data.password);
-      const userData = res.data.users;
+      const userData = res.data;
+      // Build a complete User object for your app
       const user = {
-        id: userData.id,
-        first_name: userData.firstName,
-        last_name: userData.lastName,
-        phone: userData.phone,
-        email: userData.email
+        id: userData.id ?? '',
+        username: userData.username ?? userData.email ?? '',
+        fullName: userData.fullName ?? `${userData.firstName ?? ''} ${userData.lastName ?? ''}`.trim(),
+        roleName: userData.roleName ?? userData.role ?? '',
+        status: userData.status ?? 0,
+        zone: userData.zone ?? {
+          id: '',
+          name: '',
+          description: '',
+          capacity: 0,
+          status: 0
+        },
+        createdAt: userData.createdAt ?? '',
+        updatedAt: userData.updatedAt ?? '',
+        deletedAt: userData.deletedAt ?? '',
+        email: userData.email ?? '',
+        phone: userData.phone ?? '',
       };
 
-      localStorage.setItem('token', res.data.accessToken);
-      localStorage.setItem('refresh-token', res.data.refreshToken);
+      // Lưu token vào cookie
+      document.cookie = `token=${userData.access_token}; path=/`;
+      document.cookie = `refresh-token=${userData.refresh_token}; path=/`;
       localStorage.setItem('user', JSON.stringify(user));
-
+      dispatch(loadUserSuccess(user));
       toast.success('Đăng nhập thành công!');
-      window.location.href = callbackUrl || '/';
+      window.location.href = callbackUrl || '/dashboard';
     } catch (error) {
       dispatch(loadUserFail('Đăng nhập thất bại!'));
       toast.error('Đăng nhập thất bại! Vui lòng thử lại sau.');

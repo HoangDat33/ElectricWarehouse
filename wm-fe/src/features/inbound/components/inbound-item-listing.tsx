@@ -27,7 +27,6 @@ export default function InboundOrderItemListingPage({ inboundOrderId }: { inboun
           inboundOrderId: inboundOrderId ?? undefined,
         });
         const data = await getInboundOrderItems(queryString);
-        console.log("Items: ",data)
         setData(data);
       } catch (err) {
         console.error("Error fetching users", err);
