@@ -64,7 +64,7 @@ export const columns: ColumnDef<User>[] = [
     header: 'Trạng thái',
     cell: ({ cell }) => {
       const status = cell.getValue<User['status']>();
-      const isActive = status === 1;
+      const isActive = status === 0;
       const Icon = isActive ? CheckCircle2 : XCircle;
       return (
         <Badge variant={isActive ? 'default' : 'destructive'} className='flex items-center gap-1'>

@@ -7,6 +7,8 @@ using System.Linq.Dynamic.Core;
 using wm_be.Helpers;
 using wm_be.DTOs.Zone;
 using wm_be.DTOs.UserZoneAssignment;
+using System.Diagnostics.Metrics;
+using static wm_be.Databases.Models.Enums;
 
 namespace wm_be.Repositories.Implementations
 {
@@ -49,7 +51,9 @@ namespace wm_be.Repositories.Implementations
 
             var result = users.Select(user =>
             {
-                var assignment = activeAssignments.FirstOrDefault(a => a.UserId == user.Id);
+                var assignments = activeAssignments
+                    .Where(a => a.UserId == user.Id)
+                    .ToList();
 
                 return new UserResp
                 {
@@ -60,14 +64,14 @@ namespace wm_be.Repositories.Implementations
                     Phone = user.Phone,
                     RoleName = user.Role.Name,
                     Status = user.Status,
-                    Zone = assignment != null ? new ZoneDto
+                    Zone = assignments.Select(a => new ZoneDto
                     {
-                        Id = assignment.Zone.Id,
-                        Name = assignment.Zone.Name,
-                        Description = assignment.Zone.Description,
-                        Capacity = assignment.Zone.Capacity,
-                        Status = assignment.Zone.Status,
-                    } : null,
+                        Id = a.Zone.Id,
+                        Name = a.Zone.Name,
+                        Description = a.Zone.Description,
+                        Capacity = a.Zone.Capacity,
+                        Status = a.Zone.Status,
+                    }).ToList(),
                     CreatedAt = user.CreatedAt,
                     UpdatedAt = user.UpdatedAt,
                     DeletedAt = user.DeletedAt
@@ -86,7 +90,6 @@ namespace wm_be.Repositories.Implementations
         }
         public async Task<UserResp> GetByIdAsync(Guid id)
         {
-            // 1️⃣ Lấy User kèm Role
             var user = await _context.Users
                 .Include(u => u.Role)
                 .FirstOrDefaultAsync(u => u.Id == id);
@@ -94,13 +97,11 @@ namespace wm_be.Repositories.Implementations
             if (user == null)
                 return null;
 
-            // 2️⃣ Lấy phân công Zone còn hiệu lực (IsActive=true)
-            var assignment = await _context.UserZoneAssignments
+            var assignments = await _context.UserZoneAssignments
                 .Where(a => a.UserId == id && a.IsActive)
                 .Include(a => a.Zone)
-                .FirstOrDefaultAsync();
+                .ToListAsync();
 
-            // 3️⃣ Tạo UserResp thủ công (thay vì AutoMapper, để lấy Zone)
             var userResp = new UserResp
             {
                 Id = user.Id,
@@ -110,20 +111,20 @@ namespace wm_be.Repositories.Implementations
                 Phone = user.Phone,
                 RoleName = user.Role.Name,
                 Status = user.Status,
-                Zone = assignment != null ? new ZoneDto
+                Zone = assignments.Select(a => new ZoneDto
                 {
-                    Id = assignment.Zone.Id,
-                    Name = assignment.Zone.Name,
-                    Description = assignment.Zone.Description,
-                    Capacity = assignment.Zone.Capacity,
-                    Status = assignment.Zone.Status,
-                } : null,
+                    Id = a.Zone.Id,
+                    Name = a.Zone.Name,
+                    Description = a.Zone.Description,
+                    Capacity = a.Zone.Capacity,
+                    Status = a.Zone.Status,
+                }).ToList(),
                 CreatedAt = user.CreatedAt,
                 UpdatedAt = user.UpdatedAt,
                 DeletedAt = user.DeletedAt
             };
 
-            return userResp;
+           return userResp;
         }
         public async Task<User> RegisterAsync(CreateUserDto dto)
         {
@@ -146,21 +147,75 @@ namespace wm_be.Repositories.Implementations
             var user = await _context.Users.FindAsync(dto.Id);
             if (user == null) return false;
 
-            user.FullName = dto.FullName;
-            user.Email = dto.Email;
-            user.Phone = dto.Phone;
+            if (!IsEmpty.Check(dto.FullName))
+            {
+                user.FullName = dto.FullName;
+            }
+            if (!IsEmpty.Check(dto.Email))
+            {
+                user.Email = dto.Email;
+            }
+            if (!IsEmpty.Check(dto.Phone))
+            {
+                user.Phone = dto.Phone;
+            }
 
-            _context.Users.Update(user);
+            if (!IsEmpty.Check(dto.Role))
+            {
+                user.RoleID = dto.Role;
+            }
+
+            user.Status = dto.IsActive ? UserStatus.Active : UserStatus.Inactive;
+
+            if (!IsEmpty.Check(dto.ZoneId))
+            {
+                var existingAssignments = _context.UserZoneAssignments.Where(x => x.UserId == dto.Id);
+                _context.UserZoneAssignments.RemoveRange(existingAssignments);
+
+                foreach (var zoneId in dto.ZoneId)
+                {
+                    _context.UserZoneAssignments.Add(new UserZoneAssignment
+                    {
+                        UserId = dto.Id,
+                        ZoneId = zoneId,
+                        IsActive = true,
+                        CreatedAt = DateTime.UtcNow
+                    });
+                }
+            }
+
             await _context.SaveChangesAsync();
             return true;
         }
+        public async Task<bool> UpdateProfile(UpdateProfileDto dto, Guid userId)
+        {
+            var user = await _context.Users
+                .FirstOrDefaultAsync(u => u.Id == userId);
+            if (user == null)
+                return false;
 
+            if (!IsEmpty.Check(dto.FullName))
+            {
+                user.FullName = dto.FullName;
+            }
+            if (!IsEmpty.Check(dto.Email))
+            {
+                user.Email = dto.Email;
+            }
+            if (!IsEmpty.Check(dto.Phone))
+            {
+                user.Phone = dto.Phone;
+            }
+
+            await _context.SaveChangesAsync();
+            return true;
+        }
         public async Task<bool> ZoneAssignmentAsync(ZoneAssignmentDto dto)
         {
             var user = await GetByIdAsync(dto.UserId);
             var zone = await _zoneRepository.GetZoneByIdAsync(dto.ZoneId);
 
-            if (user == null || zone == null )
+            if (user == null || zone == null)
             {
                 return false;
             }
@@ -179,7 +234,6 @@ namespace wm_be.Repositories.Implementations
             await _context.SaveChangesAsync();
             return true;
         }
-
         public async Task<bool> ZoneUnassignmentAsync(ZoneUnassignmentDto dto)
         {
             var zoneAssignment = await _context.UserZoneAssignments

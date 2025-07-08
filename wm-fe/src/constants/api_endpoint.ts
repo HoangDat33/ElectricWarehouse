@@ -15,8 +15,10 @@ export const API_ENDPOINTS = {
     CATEGORIES_UPDATE: '/category/update',
     CATEGORIES_DELETE: '/category/delete',
     CATEGORIES_DETAIL: '/category/detail',
+
     USER_LIST: '/users',
     USER_DETAIL: '/users',
+    UPDATE_PROFILE: '/Users/UpdateProfile',
 
     SUPPLIER_LIST: '/supplier',
     SUPPLIER_DETAIL: '/supplier',

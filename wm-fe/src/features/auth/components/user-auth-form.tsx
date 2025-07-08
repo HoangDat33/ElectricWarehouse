@@ -19,6 +19,7 @@ import { Eye, EyeOff } from 'lucide-react';
 import { login } from '@/services/auth';
 import { loadUserFail, loadUserRequest, loadUserSuccess } from '@/redux/reducers/user';
 import { useDispatch } from 'react-redux';
+import { useRouter } from 'next/navigation';
 
 export default function UserAuthForm() {
   const searchParams = useSearchParams();
@@ -26,6 +27,7 @@ export default function UserAuthForm() {
   const callbackUrl = searchParams.get('callbackUrl');
   const [loading, startTransition] = useTransition();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const router = useRouter()
   const dispatch = useDispatch();
   const defaultValues = {
     email: '',
@@ -39,35 +41,37 @@ export default function UserAuthForm() {
   const onSubmit = async (data: LoginFormValues) => {
     try {
       const res = await login(data.email, data.password);
-      const userData = res.data;
+      const respData = res.data.data.users;
+      console.log(respData)
+      console.log(res)
       // Build a complete User object for your app
       const user = {
-        id: userData.id ?? '',
-        username: userData.username ?? userData.email ?? '',
-        fullName: userData.fullName ?? `${userData.firstName ?? ''} ${userData.lastName ?? ''}`.trim(),
-        roleName: userData.roleName ?? userData.role ?? '',
-        status: userData.status ?? 0,
-        zone: userData.zone ?? {
+        id: respData.id ?? '',
+        username: respData.username ?? respData.email ?? '',
+        fullName: respData.fullName ?? `${respData.firstName ?? ''} ${respData.lastName ?? ''}`.trim(),
+        roleName: respData.roleName ?? respData.role ?? '',
+        status: respData.status ?? 0,
+        zone: respData.zone ?? {
           id: '',
           name: '',
           description: '',
           capacity: 0,
           status: 0
         },
-        createdAt: userData.createdAt ?? '',
-        updatedAt: userData.updatedAt ?? '',
-        deletedAt: userData.deletedAt ?? '',
-        email: userData.email ?? '',
-        phone: userData.phone ?? '',
+        createdAt: respData.createdAt ?? '',
+        updatedAt: respData.updatedAt ?? '',
+        deletedAt: respData.deletedAt ?? '',
+        email: respData.email ?? '',
+        phone: respData.phone ?? '',
       };
 
       // Lưu token vào cookie
-      document.cookie = `token=${userData.access_token}; path=/`;
-      document.cookie = `refresh-token=${userData.refresh_token}; path=/`;
+      document.cookie = `token=${res.data.data.accessToken}; path=/`;
+      document.cookie = `refresh-token=${res.data.data.refreshToken}; path=/`;
       localStorage.setItem('user', JSON.stringify(user));
       dispatch(loadUserSuccess(user));
       toast.success('Đăng nhập thành công!');
-      window.location.href = callbackUrl || '/dashboard';
+      router.push(callbackUrl || '/dashboard');
     } catch (error) {
       dispatch(loadUserFail('Đăng nhập thất bại!'));
       toast.error('Đăng nhập thất bại! Vui lòng thử lại sau.');

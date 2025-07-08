@@ -15,27 +15,66 @@ import { useForm } from 'react-hook-form';
 import { Input } from '@/components/ui/input';
 import * as z from 'zod';
 import { Button } from '@/components/ui/button';
+import { useEffect, useState } from 'react';
+import { getUser, updateProfile } from '@/services/user';
+import { Zone } from '@/models/models';
+import { getZones } from '@/services/zone';
 
 export default function ProfileViewPage() {
-  const defaultValues = {
-    username: 'dungpa',
-    email: 'DungPAHE173131@fpt.edu.vn',
-    fullName: 'Phạm Anh Dũng',
-    phone: '0981153101',
-    roleName: 'User',
-    status: 'Active',
-    zone: 'Doi Tam, Tien Son, Duy Tien, Ha Nam',
+  const defaultValues: UserFormValues = {
+    username: '',
+    email: '',
+    fullName: '',
+    phone: '',
+    roleName: '',
+    status: '',
+    zone: [],
   };
 
-  const form = useForm<z.infer<typeof userFormSchema>>({
+  const form = useForm<UserFormValues>({
     resolver: zodResolver(userFormSchema),
-    values: defaultValues
+    defaultValues,
   });
 
-  function onSubmit(values: UserFormValues) {
-    toast.success('Cập nhật thông tin thành công!');
-    console.log('Profile update:', values);
+  const [zones, setZones] = useState<Zone[]>([]);
+
+  useEffect(() => {
+    const userInfo = localStorage.getItem("user");
+    if (userInfo) {
+      try {
+        const user = JSON.parse(userInfo);
+        const fetchData = async () => {
+          const data = await getUser(user.id);
+          if (data && data.success && data.data) {
+            form.reset({
+              ...data.data,
+              status: data.status,
+              zone: Array.isArray(data.data.zone) ? data.data.zone.map((z: any) => z.id) : [], // lưu mảng id
+            });
+          }
+        };
+        const fetchZones = async () => {
+          const resp = await getZones(user.id);
+          setZones(resp); // resp.data là mảng zone
+        };
+        fetchData();
+        fetchZones();
+      } catch (error) {
+        toast.warning("Lấy thông tin thất bại");
+      }
+    }
+  }, [form]);
+
+  async function onSubmit(values: UserFormValues): Promise<void> {
+    try {
+      await updateProfile(values.fullName ?? '', values.email ?? '', values.phone ?? '');
+      toast.success('Cập nhật thông tin thành công!');
+    } catch (error: any) {
+      toast.warning('Cập nhật thông tin thất bại!');
+    }
   }
+
+  const zoneIds = form.watch('zone') ?? [];
 
   return (
     <Card className="w-full">
@@ -87,25 +126,12 @@ export default function ProfileViewPage() {
               />
               <FormField
                 control={form.control}
-                name="zone"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Địa chỉ</FormLabel>
-                    <FormControl>
-                      <Input {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
                 name="username"
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Tên đăng nhập</FormLabel>
                     <FormControl>
-                      <Input {...field} />
+                      <Input {...field} disabled />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -131,12 +157,34 @@ export default function ProfileViewPage() {
                   <FormItem>
                     <FormLabel>Trạng thái</FormLabel>
                     <FormControl>
-                      <Input disabled {...field} />
+                      <Input
+                        disabled
+                        value={
+                          String(field.value) === '0'
+                            ? 'Hoạt động'
+                            : 'Không hoạt động'
+                        }
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
+            </div>
+            {/* Hiển thị các zone */}
+            <div>
+              <FormLabel>Khu vực (Zone)</FormLabel>
+              <div className="flex flex-wrap gap-2 mt-2">
+                {zoneIds.length === 0 && <span>Không có khu vực nào</span>}
+                {zoneIds.map((zid: string) => {
+                  const zoneObj = zones.find(z => z.id === zid);
+                  return (
+                    <span key={zid} className="bg-gray-200 px-2 py-1 rounded">
+                      {zoneObj ? zoneObj.name : zid}
+                    </span>
+                  );
+                })}
+              </div>
             </div>
             <div className="flex justify-start">
               <Button type="submit" className="btn btn-primary" variant="default">

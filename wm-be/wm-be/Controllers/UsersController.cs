@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.OData.Query;
+using System.Security.Claims;
 using wm_be.Constants;
 using wm_be.Databases.Models;
 using wm_be.DTOs.InboundOrder;
@@ -46,6 +47,49 @@ namespace wm_be.Controllers
             }
 
             return ApiResponse<UserResp>.ApiOk(user, "Lấy thông tin người dùng thành công");
+        }
+
+        [HttpPost("UpdateProfile")]
+        public async Task<IActionResult> PostUpdateProfileUser([FromBody] UpdateProfileDto dto)
+        {
+            var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier);
+            if (userIdClaim == null)
+            {
+                return Unauthorized();
+            }
+            if (!Guid.TryParse(userIdClaim.Value, out Guid userId))
+            {
+                return Unauthorized();
+            }
+
+            var result = await _service.UpdateProfile(dto, userId);
+            if (!result)
+            {
+                return ApiResponse<string>.ApiFail(
+                    message: "Cập nhật thất bại",
+                    errorCode: ErrorCode.BadRequest,
+                    statusCode: StatusCodes.Status404NotFound
+                );
+            }
+
+            return ApiResponse<bool>.ApiOk(result, "Cập nhật thông tin cá nhân thành công");
+        }
+
+        [HttpPost("UpdateUser")]
+        public async Task<IActionResult> PostUpdateUser([FromBody] UpdateUserDto dto)
+        {
+
+            var result = await _service.UpdateAsync(dto);
+            if (!result)
+            {
+                return ApiResponse<string>.ApiFail(
+                    message: "Cập nhật thất bại",
+                    errorCode: ErrorCode.BadRequest,
+                    statusCode: StatusCodes.Status404NotFound
+                );
+            }
+
+            return ApiResponse<bool>.ApiOk(result, "Cập nhật người dùng thành công");
         }
 
         [HttpPost("AssignmentUser")]
