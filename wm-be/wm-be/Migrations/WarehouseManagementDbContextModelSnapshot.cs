@@ -31,6 +31,9 @@ namespace wm_be.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -375,7 +378,7 @@ namespace wm_be.Migrations
                             BatchNumber = "Batch001",
                             InboundOrderId = new Guid("bbbb1111-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                             ProductId = new Guid("44444444-4444-4444-4444-444444444444"),
-                            ProductInfoJson = "{\"SKU\":\"EL001\",\"Name\":\"iPhone 14 Pro\",\"Description\":\"\\u0110i\\u1EC7n tho\\u1EA1i Apple iPhone 14 Pro 128GB\",\"Unit\":\"C\\u00E1i\",\"Price\":15000,\"Barcode\":\"123456789\"}",
+                            ProductInfoJson = "{\"SKU\": \"EL001\", \"Name\": \"iPhone 14 Pro\", \"Description\": \"Điện thoại Apple iPhone 14 Pro 128GB\", \"Unit\": \"Cái\", \"Price\": 15000, \"Barcode\": \"123456789\"}",
                             Quantity = 100,
                             UnitPrice = 12345.67m,
                             ZoneId = new Guid("77777777-7777-7777-7777-777777777777")
@@ -386,7 +389,7 @@ namespace wm_be.Migrations
                             BatchNumber = "Batch002",
                             InboundOrderId = new Guid("bbbb2222-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                             ProductId = new Guid("44444444-4444-4444-4444-444444444445"),
-                            ProductInfoJson = "{\"SKU\":\"EL002\",\"Name\":\"Laptop Dell XPS 13\",\"Description\":\"Laptop Dell XPS 13 i7 16GB\",\"Unit\":\"C\\u00E1i\",\"Price\":25000,\"Barcode\":\"987654321\"}",
+                            ProductInfoJson = "{\"SKU\": \"EL002\", \"Name\": \"Laptop Dell XPS 13\", \"Description\": \"Laptop Dell XPS 13 i7 16GB\", \"Unit\": \"Cái\", \"Price\": 25000, \"Barcode\": \"987654321\"}",
                             Quantity = 200,
                             UnitPrice = 12345.67m,
                             ZoneId = new Guid("77777777-7777-7777-7777-777777777778")
@@ -397,7 +400,7 @@ namespace wm_be.Migrations
                             BatchNumber = "Batch003",
                             InboundOrderId = new Guid("bbbb3333-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                             ProductId = new Guid("44444444-4444-4444-4444-444444444446"),
-                            ProductInfoJson = "{\"SKU\":\"EL003\",\"Name\":\"Samsung Galaxy S23\",\"Description\":\"\\u0110i\\u1EC7n tho\\u1EA1i Samsung Galaxy S23 256GB\",\"Unit\":\"C\\u00E1i\",\"Price\":20000,\"Barcode\":\"123456780\"}",
+                            ProductInfoJson = "{\"SKU\": \"EL003\", \"Name\": \"Samsung Galaxy S23\", \"Description\": \"Điện thoại Samsung Galaxy S23 256GB\", \"Unit\": \"Cái\", \"Price\": 20000, \"Barcode\": \"123456780\"}",
                             Quantity = 150,
                             UnitPrice = 12345.67m,
                             ZoneId = new Guid("77777777-7777-7777-7777-777777777779")
@@ -408,7 +411,7 @@ namespace wm_be.Migrations
                             BatchNumber = "Batch004",
                             InboundOrderId = new Guid("bbbb4444-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                             ProductId = new Guid("44444444-4444-4444-4444-444444444447"),
-                            ProductInfoJson = "{\"SKU\":\"EL004\",\"Name\":\"Tai nghe Sony WH-1000XM5\",\"Description\":\"Tai nghe kh\\u00F4ng d\\u00E2y Sony WH-1000XM5\",\"Unit\":\"C\\u00E1i\",\"Price\":10000,\"Barcode\":\"987654322\"}",
+                            ProductInfoJson = "{\"SKU\": \"EL004\", \"Name\": \"Tai nghe Sony WH-1000XM5\", \"Description\": \"Tai nghe không dây Sony WH-1000XM5\", \"Unit\": \"Cái\", \"Price\": 10000, \"Barcode\": \"987654322\"}",
                             Quantity = 250,
                             UnitPrice = 12345.67m,
                             ZoneId = new Guid("77777777-7777-7777-7777-777777777780")
@@ -419,7 +422,7 @@ namespace wm_be.Migrations
                             BatchNumber = "Batch005",
                             InboundOrderId = new Guid("bbbb5555-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                             ProductId = new Guid("44444444-4444-4444-4444-444444444448"),
-                            ProductInfoJson = "{\"SKU\":\"EL005\",\"Name\":\"Oppo Find X5 Pro\",\"Description\":\"\\u0110i\\u1EC7n tho\\u1EA1i Oppo Find X5 Pro 256GB\",\"Unit\":\"C\\u00E1i\",\"Price\":23000,\"Barcode\":\"123456781\"}",
+                            ProductInfoJson = "{\"SKU\": \"EL005\", \"Name\": \"Oppo Find X5 Pro\", \"Description\": \"Điện thoại Oppo Find X5 Pro 256GB\", \"Unit\": \"Cái\", \"Price\": 23000, \"Barcode\": \"123456781\"}",
                             Quantity = 300,
                             UnitPrice = 12345.67m,
                             ZoneId = new Guid("77777777-7777-7777-7777-777777777781")
@@ -430,7 +433,7 @@ namespace wm_be.Migrations
                             BatchNumber = "Batch006",
                             InboundOrderId = new Guid("bbbb6666-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                             ProductId = new Guid("44444444-4444-4444-4444-444444444449"),
-                            ProductInfoJson = "{\"SKU\":\"EL006\",\"Name\":\"B\\u00E0n ph\\u00EDm Logitech MX Keys\",\"Description\":\"B\\u00E0n ph\\u00EDm kh\\u00F4ng d\\u00E2y Logitech MX Keys\",\"Unit\":\"C\\u00E1i\",\"Price\":5000,\"Barcode\":\"987654323\"}",
+                            ProductInfoJson = "{\"SKU\": \"EL006\", \"Name\": \"Bàn phím Logitech MX Keys\", \"Description\": \"Bàn phím không dây Logitech MX Keys\", \"Unit\": \"Cái\", \"Price\": 5000, \"Barcode\": \"987654323\"}",
                             Quantity = 120,
                             UnitPrice = 12345.67m,
                             ZoneId = new Guid("77777777-7777-7777-7777-777777777782")
@@ -441,7 +444,7 @@ namespace wm_be.Migrations
                             BatchNumber = "Batch007",
                             InboundOrderId = new Guid("bbbb7777-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                             ProductId = new Guid("44444444-4444-4444-4444-444444444444"),
-                            ProductInfoJson = "{\"SKU\":\"EL001\",\"Name\":\"iPhone 14 Pro\",\"Description\":\"\\u0110i\\u1EC7n tho\\u1EA1i Apple iPhone 14 Pro 128GB\",\"Unit\":\"C\\u00E1i\",\"Price\":15000,\"Barcode\":\"123456789\"}",
+                            ProductInfoJson = "{\"SKU\": \"EL001\", \"Name\": \"iPhone 14 Pro\", \"Description\": \"Điện thoại Apple iPhone 14 Pro 128GB\", \"Unit\": \"Cái\", \"Price\": 15000, \"Barcode\": \"123456789\"}",
                             Quantity = 400,
                             UnitPrice = 12345.67m,
                             ZoneId = new Guid("77777777-7777-7777-7777-777777777783")
@@ -452,7 +455,7 @@ namespace wm_be.Migrations
                             BatchNumber = "Batch008",
                             InboundOrderId = new Guid("bbbb8888-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                             ProductId = new Guid("44444444-4444-4444-4444-444444444445"),
-                            ProductInfoJson = "{\"SKU\":\"EL002\",\"Name\":\"Laptop Dell XPS 13\",\"Description\":\"Laptop Dell XPS 13 i7 16GB\",\"Unit\":\"C\\u00E1i\",\"Price\":25000,\"Barcode\":\"987654321\"}",
+                            ProductInfoJson = "{\"SKU\": \"EL002\", \"Name\": \"Laptop Dell XPS 13\", \"Description\": \"Laptop Dell XPS 13 i7 16GB\", \"Unit\": \"Cái\", \"Price\": 25000, \"Barcode\": \"987654321\"}",
                             Quantity = 500,
                             UnitPrice = 12345.67m,
                             ZoneId = new Guid("77777777-7777-7777-7777-777777777784")
@@ -463,7 +466,7 @@ namespace wm_be.Migrations
                             BatchNumber = "Batch009",
                             InboundOrderId = new Guid("bbbb9999-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                             ProductId = new Guid("44444444-4444-4444-4444-444444444446"),
-                            ProductInfoJson = "{\"SKU\":\"EL003\",\"Name\":\"Samsung Galaxy S23\",\"Description\":\"\\u0110i\\u1EC7n tho\\u1EA1i Samsung Galaxy S23 256GB\",\"Unit\":\"C\\u00E1i\",\"Price\":20000,\"Barcode\":\"123456780\"}",
+                            ProductInfoJson = "{\"SKU\": \"EL003\", \"Name\": \"Samsung Galaxy S23\", \"Description\": \"Điện thoại Samsung Galaxy S23 256GB\", \"Unit\": \"Cái\", \"Price\": 20000, \"Barcode\": \"123456780\"}",
                             Quantity = 550,
                             UnitPrice = 12345.67m,
                             ZoneId = new Guid("77777777-7777-7777-7777-777777777785")
@@ -474,7 +477,7 @@ namespace wm_be.Migrations
                             BatchNumber = "Batch010",
                             InboundOrderId = new Guid("bbbb0000-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                             ProductId = new Guid("44444444-4444-4444-4444-444444444447"),
-                            ProductInfoJson = "{\"SKU\":\"EL004\",\"Name\":\"Tai nghe Sony WH-1000XM5\",\"Description\":\"Tai nghe kh\\u00F4ng d\\u00E2y Sony WH-1000XM5\",\"Unit\":\"C\\u00E1i\",\"Price\":10000,\"Barcode\":\"987654322\"}",
+                            ProductInfoJson = "{\"SKU\": \"EL004\", \"Name\": \"Tai nghe Sony WH-1000XM5\", \"Description\": \"Tai nghe không dây Sony WH-1000XM5\", \"Unit\": \"Cái\", \"Price\": 10000, \"Barcode\": \"987654322\"}",
                             Quantity = 600,
                             UnitPrice = 12345.67m,
                             ZoneId = new Guid("77777777-7777-7777-7777-777777777786")
@@ -689,7 +692,7 @@ namespace wm_be.Migrations
                             BatchNumber = "Batch001",
                             OutboundOrderId = new Guid("99999999-9999-9999-9999-999999999999"),
                             ProductId = new Guid("44444444-4444-4444-4444-444444444444"),
-                            ProductInfoJson = "{\"SKU\":\"EL001\",\"Name\":\"iPhone 14 Pro\",\"Description\":\"\\u0110i\\u1EC7n tho\\u1EA1i Apple iPhone 14 Pro 128GB\",\"Unit\":\"C\\u00E1i\",\"Price\":15000,\"Barcode\":\"123456789\"}",
+                            ProductInfoJson = "{\"SKU\": \"EL001\", \"Name\": \"iPhone 14 Pro\", \"Description\": \"Điện thoại Apple iPhone 14 Pro 128GB\", \"Unit\": \"Cái\", \"Price\": 15000, \"Barcode\": \"123456789\"}",
                             Quantity = 50,
                             UnitPrice = 700m,
                             ZoneId = new Guid("77777777-7777-7777-7777-777777777777")
@@ -730,11 +733,19 @@ namespace wm_be.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<decimal>("Price")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("SKU")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("SerialNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
 
                     b.Property<string>("Unit")
                         .IsRequired()
@@ -761,6 +772,8 @@ namespace wm_be.Migrations
                             Name = "iPhone 14 Pro",
                             Price = 20000m,
                             SKU = "EL001",
+                            SerialNumber = "12806451208546",
+                            Status = 1,
                             Unit = "Cái",
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
@@ -775,6 +788,8 @@ namespace wm_be.Migrations
                             Name = "Laptop Dell XPS 13",
                             Price = 50000m,
                             SKU = "EL002",
+                            SerialNumber = "93486543650349",
+                            Status = 1,
                             Unit = "Cái",
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
@@ -789,6 +804,8 @@ namespace wm_be.Migrations
                             Name = "Samsung Galaxy S23",
                             Price = 50000m,
                             SKU = "EL003",
+                            SerialNumber = "89346509143677",
+                            Status = 1,
                             Unit = "Cái",
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
@@ -803,6 +820,8 @@ namespace wm_be.Migrations
                             Name = "Tai nghe Sony WH-1000XM5",
                             Price = 30000m,
                             SKU = "EL004",
+                            SerialNumber = "93486432809744",
+                            Status = 1,
                             Unit = "Cái",
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
@@ -817,6 +836,8 @@ namespace wm_be.Migrations
                             Name = "Oppo Find X5 Pro",
                             Price = 7000m,
                             SKU = "EL005",
+                            SerialNumber = "98341658943434",
+                            Status = 1,
                             Unit = "Cái",
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
@@ -831,6 +852,8 @@ namespace wm_be.Migrations
                             Name = "Bàn phím Logitech MX Keys",
                             Price = 60000m,
                             SKU = "EL006",
+                            SerialNumber = "89436598712349",
+                            Status = 1,
                             Unit = "Cái",
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         });
@@ -844,9 +867,6 @@ namespace wm_be.Migrations
 
                     b.Property<Guid>("ProductId")
                         .HasColumnType("uniqueidentifier");
-
-                    b.Property<int>("Quantity")
-                        .HasColumnType("int");
 
                     b.Property<DateTime>("UpdateAt")
                         .HasColumnType("datetime2");
@@ -867,48 +887,42 @@ namespace wm_be.Migrations
                         {
                             Id = new Guid("88888888-8888-8888-8888-888888888888"),
                             ProductId = new Guid("44444444-4444-4444-4444-444444444444"),
-                            Quantity = 100,
-                            UpdateAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            UpdateAt = new DateTime(2025, 7, 7, 9, 2, 54, 165, DateTimeKind.Local).AddTicks(2744),
                             ZoneId = new Guid("77777777-7777-7777-7777-777777777777")
                         },
                         new
                         {
                             Id = new Guid("88888888-8888-8888-8888-888888888889"),
                             ProductId = new Guid("44444444-4444-4444-4444-444444444445"),
-                            Quantity = 200,
-                            UpdateAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            UpdateAt = new DateTime(2025, 7, 7, 9, 2, 54, 165, DateTimeKind.Local).AddTicks(2995),
                             ZoneId = new Guid("77777777-7777-7777-7777-777777777778")
                         },
                         new
                         {
                             Id = new Guid("88888888-8888-8888-8888-888888888890"),
                             ProductId = new Guid("44444444-4444-4444-4444-444444444446"),
-                            Quantity = 150,
-                            UpdateAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            UpdateAt = new DateTime(2025, 7, 7, 9, 2, 54, 165, DateTimeKind.Local).AddTicks(2997),
                             ZoneId = new Guid("77777777-7777-7777-7777-777777777779")
                         },
                         new
                         {
                             Id = new Guid("88888888-8888-8888-8888-888888888891"),
                             ProductId = new Guid("44444444-4444-4444-4444-444444444447"),
-                            Quantity = 250,
-                            UpdateAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            UpdateAt = new DateTime(2025, 7, 7, 9, 2, 54, 165, DateTimeKind.Local).AddTicks(3000),
                             ZoneId = new Guid("77777777-7777-7777-7777-777777777780")
                         },
                         new
                         {
                             Id = new Guid("88888888-8888-8888-8888-888888888892"),
                             ProductId = new Guid("44444444-4444-4444-4444-444444444448"),
-                            Quantity = 300,
-                            UpdateAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            UpdateAt = new DateTime(2025, 7, 7, 9, 2, 54, 165, DateTimeKind.Local).AddTicks(3002),
                             ZoneId = new Guid("77777777-7777-7777-7777-777777777781")
                         },
                         new
                         {
                             Id = new Guid("88888888-8888-8888-8888-888888888893"),
                             ProductId = new Guid("44444444-4444-4444-4444-444444444449"),
-                            Quantity = 120,
-                            UpdateAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            UpdateAt = new DateTime(2025, 7, 7, 9, 2, 54, 165, DateTimeKind.Local).AddTicks(3004),
                             ZoneId = new Guid("77777777-7777-7777-7777-777777777782")
                         });
                 });

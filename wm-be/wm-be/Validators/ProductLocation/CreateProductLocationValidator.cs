@@ -16,11 +16,6 @@ namespace wm_be.Validators.ProductLocation
             RuleFor(x => x.ZoneId)
                 .NotEmpty().WithMessage("ZoneId không được để trống")
                 .NotEqual(Guid.Empty).WithMessage("ZoneId không hợp lệ");
-
-            // Validate Quantity
-            RuleFor(x => x.Quantity)
-                .GreaterThan(0)
-                .WithMessage("Số lượng phải lớn hơn hoặc bằng 0");
         }
     }
 }

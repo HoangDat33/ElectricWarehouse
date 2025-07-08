@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 using wm_be.Configurations;
 
 namespace wm_be.Databases.Models
@@ -8,6 +9,12 @@ namespace wm_be.Databases.Models
         public WarehouseManagementDbContext(DbContextOptions<WarehouseManagementDbContext> options)
             : base(options)
         {
+        }
+
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        {
+            optionsBuilder.ConfigureWarnings(warnings =>
+                warnings.Ignore(RelationalEventId.PendingModelChangesWarning));
         }
 
         // Define DbSets for each entity
@@ -44,6 +51,18 @@ namespace wm_be.Databases.Models
                 .WithMany()
                 .HasForeignKey(p => p.CategoryId)
                 .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<Product>()
+                .Property(p => p.Price)
+                .HasPrecision(18, 2);
+
+            modelBuilder.Entity<InboundOrderItem>()
+                .Property(ioi => ioi.UnitPrice)
+                .HasPrecision(18, 2);
+
+            modelBuilder.Entity<OutboundOrderItem>()
+                .Property(ooi => ooi.UnitPrice)
+                .HasPrecision(18, 2);
 
             // InboundOrder → InboundOrderItems (cascade delete)
             modelBuilder.Entity<InboundOrderItem>()

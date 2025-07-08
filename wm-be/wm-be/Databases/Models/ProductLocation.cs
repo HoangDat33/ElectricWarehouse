@@ -8,9 +8,8 @@ namespace wm_be.Databases.Models
     {
         [Key]
         public Guid Id { get; set; } = Guid.NewGuid();
-        public Guid ProductId { get; set; }
-        public Guid ZoneId { get; set; }
-        public int Quantity { get; set; }
+        public Guid ProductId { get; set; } // Foreign key to Product
+        public Guid ZoneId { get; set; } // Foreign key to Zone
         [ForeignKey("ProductId")]
         public Product Product { get; set; }
         [ForeignKey("ZoneId")]
