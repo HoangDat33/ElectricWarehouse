@@ -28,8 +28,14 @@ import { getCategory } from '@/services/category';
 import { createProduct, updateProduct } from '@/services/products';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
+import { getZones } from '@/services/zone';
+import { post } from '@/services/api';
+import { API_ENDPOINTS } from '@/constants/api_endpoint';
+import { buildODataQuery } from '@/lib/utils';
 
 const formSchema = z.object({
+  serialNumber: z.string().min(1, { message: 'Serial number is required.' }),
+  status: z.enum(['0', '1', '2']),
   sku: z.string().optional(),
   name: z.string().min(2, {
     message: 'Product name must be at least 2 characters.'
@@ -42,7 +48,8 @@ const formSchema = z.object({
   unit: z.string().min(1, { message: 'Unit is required.' }),
   barcode: z.string().min(1, { message: 'Barcode is required.' }),
   batchTracking: z.boolean(),
-  expiryDate: z.string().optional(),
+  warrantyPeriod: z.string().optional(),
+  zoneId: z.string().min(1, { message: 'Zone is required.' }), // Thêm trường zoneId
 });
 
 export default function ProductForm({
@@ -53,6 +60,7 @@ export default function ProductForm({
   pageTitle: string;
 }) {
   const [categories, setCategories] = useState<any[]>([]);
+  const [zones, setZones] = useState<any[]>([]); // Thêm state cho zones
   const router = useRouter();
 
   useEffect(() => {
@@ -65,10 +73,22 @@ export default function ProductForm({
         setCategories([]);
       }
     }
+    async function fetchZones() {
+      try {
+        const response = await getZones(''); // Lấy tất cả zones
+        setZones(response);
+      } catch (error) {
+        toast.error('Không thể tải danh sách zone');
+        setZones([]);
+      }
+    }
     fetchCategories();
+    fetchZones();
   }, []);
 
-  const defaultValues = {
+  const defaultValues: z.infer<typeof formSchema> = {
+    serialNumber: initialData?.serialNumber || '',
+    status: initialData && typeof initialData.status !== 'undefined' ? (initialData.status.toString() as '0' | '1' | '2') : '1',
     sku: initialData?.sku || '',
     name: initialData?.name || '',
     description: initialData?.description || '',
@@ -77,18 +97,21 @@ export default function ProductForm({
     unit: initialData?.unit || '',
     barcode: initialData?.barcode || '',
     batchTracking: initialData?.batchTracking || false,
-    expiryDate: initialData?.expiryDate || '',
+    warrantyPeriod: initialData?.WarrantyPeriod || '',
+    zoneId: '', // default zoneId
   };
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
-    values: defaultValues
+    defaultValues
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     try {
       const payload = {
         Id: initialData?.id,
+        SerialNumber: values.serialNumber,
+        Status: Number(values.status),
         SKU: values.sku,
         Name: values.name,
         Description: values.description,
@@ -97,13 +120,22 @@ export default function ProductForm({
         Unit: values.unit,
         Barcode: values.barcode,
         BatchTracking: values.batchTracking,
-        ExpiryDate: values.expiryDate ? new Date(values.expiryDate).toISOString() : null,
+        WarrantyPeriod: values.warrantyPeriod ? new Date(values.warrantyPeriod).toISOString() : null,
       };
       if (initialData && initialData.id) {
         await updateProduct(payload);
         toast.success('Cập nhật sản phẩm thành công');
       } else {
-        await createProduct(payload);
+        // Tạo mới product
+        const res = await createProduct(payload);
+        const productId = res?.data?.data?.id;
+        if (productId && values.zoneId) {
+          // Tạo product location
+          await post(API_ENDPOINTS.PRODUCT_LOCATION_CREATE, {
+            productId,
+            zoneId: values.zoneId
+          });
+        }
         toast.success('Thêm sản phẩm thành công');
       }
       router.push('/dashboard/product');
@@ -123,6 +155,44 @@ export default function ProductForm({
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className='space-y-8'>
             <div className='grid grid-cols-1 gap-6 md:grid-cols-2'>
+              <FormField
+                control={form.control}
+                name='serialNumber'
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Serial Number</FormLabel>
+                    <FormControl>
+                      <Input placeholder='Nhập số serial' {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name='status'
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Trạng thái</FormLabel>
+                    <FormControl>
+                      <Select
+                        onValueChange={field.onChange}
+                        value={field.value}
+                      >
+                        <SelectTrigger>
+                          <SelectValue placeholder='Chọn trạng thái' />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value='1'>Hoạt động</SelectItem>
+                          <SelectItem value='0'>Không hoạt động</SelectItem>
+                          <SelectItem value='2'>Tạm dừng</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
               <FormField
                 control={form.control}
                 name='sku'
@@ -170,6 +240,32 @@ export default function ProductForm({
                       <SelectContent>
                         {categories.map((cat) => (
                           <SelectItem key={cat.id} value={cat.id}>{cat.name}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              {/* Thêm trường chọn zone */}
+              <FormField
+                control={form.control}
+                name='zoneId'
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Zone</FormLabel>
+                    <Select
+                      onValueChange={field.onChange}
+                      value={field.value}
+                    >
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder='Chọn zone' />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {zones.map((zone) => (
+                          <SelectItem key={zone.id} value={zone.id}>{zone.name}</SelectItem>
                         ))}
                       </SelectContent>
                     </Select>
@@ -266,10 +362,10 @@ export default function ProductForm({
             />
             <FormField
               control={form.control}
-              name='expiryDate'
+              name='warrantyPeriod'
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Expiry Date</FormLabel>
+                  <FormLabel>Ngày bảo hành</FormLabel>
                   <FormControl>
                     <Input type='date' {...field} />
                   </FormControl>

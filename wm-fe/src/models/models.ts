@@ -53,7 +53,7 @@ export interface Product {
     barcode: string;
     status: number;
     batchTracking: boolean;
-    expiryDate: string | null;
+    WarrantyPeriod: string | null;
     createdAt: string;
     updatedAt: string;
     deletedAt: string | null;

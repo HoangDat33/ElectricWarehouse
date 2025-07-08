@@ -146,6 +146,24 @@ export function columns(categoryOptions: any[]): ColumnDef<Product>[] {
       }
     },
     {
+      accessorKey: 'warrantyPeriod',
+      header: 'Ngày bảo hành',
+      cell: ({ cell }) => {
+        const value = cell.getValue();
+        if (!value || (typeof value !== 'string' && typeof value !== 'number')) return '';
+        // Handle both ISO and yyyy-MM-dd formats
+        let date = new Date(value);
+        if (isNaN(date.getTime()) && typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
+          const [y, m, d] = value.split('-');
+          date = new Date(Number(y), Number(m) - 1, Number(d));
+        }
+        return isNaN(date.getTime()) ? '' : date.toLocaleDateString('vi-VN');
+      },
+      meta: {
+        label: 'Ngày bảo hành'
+      }
+    },
+    {
       id: 'actions',
       header: 'Action',
       cell: ({ row }) => <CellAction data={row.original as any} />,
