@@ -37,26 +37,26 @@ namespace wm_be.Databases
 
             // Seed Products
             modelBuilder.Entity<Product>().HasData(
-                new Product { Id = Guid.Parse("44444444-4444-4444-4444-444444444444"), SKU = "EL001", Name = "iPhone 14 Pro", Description = "Điện thoại Apple iPhone 14 Pro 128GB",Price = 20000, CategoryId = Guid.Parse("11111111-1111-1111-1111-111111111111"), Unit = "Cái", Barcode = "123456789", BatchTracking = true, ExpiryDate = null, CreatedAt = baseDate, UpdatedAt = baseDate },
-                new Product { Id = Guid.Parse("44444444-4444-4444-4444-444444444445"), SKU = "EL002", Name = "Laptop Dell XPS 13", Description = "Laptop Dell XPS 13 i7 16GB", Price = 50000, CategoryId = Guid.Parse("11111111-1111-1111-1111-111111111112"), Unit = "Cái", Barcode = "987654321", BatchTracking = false, ExpiryDate = null, CreatedAt = baseDate, UpdatedAt = baseDate },
-                new Product { Id = Guid.Parse("44444444-4444-4444-4444-444444444446"), SKU = "EL003", Name = "Samsung Galaxy S23", Description = "Điện thoại Samsung Galaxy S23 256GB", Price = 50000, CategoryId = Guid.Parse("11111111-1111-1111-1111-111111111111"), Unit = "Cái", Barcode = "123456780", BatchTracking = true, ExpiryDate = null, CreatedAt = baseDate, UpdatedAt = baseDate },
-                new Product { Id = Guid.Parse("44444444-4444-4444-4444-444444444447"), SKU = "EL004", Name = "Tai nghe Sony WH-1000XM5", Description = "Tai nghe không dây Sony WH-1000XM5", Price = 30000, CategoryId = Guid.Parse("11111111-1111-1111-1111-111111111112"), Unit = "Cái", Barcode = "987654322", BatchTracking = false, ExpiryDate = null, CreatedAt = baseDate, UpdatedAt = baseDate },
-                new Product { Id = Guid.Parse("44444444-4444-4444-4444-444444444448"), SKU = "EL005", Name = "Oppo Find X5 Pro", Description = "Điện thoại Oppo Find X5 Pro 256GB", Price = 7000, CategoryId = Guid.Parse("11111111-1111-1111-1111-111111111111"), Unit = "Cái", Barcode = "123456781", BatchTracking = true, ExpiryDate = null, CreatedAt = baseDate, UpdatedAt = baseDate },
-                new Product { Id = Guid.Parse("44444444-4444-4444-4444-444444444449"), SKU = "EL006", Name = "Bàn phím Logitech MX Keys", Description = "Bàn phím không dây Logitech MX Keys", Price = 60000, CategoryId = Guid.Parse("11111111-1111-1111-1111-111111111112"), Unit = "Cái", Barcode = "987654323", BatchTracking = false, ExpiryDate = null, CreatedAt = baseDate, UpdatedAt = baseDate }
+                new Product { Id = Guid.Parse("44444444-4444-4444-4444-444444444444"), SKU = "EL001", Name = "iPhone 14 Pro", Description = "Điện thoại Apple iPhone 14 Pro 128GB",Price = 20000, CategoryId = Guid.Parse("11111111-1111-1111-1111-111111111111"), Unit = "Cái", Barcode = "123456789", BatchTracking = true, WarrantyPeriod = null, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Product { Id = Guid.Parse("44444444-4444-4444-4444-444444444445"), SKU = "EL002", Name = "Laptop Dell XPS 13", Description = "Laptop Dell XPS 13 i7 16GB", Price = 50000, CategoryId = Guid.Parse("11111111-1111-1111-1111-111111111112"), Unit = "Cái", Barcode = "987654321", BatchTracking = false, WarrantyPeriod = null, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Product { Id = Guid.Parse("44444444-4444-4444-4444-444444444446"), SKU = "EL003", Name = "Samsung Galaxy S23", Description = "Điện thoại Samsung Galaxy S23 256GB", Price = 50000, CategoryId = Guid.Parse("11111111-1111-1111-1111-111111111111"), Unit = "Cái", Barcode = "123456780", BatchTracking = true, WarrantyPeriod = null, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Product { Id = Guid.Parse("44444444-4444-4444-4444-444444444447"), SKU = "EL004", Name = "Tai nghe Sony WH-1000XM5", Description = "Tai nghe không dây Sony WH-1000XM5", Price = 30000, CategoryId = Guid.Parse("11111111-1111-1111-1111-111111111112"), Unit = "Cái", Barcode = "987654322", BatchTracking = false, WarrantyPeriod = null, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Product { Id = Guid.Parse("44444444-4444-4444-4444-444444444448"), SKU = "EL005", Name = "Oppo Find X5 Pro", Description = "Điện thoại Oppo Find X5 Pro 256GB", Price = 7000, CategoryId = Guid.Parse("11111111-1111-1111-1111-111111111111"), Unit = "Cái", Barcode = "123456781", BatchTracking = true, WarrantyPeriod = null, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Product { Id = Guid.Parse("44444444-4444-4444-4444-444444444449"), SKU = "EL006", Name = "Bàn phím Logitech MX Keys", Description = "Bàn phím không dây Logitech MX Keys", Price = 60000, CategoryId = Guid.Parse("11111111-1111-1111-1111-111111111112"), Unit = "Cái", Barcode = "987654323", BatchTracking = false, WarrantyPeriod = null, CreatedAt = baseDate, UpdatedAt = baseDate }
             );
 
             // Seed Zones
             modelBuilder.Entity<Zone>().HasData(
-                new Zone { Id = Guid.Parse("77777777-7777-7777-7777-777777777777"), Name = "Kho Linh kiện", Description = "Kho lưu trữ linh kiện điện tử", Capacity = 1000, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
-                new Zone { Id = Guid.Parse("77777777-7777-7777-7777-777777777778"), Name = "Kho Sản phẩm hoàn thiện", Description = "Kho lưu trữ sản phẩm điện tử hoàn thiện", Capacity = 1200, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
-                new Zone { Id = Guid.Parse("77777777-7777-7777-7777-777777777779"), Name = "Kho Smartphone", Description = "Kho lưu trữ điện thoại thông minh", Capacity = 800, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
-                new Zone { Id = Guid.Parse("77777777-7777-7777-7777-777777777780"), Name = "Kho Phụ kiện", Description = "Kho lưu trữ phụ kiện điện tử", Capacity = 900, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
-                new Zone { Id = Guid.Parse("77777777-7777-7777-7777-777777777781"), Name = "Kho Laptop", Description = "Kho lưu trữ máy tính xách tay", Capacity = 1100, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
-                new Zone { Id = Guid.Parse("77777777-7777-7777-7777-777777777782"), Name = "Kho Âm thanh", Description = "Kho lưu trữ thiết bị âm thanh", Capacity = 1300, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
-                new Zone { Id = Guid.Parse("77777777-7777-7777-7777-777777777783"), Name = "Kho Dự phòng A", Description = "Kho dự phòng cho sản phẩm điện tử", Capacity = 700, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
-                new Zone { Id = Guid.Parse("77777777-7777-7777-7777-777777777784"), Name = "Kho Dự phòng B", Description = "Kho dự phòng cho phụ kiện điện tử", Capacity = 950, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
-                new Zone { Id = Guid.Parse("77777777-7777-7777-7777-777777777785"), Name = "Kho Hàng mới", Description = "Kho lưu trữ hàng điện tử mới nhập", Capacity = 1000, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
-                new Zone { Id = Guid.Parse("77777777-7777-7777-7777-777777777786"), Name = "Kho Hàng xuất", Description = "Kho chuẩn bị hàng điện tử xuất kho", Capacity = 1200, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate }
+                new Zone { Id = Guid.Parse("77777777-7777-7777-7777-777777777777"), Name = "Kho Linh kiện", Description = "Kho lưu trữ linh kiện điện tử", Capacity = 1000, OccupiedCapacity = 1, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Zone { Id = Guid.Parse("77777777-7777-7777-7777-777777777778"), Name = "Kho Sản phẩm hoàn thiện", Description = "Kho lưu trữ sản phẩm điện tử hoàn thiện", OccupiedCapacity = 1, Capacity = 1200, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Zone { Id = Guid.Parse("77777777-7777-7777-7777-777777777779"), Name = "Kho Smartphone", Description = "Kho lưu trữ điện thoại thông minh", Capacity = 800, OccupiedCapacity = 1, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Zone { Id = Guid.Parse("77777777-7777-7777-7777-777777777780"), Name = "Kho Phụ kiện", Description = "Kho lưu trữ phụ kiện điện tử", Capacity = 900, OccupiedCapacity = 1, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Zone { Id = Guid.Parse("77777777-7777-7777-7777-777777777781"), Name = "Kho Laptop", Description = "Kho lưu trữ máy tính xách tay", Capacity = 1100, OccupiedCapacity = 1, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Zone { Id = Guid.Parse("77777777-7777-7777-7777-777777777782"), Name = "Kho Âm thanh", Description = "Kho lưu trữ thiết bị âm thanh", Capacity = 1300, OccupiedCapacity = 1, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Zone { Id = Guid.Parse("77777777-7777-7777-7777-777777777783"), Name = "Kho Dự phòng A", Description = "Kho dự phòng cho sản phẩm điện tử", Capacity = 700, OccupiedCapacity = 0, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Zone { Id = Guid.Parse("77777777-7777-7777-7777-777777777784"), Name = "Kho Dự phòng B", Description = "Kho dự phòng cho phụ kiện điện tử", Capacity = 950, OccupiedCapacity = 0, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Zone { Id = Guid.Parse("77777777-7777-7777-7777-777777777785"), Name = "Kho Hàng mới", Description = "Kho lưu trữ hàng điện tử mới nhập", Capacity = 1000, OccupiedCapacity = 0, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Zone { Id = Guid.Parse("77777777-7777-7777-7777-777777777786"), Name = "Kho Hàng xuất", Description = "Kho chuẩn bị hàng điện tử xuất kho", Capacity = 1200, OccupiedCapacity = 0, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate }
             );
 
             // Seed Customers
@@ -86,121 +86,111 @@ namespace wm_be.Databases
                 {
                     Id = Guid.Parse("22222222-2222-2222-2222-222222222222"),
                     InboundOrderId = Guid.Parse("bbbb1111-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
-                    ProductId = Guid.Parse("44444444-4444-4444-4444-444444444444"),
                     ProductInfoJson = JsonSerializer.Serialize(new { SKU = "EL001", Name = "iPhone 14 Pro", Description = "Điện thoại Apple iPhone 14 Pro 128GB", Unit = "Cái", Price = 15000, Barcode = "123456789" }),
                     ZoneId = Guid.Parse("77777777-7777-7777-7777-777777777777"),
                     Quantity = 100,
                     UnitPrice = 12345.67m,
                     BatchNumber = "Batch001",
-                    ExpiryDate = null,
+                    WarrantyPeriod = null,
                 },
                 new InboundOrderItem
                 {
                     Id = Guid.Parse("22222222-2222-2222-2222-222222222223"),
                     InboundOrderId = Guid.Parse("bbbb2222-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
-                    ProductId = Guid.Parse("44444444-4444-4444-4444-444444444445"),
                     ProductInfoJson = JsonSerializer.Serialize(new { SKU = "EL002", Name = "Laptop Dell XPS 13", Description = "Laptop Dell XPS 13 i7 16GB", Unit = "Cái", Price = 25000, Barcode = "987654321" }),
                     ZoneId = Guid.Parse("77777777-7777-7777-7777-777777777778"),
                     Quantity = 200,
                     UnitPrice = 12345.67m,
                     BatchNumber = "Batch002",
-                    ExpiryDate = null
+                    WarrantyPeriod = null
                 },
                 new InboundOrderItem
                 {
                     Id = Guid.Parse("22222222-2222-2222-2222-222222222224"),
                     InboundOrderId = Guid.Parse("bbbb3333-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
-                    ProductId = Guid.Parse("44444444-4444-4444-4444-444444444446"),
                     ProductInfoJson = JsonSerializer.Serialize(new { SKU = "EL003", Name = "Samsung Galaxy S23", Description = "Điện thoại Samsung Galaxy S23 256GB", Unit = "Cái", Price = 20000, Barcode = "123456780" }),
                     ZoneId = Guid.Parse("77777777-7777-7777-7777-777777777779"),
                     Quantity = 150,
                     UnitPrice = 12345.67m,
                     BatchNumber = "Batch003",
-                    ExpiryDate = null
+                    WarrantyPeriod = null
                 },
                 new InboundOrderItem
                 {
                     Id = Guid.Parse("22222222-2222-2222-2222-222222222225"),
                     InboundOrderId = Guid.Parse("bbbb4444-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
-                    ProductId = Guid.Parse("44444444-4444-4444-4444-444444444447"),
                     ProductInfoJson = JsonSerializer.Serialize(new { SKU = "EL004", Name = "Tai nghe Sony WH-1000XM5", Description = "Tai nghe không dây Sony WH-1000XM5", Unit = "Cái", Price = 10000, Barcode = "987654322" }),
                     ZoneId = Guid.Parse("77777777-7777-7777-7777-777777777780"),
                     Quantity = 250,
                     UnitPrice = 12345.67m,
                     BatchNumber = "Batch004",
-                    ExpiryDate = null
+                    WarrantyPeriod = null
                 },
                 new InboundOrderItem
                 {
                     Id = Guid.Parse("22222222-2222-2222-2222-222222222226"),
                     InboundOrderId = Guid.Parse("bbbb5555-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
-                    ProductId = Guid.Parse("44444444-4444-4444-4444-444444444448"),
                     ProductInfoJson = JsonSerializer.Serialize(new { SKU = "EL005", Name = "Oppo Find X5 Pro", Description = "Điện thoại Oppo Find X5 Pro 256GB", Unit = "Cái", Price = 23000, Barcode = "123456781" }),
                     ZoneId = Guid.Parse("77777777-7777-7777-7777-777777777781"),
                     Quantity = 300,
                     UnitPrice = 12345.67m,
                     BatchNumber = "Batch005",
-                    ExpiryDate = null
+                    WarrantyPeriod = null
                 },
                 new InboundOrderItem
                 {
                     Id = Guid.Parse("22222222-2222-2222-2222-222222222227"),
                     InboundOrderId = Guid.Parse("bbbb6666-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
-                    ProductId = Guid.Parse("44444444-4444-4444-4444-444444444449"),
                     ProductInfoJson = JsonSerializer.Serialize(new { SKU = "EL006", Name = "Bàn phím Logitech MX Keys", Description = "Bàn phím không dây Logitech MX Keys", Unit = "Cái", Price = 5000, Barcode = "987654323" }),
                     ZoneId = Guid.Parse("77777777-7777-7777-7777-777777777782"),
                     Quantity = 120,
                     UnitPrice = 12345.67m,
                     BatchNumber = "Batch006",
-                    ExpiryDate = null
+                    WarrantyPeriod = null
                 },
                 new InboundOrderItem
                 {
                     Id = Guid.Parse("22222222-2222-2222-2222-222222222228"),
                     InboundOrderId = Guid.Parse("bbbb7777-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
-                    ProductId = Guid.Parse("44444444-4444-4444-4444-444444444444"),
                     ProductInfoJson = JsonSerializer.Serialize(new { SKU = "EL001", Name = "iPhone 14 Pro", Description = "Điện thoại Apple iPhone 14 Pro 128GB", Unit = "Cái", Price = 15000, Barcode = "123456789" }),
                     ZoneId = Guid.Parse("77777777-7777-7777-7777-777777777783"),
                     Quantity = 400,
                     UnitPrice = 12345.67m,
                     BatchNumber = "Batch007",
-                    ExpiryDate = null
+                    WarrantyPeriod = null
                 },
                 new InboundOrderItem
                 {
                     Id = Guid.Parse("22222222-2222-2222-2222-222222222229"),
                     InboundOrderId = Guid.Parse("bbbb8888-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
-                    ProductId = Guid.Parse("44444444-4444-4444-4444-444444444445"),
                     ProductInfoJson = JsonSerializer.Serialize(new { SKU = "EL002", Name = "Laptop Dell XPS 13", Description = "Laptop Dell XPS 13 i7 16GB", Unit = "Cái", Price = 25000, Barcode = "987654321" }),
                     ZoneId = Guid.Parse("77777777-7777-7777-7777-777777777784"),
                     Quantity = 500,
                     UnitPrice = 12345.67m,
                     BatchNumber = "Batch008",
-                    ExpiryDate = null
+                    WarrantyPeriod = null
                 },
                 new InboundOrderItem
                 {
                     Id = Guid.Parse("22222222-2222-2222-2222-222222222230"),
                     InboundOrderId = Guid.Parse("bbbb9999-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
-                    ProductId = Guid.Parse("44444444-4444-4444-4444-444444444446"),
                     ProductInfoJson = JsonSerializer.Serialize(new { SKU = "EL003", Name = "Samsung Galaxy S23", Description = "Điện thoại Samsung Galaxy S23 256GB", Unit = "Cái", Price = 20000, Barcode = "123456780" }),
                     ZoneId = Guid.Parse("77777777-7777-7777-7777-777777777785"),
                     Quantity = 550,
                     UnitPrice = 12345.67m,
                     BatchNumber = "Batch009",
-                    ExpiryDate = null
+                    WarrantyPeriod = null
                 },
                 new InboundOrderItem
                 {
                     Id = Guid.Parse("22222222-2222-2222-2222-222222222231"),
                     InboundOrderId = Guid.Parse("bbbb0000-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
-                    ProductId = Guid.Parse("44444444-4444-4444-4444-444444444447"),
                     ProductInfoJson = JsonSerializer.Serialize(new { SKU = "EL004", Name = "Tai nghe Sony WH-1000XM5", Description = "Tai nghe không dây Sony WH-1000XM5", Unit = "Cái", Price = 10000, Barcode = "987654322" }),
                     ZoneId = Guid.Parse("77777777-7777-7777-7777-777777777786"),
                     Quantity = 600,
                     UnitPrice = 12345.67m,
                     BatchNumber = "Batch010",
-                    ExpiryDate = null
+                    WarrantyPeriod = null
                 }
             );
 
@@ -216,7 +206,6 @@ namespace wm_be.Databases
                 {
                     Id = Guid.Parse("11111111-1111-1111-1111-111111111111"),
                     OutboundOrderId = Guid.Parse("99999999-9999-9999-9999-999999999999"),
-                    ProductId = Guid.Parse("44444444-4444-4444-4444-444444444444"),
                     ProductInfoJson = JsonSerializer.Serialize(new { SKU = "EL001", Name = "iPhone 14 Pro", Description = "Điện thoại Apple iPhone 14 Pro 128GB", Unit = "Cái", Price = 15000, Barcode = "123456789" }),
                     ZoneId = Guid.Parse("77777777-7777-7777-7777-777777777777"),
                     Quantity = 50,

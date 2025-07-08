@@ -8,10 +8,10 @@ namespace wm_be.Databases.Models
     {
         [Key]
         public Guid Id { get; set; } = Guid.NewGuid();
-        public string Name { get; set; } // Tên vai trò (vd: Quản lý kho, Nhân viên kho, Quản trị viên)
-        public string Description { get; set; } // Mô tả vai trò (vd: Quản lý kho có quyền xem, sửa, xóa sản phẩm)
+        public string Name { get; set; }
+        public string Description { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.Now;
         public DateTime UpdatedAt { get; set; } = DateTime.Now;
-        public DateTime? DeletedAt { get; set; } // nullable
+        public DateTime? DeletedAt { get; set; }
     }
 }
