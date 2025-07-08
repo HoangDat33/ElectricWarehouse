@@ -18,6 +18,7 @@ namespace wm_be.Databases.Models
         public Category Category { get; set; }
         public string Unit { get; set; }
         public string Barcode { get; set; }
+        public int Status { get; set; }
         public bool BatchTracking { get; set; }
         public DateTime? WarrantyPeriod { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.Now;

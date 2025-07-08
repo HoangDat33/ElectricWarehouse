@@ -37,7 +37,7 @@ namespace wm_be.Repositories.Implementations
             var category = await _context.Categories.FindAsync(id);
             if (category == null)
                 return false;
-            _context.Categories.Remove(category);
+            category.DeletedAt = DateTime.Now;
             await _context.SaveChangesAsync();
             return true;
         }
@@ -45,6 +45,7 @@ namespace wm_be.Repositories.Implementations
         public async Task<List<CategoryDto>> GetAllAsync()
         {
             var categories = await _context.Categories
+                .Where(p => p.DeletedAt == null)
                 .ToListAsync();
 
             return _mapper.Map<List<CategoryDto>>(categories);
@@ -53,7 +54,7 @@ namespace wm_be.Repositories.Implementations
         public async Task<CategoryDto?> GetByIdAsync(Guid id)
         {
             var category = await _context.Categories
-                .FirstOrDefaultAsync(c => c.Id == id);
+                .FirstOrDefaultAsync(c => c.Id == id && c.DeletedAt == null);
 
             if (category == null)
                 return null;

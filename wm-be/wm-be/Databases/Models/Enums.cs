@@ -20,6 +20,10 @@
             Approved,
             Rejected
         }
-
+        public enum ProductStatus
+        {
+            Active,
+            Inactive
+        }
     }
 }
