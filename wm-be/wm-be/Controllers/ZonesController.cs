@@ -27,6 +27,14 @@ namespace wm_be.Controllers
             return Ok(result);
         }
 
+        [HttpGet("available")]
+        [EnableQuery(MaxExpansionDepth = 3, MaxAnyAllExpressionDepth = 3)]
+        public async Task<ActionResult<IQueryable<ZoneDto>>> GetAvailableZones()
+        {
+            var result = await _zonesService.GetAvailableZonesAsync();
+            return Ok(result);
+        }
+
         [HttpGet("{id}")]
         [EnableQuery(MaxExpansionDepth = 3, MaxAnyAllExpressionDepth = 3)]
         public async Task<ActionResult<ZoneDto>> GetZoneById(Guid id)
@@ -52,6 +60,16 @@ namespace wm_be.Controllers
         {
             var result = await _zonesService.UpdateZoneAsync(id, updateDto);
             return ApiResponse<ZoneDto>.Ok(result, "Zone updated successfully");
+        }
+
+        [HttpPatch("{id}/occupied-capacity")]
+        public async Task<ActionResult<ApiResponse<ZoneDto>>> UpdateOccupiedCapacity(
+            Guid id,
+            [FromBody] UpdateOccupiedCapacityDto updateDto
+        )
+        {
+            var result = await _zonesService.UpdateOccupiedCapacityAsync(id, updateDto);
+            return ApiResponse<ZoneDto>.Ok(result, "Zone occupied capacity updated successfully");
         }
 
         [HttpDelete("{id}")]
