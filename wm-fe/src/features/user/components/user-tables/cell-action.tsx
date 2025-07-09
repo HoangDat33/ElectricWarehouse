@@ -45,9 +45,6 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
           >
             <IconEdit className='mr-2 h-4 w-4' /> Chi tiết
           </DropdownMenuItem>
-          <DropdownMenuItem onClick={() => setOpen(true)}>
-            <IconTrash className='mr-2 h-4 w-4' /> Xóa
-          </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
     </>

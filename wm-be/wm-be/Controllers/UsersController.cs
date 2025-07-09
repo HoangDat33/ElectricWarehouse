@@ -1,18 +1,14 @@
 ﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.OData.Query;
 using System.Security.Claims;
+using System.Text.Json;
 using wm_be.Constants;
-using wm_be.Databases.Models;
-using wm_be.DTOs.InboundOrder;
 using wm_be.DTOs.Users;
 using wm_be.DTOs.UserZoneAssignment;
 using wm_be.Helpers;
 using wm_be.Services.Interfaces;
-using wm_be.Validators.InboundOrder;
 using wm_be.Validators.UserZoneAssignment;
-
 namespace wm_be.Controllers
 {
     [Route("api/[controller]")]
@@ -21,8 +17,10 @@ namespace wm_be.Controllers
     {
         private readonly IUserService _service;
 
-        public UsersController(IUserService service)
+        private readonly ILogger<UsersController> _logger;
+        public UsersController(ILogger<UsersController> logger, IUserService service)
         {
+            _logger = logger;
             _service = service;
         }
 
@@ -78,6 +76,9 @@ namespace wm_be.Controllers
         [HttpPost("UpdateUser")]
         public async Task<IActionResult> PostUpdateUser([FromBody] UpdateUserDto dto)
         {
+            // Log dto dưới dạng JSON dễ đọc
+            var dtoJson = JsonSerializer.Serialize(dto, new JsonSerializerOptions { WriteIndented = true });
+            _logger.LogWarning("[DEBUG] UpdateUserDto Payload:\n{Payload}", dtoJson);
 
             var result = await _service.UpdateAsync(dto);
             if (!result)
@@ -90,6 +91,22 @@ namespace wm_be.Controllers
             }
 
             return ApiResponse<bool>.ApiOk(result, "Cập nhật người dùng thành công");
+        }
+
+        [HttpPost("CreateUser")]
+        public async Task<IActionResult> PostCreateUser([FromBody] CreateUserForAdminDto dto)
+        {
+            var result = await _service.CreateAsync(dto);
+            if (!result)
+            {
+                return ApiResponse<string>.ApiFail(
+                    message: "Thêm mới thất bại",
+                    errorCode: ErrorCode.BadRequest,
+                    statusCode: StatusCodes.Status404NotFound
+                );
+            }
+
+            return ApiResponse<bool>.ApiOk(result, "Thêm mới người dùng thành công");
         }
 
         [HttpPost("AssignmentUser")]

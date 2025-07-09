@@ -25,6 +25,11 @@ namespace wm_be.Services.Implementations
             return await _repo.CheckUserExitAsync(username, password);
         }
 
+        public async Task<bool> CreateAsync(CreateUserForAdminDto dto)
+        {
+            return await _repo.CreateAsync(dto);
+        }
+
         public async Task<bool> DeleteAsync(Guid id)
         {
             return await _repo.DeleteAsync(id);

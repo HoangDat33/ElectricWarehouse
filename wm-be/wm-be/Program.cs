@@ -33,6 +33,14 @@ namespace wm_be
                     .SetMaxTop(100);
             });
 
+            // Logger
+            builder.Logging.ClearProviders();
+            builder.Logging.AddConsole();
+            builder.Logging.SetMinimumLevel(LogLevel.Information);
+
+            var logger = LoggerFactory.Create(builder => builder.AddConsole()).CreateLogger("TestLogger");
+            logger.LogInformation("⚡⚡⚡ Logger working test from Program.cs");
+
             // DI DbContext
             builder.Services.AddDbContext<WarehouseManagementDbContext>(options =>
                 options.UseSqlServer(builder.Configuration.GetConnectionString("MyCnn"))

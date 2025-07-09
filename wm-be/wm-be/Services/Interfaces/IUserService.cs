@@ -9,6 +9,7 @@ namespace wm_be.Services.Interfaces
         Task<List<UserResp>> GetAllAsync();
         Task<UserResp> GetByIdAsync(Guid id);
         Task<User> RegisterAsync(CreateUserDto dto);
+        Task<bool> CreateAsync(CreateUserForAdminDto dto);
         Task<bool> UpdateAsync(UpdateUserDto dto);
         Task<bool> DeleteAsync(Guid id);
         Task<User> CheckUserExitAsync(string username, string password);
