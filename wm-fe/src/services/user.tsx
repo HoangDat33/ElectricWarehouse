@@ -34,3 +34,28 @@ export const updateProfile = async (fullname: string, email: string, phone: stri
         throw new Error("Lỗi khi lấy thông tin người dùng: " + (error?.message || String(error)));
     }
 }
+
+export const updateUser = async (
+  id: string,
+  fullname: string,
+  email: string,
+  phone: string,
+  roleId: string,
+  isActive: string,
+  zoneIds: string[]
+) => {
+  try {
+    const response = await post(API_ENDPOINTS.USER_UPDATE, {
+      id,
+      fullname,
+      email,
+      phone,
+      role: roleId,
+      isActive,
+      zoneId: zoneIds,
+    });
+    return response.data;
+  } catch (error: any) {
+    throw new Error("Lỗi khi cập nhật người dùng: " + (error?.message || String(error)));
+  }
+}

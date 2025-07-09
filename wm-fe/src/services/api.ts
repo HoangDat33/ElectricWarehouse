@@ -18,7 +18,6 @@ apiClient.interceptors.request.use((config) => {
     const token = Cookies.get('token'); // Lấy token từ cookie
     if (token) {
         config.headers['Authorization'] = `Bearer ${token}`;
-        console.log("Token: ",token)
     }
     return config;
 }, (error) => {

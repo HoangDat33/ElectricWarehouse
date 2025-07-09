@@ -1,12 +1,10 @@
 'use client'
-import { fakeProducts, Product } from '@/constants/mock-api';
-import { notFound } from 'next/navigation';
+
 import UserForm from './user-form';
 import { getUser } from '@/services/user';
 import { useEffect, useState } from 'react';
 import { UserFormValues } from '@/lib/validations';
 import { useRouter } from 'next/navigation';
-import { isGuid } from '@/lib/utils';
 
 type TUserViewPageProps = {
   userId: string;

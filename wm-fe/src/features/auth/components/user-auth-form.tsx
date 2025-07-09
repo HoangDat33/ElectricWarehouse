@@ -42,8 +42,6 @@ export default function UserAuthForm() {
     try {
       const res = await login(data.email, data.password);
       const respData = res.data.data.users;
-      console.log(respData)
-      console.log(res)
       // Build a complete User object for your app
       const user = {
         id: respData.id ?? '',

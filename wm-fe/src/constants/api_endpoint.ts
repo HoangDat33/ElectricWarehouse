@@ -18,6 +18,7 @@ export const API_ENDPOINTS = {
 
     USER_LIST: '/users',
     USER_DETAIL: '/users',
+    USER_UPDATE: '/users/UpdateUser',
     UPDATE_PROFILE: '/Users/UpdateProfile',
 
     SUPPLIER_LIST: '/supplier',
