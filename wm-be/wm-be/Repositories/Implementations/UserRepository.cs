@@ -29,6 +29,46 @@ namespace wm_be.Repositories.Implementations
                 .Include(x => x.Role)
                 .FirstOrDefaultAsync(x => x.Username == username);
         }
+
+        public async Task<bool> CreateAsync(CreateUserForAdminDto dto)
+        {
+            var newUser = new User
+            {
+                Username = dto.Username,
+                Password = PasswordHelper.Hash("123456"),
+                FullName = dto.FullName,
+                Email = dto.Email,
+                Phone = dto.Phone,
+                RoleID = dto.Role,
+                Status = dto.IsActive == "0" ? UserStatus.Active : UserStatus.Inactive,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow,
+            };
+
+            // ✅ Thêm user vào DbSet trước để EF cấp Id cho newUser
+            await _context.Users.AddAsync(newUser);
+
+            // ✅ Thêm UserZoneAssignments nếu có
+            if (dto.ZoneId != null && dto.ZoneId.Any())
+            {
+                foreach (var zoneId in dto.ZoneId)
+                {
+                    _context.UserZoneAssignments.Add(new UserZoneAssignment
+                    {
+                        UserId = newUser.Id,
+                        ZoneId = zoneId,
+                        IsActive = true,
+                        CreatedAt = DateTime.UtcNow
+                    });
+                }
+            }
+
+            // ✅ Lưu vào DB
+            var saved = await _context.SaveChangesAsync();
+            return saved > 0;
+        }
+
+
         public async Task<bool> DeleteAsync(Guid id)
         {
             var user = await _context.Users.FindAsync(id);
@@ -205,9 +245,6 @@ namespace wm_be.Repositories.Implementations
             await _context.SaveChangesAsync();
             return true;
         }
-
-
-
         public async Task<bool> UpdateProfile(UpdateProfileDto dto, Guid userId)
         {
             var user = await _context.Users

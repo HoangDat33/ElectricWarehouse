@@ -29,7 +29,7 @@ import { Role, Zone } from '@/models/models';
 import { getZones } from '@/services/zone';
 import { getRoles } from '@/services/role';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { updateUser } from '@/services/user';
+import { createUser, updateUser } from '@/services/user';
 import { useRouter } from 'next/navigation';
 
 export default function UserForm({
@@ -55,12 +55,12 @@ export default function UserForm({
     status: initialData?.status !== undefined ? String(initialData.status) : '0',
     zone: initialData?.zone ? initialData.zone.map((z: any) => z.id) : [],
   };
-  
+
   const form = useForm<z.infer<typeof userFormSchema>>({
     resolver: zodResolver(userFormSchema),
     values: defaultUserValues
   });
-  
+
   // Reset form when initialData or roles change
   useEffect(() => {
     if (initialData && roles.length > 0) {
@@ -92,15 +92,39 @@ export default function UserForm({
       setRoles(dataRoles.data);
     }
     fetchData();
-  },[])
-  
+  }, [])
+
   async function onSubmit(values: UserFormValues) {
     try {
-      await updateUser(values.id, values.fullName ?? '', values.email ?? '', values.phone ?? '', values.roleId ?? '', values.status ?? '',  values.zone ?? []);
-      toast.success('Cập nhật thông tin thành công!');
+      if (initialData && initialData.id) {
+        await updateUser(
+          values.id ?? '',
+          values.fullName ?? '',
+          values.email ?? '',
+          values.phone ?? '',
+          values.roleId ?? '',
+          values.status ?? '',
+          values.zone ?? []
+        );
+      } else {
+        await createUser(
+          values.username,
+          values.fullName ?? '',
+          values.email ?? '',
+          values.phone ?? '',
+          values.roleId ?? '',
+          values.status ?? '',
+          values.zone ?? []
+        );
+      }
+      toast.success(initialData ? 'Cập nhật thông tin thành công!' : 'Tạo người dùng thành công!');
       router.push('/dashboard/user');
     } catch (error: any) {
-      toast.warning('Cập nhật thông tin thất bại!');
+      toast.error(
+        (error?.message && typeof error.message === 'string')
+          ? error.message
+          : (initialData && initialData.id ? 'Cập nhật thông tin thất bại!' : 'Tạo người dùng thất bại!')
+      );
     }
   }
 
@@ -135,7 +159,7 @@ export default function UserForm({
                   <FormItem>
                     <FormLabel>Tên đăng nhập</FormLabel>
                     <FormControl>
-                      <Input placeholder='Nhập tên đăng nhập' {...field} disabled/>
+                      <Input placeholder='Nhập tên đăng nhập' {...field} disabled={!!initialData} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -281,7 +305,9 @@ export default function UserForm({
             </div>
 
             <div className='flex justify-start gap-2'>
-              <Button type='submit'>{isGuid(id) ? 'Cập nhật' : 'Thêm'}</Button>
+              <Button type='submit'>
+                {isGuid(id) ? 'Cập nhật' : 'Thêm'}
+              </Button>
               {isGuid(id) && (
                 <Button type='button' onClick={handleDelete}>Xóa</Button>
               )}

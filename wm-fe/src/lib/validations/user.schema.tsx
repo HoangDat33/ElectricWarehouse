@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 export const userFormSchema = z.object({
-  id: z.string().min(1, { message: 'ID người dùng không thể thiếu' }),
+  id: z.string().optional(),
   username: z.string().min(1, { message: 'Vui lòng nhập tên đăng nhập' }),
   email: z.string().email({ message: 'Vui lòng nhập địa chỉ email hợp lệ' }),
   fullName: z.string().optional(),

@@ -59,3 +59,28 @@ export const updateUser = async (
     throw new Error("Lỗi khi cập nhật người dùng: " + (error?.message || String(error)));
   }
 }
+
+export const createUser = async (
+    username: string,
+    fullname: string,
+    email: string,
+    phone: string,
+    roleId: string,
+    isActive: string,
+    zoneIds: string[]
+  ) => {
+    try {
+      const response = await post(API_ENDPOINTS.CREATE_USER, {
+        username,
+        fullname,
+        email,
+        phone,
+        role: roleId,
+        isActive,
+        zoneId: zoneIds,
+      });
+      return response.data;
+    } catch (error: any) {
+      throw new Error("Lỗi khi thêm mới người dùng: " + (error?.message || String(error)));
+    }
+  }

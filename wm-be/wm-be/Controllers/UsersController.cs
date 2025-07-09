@@ -93,6 +93,21 @@ namespace wm_be.Controllers
             return ApiResponse<bool>.ApiOk(result, "Cập nhật người dùng thành công");
         }
 
+        [HttpPost("CreateUser")]
+        public async Task<IActionResult> PostCreateUser([FromBody] CreateUserForAdminDto dto)
+        {
+            var result = await _service.CreateAsync(dto);
+            if (!result)
+            {
+                return ApiResponse<string>.ApiFail(
+                    message: "Thêm mới thất bại",
+                    errorCode: ErrorCode.BadRequest,
+                    statusCode: StatusCodes.Status404NotFound
+                );
+            }
+
+            return ApiResponse<bool>.ApiOk(result, "Thêm mới người dùng thành công");
+        }
 
         [HttpPost("AssignmentUser")]
         [Authorize(Policy = "Manager")]
