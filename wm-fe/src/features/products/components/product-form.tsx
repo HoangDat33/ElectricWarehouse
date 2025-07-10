@@ -28,9 +28,8 @@ import { getCategory } from '@/services/category';
 import { createProduct, updateProduct } from '@/services/products';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
-import { getZones } from '@/services/zone';
-import { post } from '@/services/api';
-import { API_ENDPOINTS } from '@/constants/api_endpoint';
+import { getZones, getZonesAvailable, updateZoneOccupiedCapacity, getZoneByID } from '@/services/zone';
+import { createProductLocation } from '@/services/product-location';
 import { buildODataQuery } from '@/lib/utils';
 
 const formSchema = z.object({
@@ -75,7 +74,7 @@ export default function ProductForm({
     }
     async function fetchZones() {
       try {
-        const response = await getZones(''); // Lấy tất cả zones
+        const response = await getZonesAvailable(''); // Lấy tất cả zones
         setZones(response);
       } catch (error) {
         toast.error('Không thể tải danh sách zone');
@@ -129,14 +128,33 @@ export default function ProductForm({
         // Tạo mới product
         const res = await createProduct(payload);
         const productId = res?.data?.data?.id;
+        console.log('productId:', productId, 'zoneId:', values.zoneId);
         if (productId && values.zoneId) {
           // Tạo product location
-          await post(API_ENDPOINTS.PRODUCT_LOCATION_CREATE, {
+          await createProductLocation({
             productId,
             zoneId: values.zoneId
           });
+          
+          // Lấy thông tin zone hiện tại và cập nhật occupied capacity
+          try {
+            const currentZone = await getZoneByID(values.zoneId);
+            if (currentZone) {
+              const newOccupiedCapacity = Number(currentZone.occupiedCapacity) + 1;
+              console.log('newOccupiedCapacity:', newOccupiedCapacity);
+              await updateZoneOccupiedCapacity(values.zoneId, newOccupiedCapacity);
+              
+              toast.success('Thêm sản phẩm thành công và đã cập nhật occupied capacity');
+            } else {
+              toast.success('Thêm sản phẩm thành công');
+            }
+          } catch (error) {
+            console.error('Lỗi khi cập nhật occupied capacity:', error);
+            toast.success('Thêm sản phẩm thành công');
+          }
+        } else {
+          toast.success('Thêm sản phẩm thành công');
         }
-        toast.success('Thêm sản phẩm thành công');
       }
       router.push('/dashboard/product');
     } catch (error: any) {

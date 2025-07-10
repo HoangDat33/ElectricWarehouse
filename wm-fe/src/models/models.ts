@@ -3,6 +3,7 @@ export type Zone = {
     name: string;
     description: string;
     capacity: number;
+    occupiedCapacity: number;
     status: number;
 };
 
