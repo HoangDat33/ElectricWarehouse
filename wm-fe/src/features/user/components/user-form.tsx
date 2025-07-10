@@ -28,6 +28,9 @@ import { useEffect, useState } from 'react';
 import { Role, Zone } from '@/models/models';
 import { getZones } from '@/services/zone';
 import { getRoles } from '@/services/role';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { createUser, updateUser } from '@/services/user';
+import { useRouter } from 'next/navigation';
 
 export default function UserForm({
   initialData,
@@ -38,23 +41,42 @@ export default function UserForm({
   id: string;
   pageTitle: string;
 }) {
+  const [zones, setZones] = useState<Zone[]>([])
+  const [roles, setRoles] = useState<Role[]>([])
+  const router = useRouter();
   const defaultUserValues = {
+    id: initialData?.id || '',
     username: initialData?.username || '',
     email: initialData?.email || '',
     fullName: initialData?.fullName || '',
     phone: initialData?.phone || '',
     roleName: initialData?.roleName || '',
-    status: initialData?.status ?? 0,
-    zone: '',
+    roleId: roles.find(r => r.name === initialData?.roleName)?.id || '',
+    status: initialData?.status !== undefined ? String(initialData.status) : '0',
+    zone: initialData?.zone ? initialData.zone.map((z: any) => z.id) : [],
   };
-  
+
   const form = useForm<z.infer<typeof userFormSchema>>({
     resolver: zodResolver(userFormSchema),
     values: defaultUserValues
   });
-  
-  const [zones, setZones] = useState<Zone[]>([])
-  const [roles, setRoles] = useState<Role[]>([])
+
+  // Reset form when initialData or roles change
+  useEffect(() => {
+    if (initialData && roles.length > 0) {
+      form.reset({
+        id: initialData?.id || '',
+        username: initialData.username || '',
+        email: initialData.email || '',
+        fullName: initialData.fullName || '',
+        phone: initialData.phone || '',
+        roleName: initialData.roleName || '',
+        roleId: roles.find(r => r.name === initialData?.roleName)?.id || '',
+        status: initialData.status !== undefined ? String(initialData.status) : '0',
+        zone: initialData.zone ? initialData.zone.map((z: any) => z.id) : [],
+      });
+    }
+  }, [initialData, roles]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -67,13 +89,43 @@ export default function UserForm({
       const dataZones = await getZones(queryString);
       const dataRoles = await getRoles(queryString);
       setZones(dataZones);
-      setRoles(dataRoles.data)
+      setRoles(dataRoles.data);
     }
     fetchData();
-  },[])
-  
-  function onSubmit(values: UserFormValues) {
-    console.log("Update: " , values)
+  }, [])
+
+  async function onSubmit(values: UserFormValues) {
+    try {
+      if (initialData && initialData.id) {
+        await updateUser(
+          values.id ?? '',
+          values.fullName ?? '',
+          values.email ?? '',
+          values.phone ?? '',
+          values.roleId ?? '',
+          values.status ?? '',
+          values.zone ?? []
+        );
+      } else {
+        await createUser(
+          values.username,
+          values.fullName ?? '',
+          values.email ?? '',
+          values.phone ?? '',
+          values.roleId ?? '',
+          values.status ?? '',
+          values.zone ?? []
+        );
+      }
+      toast.success(initialData ? 'Cập nhật thông tin thành công!' : 'Tạo người dùng thành công!');
+      router.push('/dashboard/user');
+    } catch (error: any) {
+      toast.error(
+        (error?.message && typeof error.message === 'string')
+          ? error.message
+          : (initialData && initialData.id ? 'Cập nhật thông tin thất bại!' : 'Tạo người dùng thất bại!')
+      );
+    }
   }
 
   const handleDelete = async () => {
@@ -107,7 +159,7 @@ export default function UserForm({
                   <FormItem>
                     <FormLabel>Tên đăng nhập</FormLabel>
                     <FormControl>
-                      <Input placeholder='Nhập tên đăng nhập' {...field} />
+                      <Input placeholder='Nhập tên đăng nhập' {...field} disabled={!!initialData} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -161,7 +213,11 @@ export default function UserForm({
                     <FormControl>
                       <Select
                         value={field.value}
-                        onValueChange={field.onChange}
+                        onValueChange={value => {
+                          field.onChange(value); // set roleName
+                          const selectedRole = roles.find(r => r.name === value);
+                          form.setValue('roleId', selectedRole ? selectedRole.id : '');
+                        }}
                       >
                         <SelectTrigger className='w-full'>
                           <SelectValue placeholder='Chọn vai trò' />
@@ -187,8 +243,8 @@ export default function UserForm({
                     <FormLabel>Trạng thái</FormLabel>
                     <FormControl>
                       <Select
-                        value={String(field.value ?? 0)}
-                        onValueChange={value => field.onChange(Number(value))}
+                        value={field.value}
+                        onValueChange={field.onChange}
                       >
                         <SelectTrigger className='w-full'>
                           <SelectValue placeholder='Chọn trạng thái' />
@@ -210,21 +266,26 @@ export default function UserForm({
                   <FormItem>
                     <FormLabel>Kho (Zone)</FormLabel>
                     <FormControl>
-                      <Select
-                        value={field.value}
-                        onValueChange={field.onChange}
-                      >
-                        <SelectTrigger className='w-full'>
-                          <SelectValue placeholder='Chọn kho' />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {zones.map((zone) => (
-                            <SelectItem key={zone.id} value={zone.id}>
-                              {zone.name}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
+                      <ScrollArea className="flex flex-col gap-2 max-h-44 overflow-y-auto">
+                        {zones.map((zone) => (
+                          <label key={zone.id} className="flex items-center gap-2">
+                            <Input
+                              className='w-5 h-5'
+                              type="checkbox"
+                              value={zone.id}
+                              checked={field.value?.includes(zone.id)}
+                              onChange={e => {
+                                if (e.target.checked) {
+                                  field.onChange([...(field.value || []), zone.id]);
+                                } else {
+                                  field.onChange((field.value || []).filter((id: string) => id !== zone.id));
+                                }
+                              }}
+                            />
+                            {zone.name}
+                          </label>
+                        ))}
+                      </ScrollArea>
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -232,8 +293,21 @@ export default function UserForm({
               />
             </div>
 
+            <div className="flex flex-wrap gap-2 mb-2">
+              {(form.watch('zone') ?? []).map((zoneId: string) => {
+                const zoneObj = zones.find(z => z.id === zoneId);
+                return zoneObj ? (
+                  <span key={zoneId} className="px-2 py-1 bg-gray-200 rounded">
+                    {zoneObj.name}
+                  </span>
+                ) : null;
+              })}
+            </div>
+
             <div className='flex justify-start gap-2'>
-              <Button type='submit'>{isGuid(id) ? 'Cập nhật' : 'Thêm'}</Button>
+              <Button type='submit'>
+                {isGuid(id) ? 'Cập nhật' : 'Thêm'}
+              </Button>
               {isGuid(id) && (
                 <Button type='button' onClick={handleDelete}>Xóa</Button>
               )}

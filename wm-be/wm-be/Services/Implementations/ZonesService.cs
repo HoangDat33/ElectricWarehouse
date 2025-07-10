@@ -7,6 +7,7 @@ using wm_be.Exceptions;
 using wm_be.Helpers;
 using wm_be.Repositories.Interfaces;
 using wm_be.Services.Interfaces;
+using static wm_be.Databases.Models.Enums;
 
 namespace wm_be.Services.Implementations;
 
@@ -50,6 +51,29 @@ public class ZonesService : IZonesService
             throw new ApiException((int)HttpStatusCode.NotFound, $"Zone with ID {id} not found.");
 
         return _mapper.Map<ZoneDto>(zone);
+    }
+
+    public async Task<IQueryable<ZoneDto>> GetAvailableZonesAsync()
+    {
+        var zones = await _zonesRepository.GetAllZonesAsync();
+        var availableZones = zones.Where(z => z.Status == RecordStatus.Active && z.OccupiedCapacity < z.Capacity);
+        return _mapper.ProjectTo<ZoneDto>(availableZones);
+    }
+
+    public async Task<ZoneDto> UpdateOccupiedCapacityAsync(Guid id, UpdateOccupiedCapacityDto updateDto)
+    {
+        var existingZone = await _zonesRepository.GetZoneByIdAsync(id);
+        if (existingZone == null)
+            throw new ApiException((int)HttpStatusCode.NotFound, $"Zone with ID {id} not found.");
+
+        if (updateDto.OccupiedCapacity > existingZone.Capacity)
+            throw new ApiException((int)HttpStatusCode.BadRequest, "OccupiedCapacity cannot exceed the zone's total capacity.");
+
+        existingZone.OccupiedCapacity = updateDto.OccupiedCapacity;
+        existingZone.UpdatedAt = DateTime.Now;
+        
+        await _zonesRepository.UpdateZoneAsync(existingZone);
+        return _mapper.Map<ZoneDto>(existingZone);
     }
 
     public async Task<ZoneDto> UpdateZoneAsync(Guid id, CreateZoneRequestDto updateDto)

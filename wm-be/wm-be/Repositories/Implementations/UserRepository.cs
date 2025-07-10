@@ -29,6 +29,46 @@ namespace wm_be.Repositories.Implementations
                 .Include(x => x.Role)
                 .FirstOrDefaultAsync(x => x.Username == username);
         }
+
+        public async Task<bool> CreateAsync(CreateUserForAdminDto dto)
+        {
+            var newUser = new User
+            {
+                Username = dto.Username,
+                Password = PasswordHelper.Hash("123456"),
+                FullName = dto.FullName,
+                Email = dto.Email,
+                Phone = dto.Phone,
+                RoleID = dto.Role,
+                Status = dto.IsActive == "0" ? UserStatus.Active : UserStatus.Inactive,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow,
+            };
+
+            // ✅ Thêm user vào DbSet trước để EF cấp Id cho newUser
+            await _context.Users.AddAsync(newUser);
+
+            // ✅ Thêm UserZoneAssignments nếu có
+            if (dto.ZoneId != null && dto.ZoneId.Any())
+            {
+                foreach (var zoneId in dto.ZoneId)
+                {
+                    _context.UserZoneAssignments.Add(new UserZoneAssignment
+                    {
+                        UserId = newUser.Id,
+                        ZoneId = zoneId,
+                        IsActive = true,
+                        CreatedAt = DateTime.UtcNow
+                    });
+                }
+            }
+
+            // ✅ Lưu vào DB
+            var saved = await _context.SaveChangesAsync();
+            return saved > 0;
+        }
+
+
         public async Task<bool> DeleteAsync(Guid id)
         {
             var user = await _context.Users.FindAsync(id);
@@ -147,27 +187,41 @@ namespace wm_be.Repositories.Implementations
             var user = await _context.Users.FindAsync(dto.Id);
             if (user == null) return false;
 
-            if (!IsEmpty.Check(dto.FullName))
+            // Cập nhật FullName nếu khác
+            if (!string.IsNullOrWhiteSpace(dto.FullName) && user.FullName != dto.FullName)
             {
                 user.FullName = dto.FullName;
             }
-            if (!IsEmpty.Check(dto.Email))
+
+            // Cập nhật Email nếu khác
+            if (!string.IsNullOrWhiteSpace(dto.Email) && user.Email != dto.Email)
             {
                 user.Email = dto.Email;
             }
-            if (!IsEmpty.Check(dto.Phone))
+
+            // Cập nhật Phone nếu khác
+            if (!string.IsNullOrWhiteSpace(dto.Phone) && user.Phone != dto.Phone)
             {
                 user.Phone = dto.Phone;
             }
 
-            if (!IsEmpty.Check(dto.Role))
+            // Cập nhật RoleID nếu khác
+            if (dto.Role != Guid.Empty && user.RoleID != dto.Role)
             {
                 user.RoleID = dto.Role;
+                _context.Entry(user).Property(u => u.RoleID).IsModified = true; // ép EF tracking
             }
 
-            user.Status = dto.IsActive ? UserStatus.Active : UserStatus.Inactive;
+            // ✅ Cập nhật Status nếu khác
+            var newStatus = dto.IsActive == "0" ? UserStatus.Active : UserStatus.Inactive;
+            if (user.Status != newStatus)
+            {
+                user.Status = newStatus;
+                _context.Entry(user).Property(u => u.Status).IsModified = true; // ép EF tracking
+            }
 
-            if (!IsEmpty.Check(dto.ZoneId))
+            // ✅ Cập nhật UserZoneAssignments
+            if (dto.ZoneId != null && dto.ZoneId.Any())
             {
                 var existingAssignments = _context.UserZoneAssignments.Where(x => x.UserId == dto.Id);
                 _context.UserZoneAssignments.RemoveRange(existingAssignments);
@@ -183,6 +237,10 @@ namespace wm_be.Repositories.Implementations
                     });
                 }
             }
+
+            // ✅ Cập nhật UpdatedAt
+            user.UpdatedAt = DateTime.UtcNow;
+            _context.Entry(user).Property(u => u.UpdatedAt).IsModified = true;
 
             await _context.SaveChangesAsync();
             return true;
