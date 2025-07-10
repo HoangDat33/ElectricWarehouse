@@ -31,6 +31,8 @@ import { useRouter } from 'next/navigation';
 import { getZones, getZonesAvailable, updateZoneOccupiedCapacity, getZoneByID } from '@/services/zone';
 import { createProductLocation } from '@/services/product-location';
 import { buildODataQuery } from '@/lib/utils';
+import { Switch } from '@/components/ui/switch';
+import * as XLSX from 'xlsx';
 
 const formSchema = z.object({
   serialNumber: z.string().min(1, { message: 'Serial number is required.' }),
@@ -60,6 +62,8 @@ export default function ProductForm({
 }) {
   const [categories, setCategories] = useState<any[]>([]);
   const [zones, setZones] = useState<any[]>([]); // Thêm state cho zones
+  const [showFileInput, setShowFileInput] = useState(false);
+  const [file, setFile] = useState<File | null>(null);
   const router = useRouter();
 
   useEffect(() => {
@@ -162,12 +166,97 @@ export default function ProductForm({
     }
   }
 
+  // Thêm hàm xử lý upload file CSV
+  const handleFileUpload = async () => {
+    if (!file) return;
+    // Lấy zoneId từ form
+    const zoneId = form.getValues('zoneId');
+    if (!zoneId) {
+      toast.error('Vui lòng chọn zone trước khi upload file!');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = async (e) => {
+      const data = new Uint8Array(e.target?.result as ArrayBuffer);
+      const workbook = XLSX.read(data, { type: 'array' });
+      const sheetName = workbook.SheetNames[0];
+      const worksheet = workbook.Sheets[sheetName];
+      const jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1 }) as any[][];
+      const products = jsonData.slice(1).filter(row => (row as any[]).length >= 9);
+
+      // Lấy thông tin zone
+      const currentZone = await getZoneByID(zoneId);
+      const remaining = Number(currentZone.capacity) - Number(currentZone.occupiedCapacity);
+
+      if (products.length > remaining) {
+        toast.error(`Zone này chỉ còn chứa được ${remaining} sản phẩm!`);
+        return;
+      }
+
+      // Thêm từng sản phẩm vào zone đã chọn
+      let successCount = 0;
+      for (const row of products) {
+        const [serialNumber, sku, name, description, price, categoryId, unit, barcode, batchTracking, warrantyPeriod] = row as any[];
+        const payload = {
+          serialNumber: String(serialNumber ?? ''),
+          status: 1,
+          sku: sku ? String(sku) : `SKU-${serialNumber ?? Date.now()}`,
+          name: String(name ?? ''),
+          description: String(description ?? ''),
+          price: Number(price),
+          categoryId: String(categoryId ?? ''),
+          unit: String(unit ?? ''),
+          barcode: String(barcode ?? ''),
+          batchTracking: batchTracking === 'true' || batchTracking === true,
+          warrantyPeriod: warrantyPeriod ? new Date(warrantyPeriod).toISOString() : null,
+        };
+        try {
+          const res = await createProduct(payload);
+          const productId = res?.data?.data?.id;
+          if (productId) {
+            await createProductLocation({ productId, zoneId });
+            successCount++;
+          }
+        } catch (err) {
+          console.error('Lỗi khi thêm product từ file:', err);
+        }
+      }
+      // Chỉ cộng occupiedCapacity với số product thêm thành công
+      if (successCount > 0) {
+        await updateZoneOccupiedCapacity(zoneId, Number(currentZone.occupiedCapacity) + successCount);
+      }
+      toast.success('Đã thêm danh sách sản phẩm từ file Excel!');
+      router.push('/dashboard/product');
+    };
+    reader.readAsArrayBuffer(file);
+  };
+
   return (
     <Card className='mx-auto w-full'>
       <CardHeader>
         <CardTitle className='text-left text-2xl font-bold'>
           {pageTitle}
         </CardTitle>
+        <div className="mb-4 flex items-center gap-2">
+          <Switch checked={showFileInput} onCheckedChange={setShowFileInput} id="toggle-file-input" />
+          <label htmlFor="toggle-file-input" className="cursor-pointer select-none">
+            Thêm danh sách product từ file
+          </label>
+        </div>
+        {showFileInput && (
+          <div className="mb-4 flex gap-2 items-center">
+            <input
+              type="file"
+              accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
+              onChange={e => setFile(e.target.files?.[0] || null)}
+            />
+            {file && (
+              <Button type="button" onClick={handleFileUpload}>
+                Thêm danh sách sản phẩm từ file
+              </Button>
+            )}
+          </div>
+        )}
       </CardHeader>
       <CardContent>
         <Form {...form}>
