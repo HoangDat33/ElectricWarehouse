@@ -49,13 +49,13 @@ namespace wm_be.Validators.InboundOrderItem
                 .WithMessage("Số lô không được vượt quá 100 ký tự");
 
             // Validate ExpiryDate
-            RuleFor(x => x.ExpiryDate)
+            RuleFor(x => x.WarrantyPeriod)
                 .Must(BeValidTimestampOrZero)
                 .WithMessage("Ngày hết hạn phải là timestamp hợp lệ hoặc 0 (nếu không có hạn)");
 
             // Business rule: Nếu có ExpiryDate thì phải là ngày trong tương lai
             RuleFor(x => x)
-                .Must(x => x.ExpiryDate == 0 || BeInFuture(x.ExpiryDate))
+                .Must(x => x.WarrantyPeriod == 0 || BeInFuture(x.WarrantyPeriod))
                 .WithMessage("Ngày hết hạn phải là ngày trong tương lai nếu được nhập");
         }
 

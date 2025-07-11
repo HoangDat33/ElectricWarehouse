@@ -25,7 +25,7 @@ namespace wm_be.Repositories.Implementations
                 Quantity = dto.Quantity,
                 UnitPrice = dto.UnitPrice,
                 BatchNumber = dto.BatchNumber,
-                WarrantyPeriod = DateTimeOffset.FromUnixTimeSeconds(dto.ExpiryDate).DateTime,
+                WarrantyPeriod = DateTimeOffset.FromUnixTimeSeconds(dto.WarrantyPeriod).DateTime,
             };
 
             await _context.InboundOrderItems.AddAsync(inboundItem);

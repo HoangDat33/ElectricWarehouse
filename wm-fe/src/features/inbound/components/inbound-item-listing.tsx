@@ -7,7 +7,7 @@ import { buildODataInboundOrderItemsQuery } from '@/lib/utils';
 import { getInboundOrderItems } from '@/services/inboundOrder';
 import { InboundItemTable } from './inbound-item-tables';
 import { Button } from '@/components/ui/button';
-import { NewItemModal } from '@/components/modal/new-item-modal';
+import { NewInboundItemModal } from '@/components/modal/new-inbound-item-modal';
 
 export default function InboundOrderItemListingPage({ inboundOrderId }: { inboundOrderId: string }) {
   const [totalItem, setTotalItem] = useState(0);
@@ -55,7 +55,7 @@ export default function InboundOrderItemListingPage({ inboundOrderId }: { inboun
       <div className='flex justify-end cursor-pointer'>
         <Button onClick={() => setOpenModal(true)}>Thêm mới</Button>
       </div>
-      <NewItemModal
+      <NewInboundItemModal
         isOpen={openModal}
         onClose={handleClose}
         onConfirm={handleConfirm}

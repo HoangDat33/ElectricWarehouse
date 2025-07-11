@@ -47,7 +47,7 @@ export default function InboundOrderForm({
     receivedDate: initialData?.receivedDate ? initialData.receivedDate.slice(0, 10) : '',
     note: initialData?.note || '',
     createdById: initialData?.createdById || '',
-    approvedById: initialData?.approvedById || '',
+    approvedById: initialData?.approvedById || 'Chưa có',
   };
 
   const form = useForm<z.infer<typeof inboundOrderFormSchema>>({
@@ -220,6 +220,32 @@ export default function InboundOrderForm({
                     <FormLabel>Ghi chú</FormLabel>
                     <FormControl>
                       <Input placeholder='Nhập ghi chú' {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name='createdById'
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Người tạo đơn</FormLabel>
+                    <FormControl>
+                      <Input placeholder='Nhập người tạo đơn' {...field} disabled/>
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name='approvedById'
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Người xác nhận</FormLabel>
+                    <FormControl>
+                      <Input placeholder='Nhập ghi chú' {...field} disabled/>
                     </FormControl>
                     <FormMessage />
                   </FormItem>

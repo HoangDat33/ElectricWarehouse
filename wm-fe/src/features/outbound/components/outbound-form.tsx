@@ -208,6 +208,88 @@ export default function OutboundOrderForm({
                   </FormItem>
                 )}
               />
+              {!showFileInput && id == null && (
+                <>
+                  <FormField
+                    control={form.control}
+                    name='productId'
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Sản phẩm</FormLabel>
+                        <FormControl>
+                          <Input placeholder='Nhập seri sản phẩm' {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name='zoneId'
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Khu vực</FormLabel>
+                        <FormControl>
+                          <Input placeholder='Nhập mã khu vực' {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name='quantity'
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Số lượng</FormLabel>
+                        <FormControl>
+                          <Input placeholder='Nhập số lượng' {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name='unitPrize'
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Đơn giá</FormLabel>
+                        <FormControl>
+                          <Input placeholder='Nhập đơn giá' {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name='batchNumber'
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Số lô</FormLabel>
+                        <FormControl>
+                          <Input placeholder='Nhập số lô' {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name='warrantyPeriod'
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Ghi chú</FormLabel>
+                        <FormControl>
+                          <Input placeholder='Nhập hạn bảo hành' {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </>
+              )}
               {showFileInput && (
                 <FormField
                   control={form.control}

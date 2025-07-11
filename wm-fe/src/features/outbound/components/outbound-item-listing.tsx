@@ -6,6 +6,8 @@ import { useQueryState } from 'nuqs';
 import { buildODataOutboundOrderItemsQuery } from '@/lib/utils';
 import { OutboundItemTable } from './inbound-item-tables';
 import { getOutboundOrderItems } from '@/services/outboudOrder';
+import { Button } from '@/components/ui/button';
+import { NewOutboundItemModal } from '@/components/modal/new-outbound-item-modal';
 
 export default function OutboundOrderItemListingPage({ outboundOrderId }: { outboundOrderId: string }) {
   const [totalItem, setTotalItem] = useState(0);
@@ -15,7 +17,18 @@ export default function OutboundOrderItemListingPage({ outboundOrderId }: { outb
   const [page] = useQueryState('page', { defaultValue: '1' });
   const [limit] = useQueryState('perPage', { defaultValue: '10' });
   const [status] = useQueryState('status');
+  const [openModal, setOpenModal] = useState(false);
 
+  // Handler for confirming in modal
+  const handleConfirm = () => {
+    // TODO: Add logic for confirming new item
+    setOpenModal(false);
+  };
+
+  // Handler for closing modal
+  const handleClose = () => {
+    setOpenModal(false);
+  };
   useEffect(() => {
     const fetchUsers = async () => {
       try {
@@ -27,7 +40,6 @@ export default function OutboundOrderItemListingPage({ outboundOrderId }: { outb
           outboundOrderId: outboundOrderId ?? undefined,
         });
         const data = await getOutboundOrderItems(queryString);
-        console.log("Items: ",data)
         setData(data);
       } catch (err) {
         console.error("Error fetching users", err);
@@ -37,10 +49,22 @@ export default function OutboundOrderItemListingPage({ outboundOrderId }: { outb
   }, [search, page, limit, status, outboundOrderId]);
 
   return (
-    <OutboundItemTable
-      data={data || []}
-      totalItems={totalItem || 0}
-      columns={columns}
-    />
+    <>
+      <div className='flex justify-end cursor-pointer'>
+        <Button onClick={() => setOpenModal(true)}>Thêm mới</Button>
+      </div>
+      <NewOutboundItemModal
+        isOpen={openModal}
+        onClose={handleClose}
+        onConfirm={handleConfirm}
+        loading={false}
+        id={outboundOrderId}
+      />
+      <OutboundItemTable
+        data={data || []}
+        totalItems={totalItem || 0}
+        columns={columns}
+      />
+    </>
   );
 }

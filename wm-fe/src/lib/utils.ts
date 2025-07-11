@@ -24,6 +24,7 @@ export function formatBytes(
       : (sizes[i] ?? 'Bytes')
   }`;
 }
+
 export function isGuid(id: string) {
   return /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(id);
 }
@@ -105,7 +106,7 @@ export function buildODataInboundOrderItemsQuery({ page, limit, status, search, 
 
   // Lọc theo search
   if (search) {
-    const searchFilter = `contains(supplier/name,'${search}')`;
+    const searchFilter = `contains(Product/Name,'${search}')`;
     filter += filter ? ` and ${searchFilter}` : searchFilter;
   }
 

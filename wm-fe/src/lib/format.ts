@@ -15,3 +15,12 @@ export function formatDate(
     return '';
   }
 }
+
+export function formatDate2(value: string | undefined | null) {
+  if (!value) return 'Trống';
+  const date = new Date(value);
+  if (isNaN(date.getTime())) return 'Trống';
+  return `${date.getDate().toString().padStart(2, '0')}/` +
+    `${(date.getMonth() + 1).toString().padStart(2, '0')}/` +
+    `${date.getFullYear()}`;
+}

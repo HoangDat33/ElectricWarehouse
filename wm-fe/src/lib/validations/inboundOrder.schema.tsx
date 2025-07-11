@@ -44,12 +44,7 @@ export const inboundOrderItemFormSchema = z.object({
       message: 'Đơn giá phải là số không âm',
     }),
   batchNumber: z.string().optional(),
-  warrantyPeriod: z
-    .string()
-    .refine((val) => !val || (!isNaN(Number(val)) && Number(val) >= 0), {
-      message: 'Thời hạn bảo hành phải là số không âm',
-    })
-    .optional(),
+  warrantyPeriod: z.string().optional(),
 });
 
 export type InboundOrderItemFormValues = z.infer<typeof inboundOrderItemFormSchema>;
