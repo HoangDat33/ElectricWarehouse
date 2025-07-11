@@ -43,9 +43,9 @@ export function buildODataQuery({ page, limit, status, search }: { page: string;
     filter += `Status eq ${status}`;
   }
 
-  // Lọc phone hoặc username
+  // Search by zone name
   if (search) {
-    const searchFilter = `(contains(Phone,'${search}') or contains(Username,'${search}'))`;
+    const searchFilter = `contains(Name,'${search}')`;
     filter += filter ? ` and ${searchFilter}` : searchFilter;
   }
 

@@ -23,27 +23,23 @@ public class ZonesRepository : IZonesRepository
 
     public async Task DeleteZoneAsync(Zone zone)
     {
-        zone.DeletedAt = DateTime.Now;
-        zone.Status = RecordStatus.Inactive;
-        _context.Zones.Update(zone);
+        _context.Zones.Remove(zone);
         await _context.SaveChangesAsync();
     }
 
     public async Task<IQueryable<Zone>> GetAllZonesAsync()
     {
-        return await Task.FromResult(_context.Zones.Where(z => z.Status == RecordStatus.Active));
+        return await Task.FromResult(_context.Zones.Where(z => z.DeletedAt == null));
     }
 
     public async Task<Zone?> GetZoneByIdAsync(Guid id)
     {
-        return await _context
-            .Zones.Where(z => z.Status == RecordStatus.Active)
-            .FirstOrDefaultAsync(z => z.Id == id);
+        return await _context.Zones.FirstOrDefaultAsync(z => z.Id == id);
     }
 
     public async Task<Zone?> UpdateZoneAsync(Zone zone)
     {
-        _context.Entry(zone).State = EntityState.Modified;
+        _context.Zones.Update(zone);
         await _context.SaveChangesAsync();
         return zone;
     }
