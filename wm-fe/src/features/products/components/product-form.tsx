@@ -34,25 +34,6 @@ import { buildODataQuery } from '@/lib/utils';
 import { Switch } from '@/components/ui/switch';
 import * as XLSX from 'xlsx';
 
-const formSchema = z.object({
-  serialNumber: z.string().min(1, { message: 'Serial number is required.' }),
-  status: z.enum(['0', '1', '2']),
-  sku: z.string().optional(),
-  name: z.string().min(2, {
-    message: 'Product name must be at least 2 characters.'
-  }),
-  description: z.string().min(10, {
-    message: 'Description must be at least 10 characters.'
-  }),
-  price: z.number(),
-  categoryId: z.string(),
-  unit: z.string().min(1, { message: 'Unit is required.' }),
-  barcode: z.string().min(1, { message: 'Barcode is required.' }),
-  batchTracking: z.boolean(),
-  warrantyPeriod: z.string().optional(),
-  zoneId: z.string().min(1, { message: 'Zone is required.' }), // Thêm trường zoneId
-});
-
 export default function ProductForm({
   initialData,
   pageTitle
@@ -88,6 +69,28 @@ export default function ProductForm({
     fetchCategories();
     fetchZones();
   }, []);
+
+  // Tạo schema động dựa vào initialData
+  const formSchema = z.object({
+    serialNumber: z.string().min(1, { message: 'Serial number is required.' }),
+    status: z.enum(['0', '1', '2']),
+    sku: z.string().optional(),
+    name: z.string().min(2, {
+      message: 'Product name must be at least 2 characters.'
+    }),
+    description: z.string().min(10, {
+      message: 'Description must be at least 10 characters.'
+    }),
+    price: z.number(),
+    categoryId: z.string(),
+    unit: z.string().min(1, { message: 'Unit is required.' }),
+    barcode: z.string().min(1, { message: 'Barcode is required.' }),
+    batchTracking: z.boolean(),
+    warrantyPeriod: z.string().optional(),
+    zoneId: initialData
+      ? z.string().optional() // update: không required
+      : z.string().min(1, { message: 'Zone is required.' }), // create: required
+  });
 
   const defaultValues: z.infer<typeof formSchema> = {
     serialNumber: initialData?.serialNumber || '',
@@ -237,23 +240,28 @@ export default function ProductForm({
         <CardTitle className='text-left text-2xl font-bold'>
           {pageTitle}
         </CardTitle>
-        <div className="mb-4 flex items-center gap-2">
-          <Switch checked={showFileInput} onCheckedChange={setShowFileInput} id="toggle-file-input" />
-          <label htmlFor="toggle-file-input" className="cursor-pointer select-none">
-            Thêm danh sách product từ file
-          </label>
-        </div>
-        {showFileInput && (
-          <div className="mb-4 flex gap-2 items-center">
-            <input
-              type="file"
-              accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
-              onChange={e => setFile(e.target.files?.[0] || null)}
-            />
-            {file && (
-              <Button type="button" onClick={handleFileUpload}>
-                Thêm danh sách sản phẩm từ file
-              </Button>
+        {/* Ẩn phần upload file khi update */}
+        { !initialData && (
+          <div>
+            <div className="mb-4 flex items-center gap-2">
+              <Switch checked={showFileInput} onCheckedChange={setShowFileInput} id="toggle-file-input" />
+              <label htmlFor="toggle-file-input" className="cursor-pointer select-none">
+                Thêm danh sách product từ file
+              </label>
+            </div>
+            {showFileInput && (
+              <div className="mb-4 flex gap-2 items-center">
+                <input
+                  type="file"
+                  accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
+                  onChange={e => setFile(e.target.files?.[0] || null)}
+                />
+                {file && (
+                  <Button type="button" onClick={handleFileUpload}>
+                    Thêm danh sách sản phẩm từ file
+                  </Button>
+                )}
+              </div>
             )}
           </div>
         )}
@@ -354,7 +362,7 @@ export default function ProductForm({
                   </FormItem>
                 )}
               />
-              {/* Thêm trường chọn zone */}
+              {/* Thêm trường chọn zone, disable khi update */}
               <FormField
                 control={form.control}
                 name='zoneId'
@@ -364,6 +372,7 @@ export default function ProductForm({
                     <Select
                       onValueChange={field.onChange}
                       value={field.value}
+                      disabled={!!initialData} // disable khi update
                     >
                       <FormControl>
                         <SelectTrigger>
