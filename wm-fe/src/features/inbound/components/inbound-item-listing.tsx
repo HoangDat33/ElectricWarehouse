@@ -6,6 +6,8 @@ import { useQueryState } from 'nuqs';
 import { buildODataInboundOrderItemsQuery } from '@/lib/utils';
 import { getInboundOrderItems } from '@/services/inboundOrder';
 import { InboundItemTable } from './inbound-item-tables';
+import { Button } from '@/components/ui/button';
+import { NewItemModal } from '@/components/modal/new-item-modal';
 
 export default function InboundOrderItemListingPage({ inboundOrderId }: { inboundOrderId: string }) {
   const [totalItem, setTotalItem] = useState(0);
@@ -15,6 +17,19 @@ export default function InboundOrderItemListingPage({ inboundOrderId }: { inboun
   const [page] = useQueryState('page', { defaultValue: '1' });
   const [limit] = useQueryState('perPage', { defaultValue: '10' });
   const [status] = useQueryState('status');
+
+  const [openModal, setOpenModal] = useState(false);
+
+  // Handler for confirming in modal
+  const handleConfirm = () => {
+    // TODO: Add logic for confirming new item
+    setOpenModal(false);
+  };
+
+  // Handler for closing modal
+  const handleClose = () => {
+    setOpenModal(false);
+  };
 
   useEffect(() => {
     const fetchUsers = async () => {
@@ -36,10 +51,22 @@ export default function InboundOrderItemListingPage({ inboundOrderId }: { inboun
   }, [search, page, limit, status, inboundOrderId]);
 
   return (
-    <InboundItemTable
-      data={data || []}
-      totalItems={totalItem || 0}
-      columns={columns}
-    />
+    <>
+      <div className='flex justify-end cursor-pointer'>
+        <Button onClick={() => setOpenModal(true)}>Thêm mới</Button>
+      </div>
+      <NewItemModal
+        isOpen={openModal}
+        onClose={handleClose}
+        onConfirm={handleConfirm}
+        loading={false}
+        id={inboundOrderId}
+      />
+      <InboundItemTable
+        data={data || []}
+        totalItems={totalItem || 0}
+        columns={columns}
+      />
+    </>
   );
 }
