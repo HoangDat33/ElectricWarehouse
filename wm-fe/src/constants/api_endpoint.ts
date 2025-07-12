@@ -26,6 +26,7 @@ export const API_ENDPOINTS = {
     SUPPLIER_DETAIL: '/supplier',
 
     ZONE_LIST: '/zones',
+    ZONE_ODATA: '/zones/odata',
 
     ROLE_LIST: '/roles',
 

@@ -13,6 +13,17 @@ export const getZones = async (query: string = '') => {
     }
 };
 
+export const getZonesOData = async (query: string = '') => {
+    try {
+        const prefix = query.length > 0 ? (query.startsWith('?') ? '' : '?') : '';
+        const response = await get(API_ENDPOINTS.ZONE_ODATA + prefix + query);
+        return response.data;
+    } catch (error: any) {
+        console.error("Error in getZonesOData:", error);
+        throw new Error("Lỗi khi lấy danh sách zone với OData: " + (error?.message || String(error)));
+    }
+};
+
 export const getAvailableZones = async (query: string = '') => {
     try {
         const prefix = query.length > 0 ? (query.startsWith('?') ? '' : '?') : '';

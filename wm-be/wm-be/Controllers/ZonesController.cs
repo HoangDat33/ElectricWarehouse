@@ -26,6 +26,14 @@ namespace wm_be.Controllers
             return Ok(result.ToList());
         }
 
+        [HttpGet("odata")]
+        [EnableQuery(MaxTop = 100, AllowedQueryOptions = AllowedQueryOptions.All)]
+        public async Task<ActionResult<IQueryable<ZoneDto>>> GetZonesOData()
+        {
+            var result = await _zonesService.GetAllZonesAsync();
+            return Ok(result);
+        }
+
         [HttpGet("available")]
         [EnableQuery(MaxExpansionDepth = 3, MaxAnyAllExpressionDepth = 3)]
         public async Task<ActionResult<IQueryable<ZoneDto>>> GetAvailableZones()
