@@ -15,3 +15,8 @@ export function formatDate(
     return '';
   }
 }
+
+export function formatNumber(value: number | undefined | null): string {
+  if (value === undefined || value === null) return '0';
+  return new Intl.NumberFormat('vi-VN').format(value);
+}
