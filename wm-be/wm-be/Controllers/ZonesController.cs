@@ -20,11 +20,10 @@ namespace wm_be.Controllers
         }
 
         [HttpGet]
-        [EnableQuery(MaxExpansionDepth = 3, MaxAnyAllExpressionDepth = 3)]
-        public async Task<ActionResult<IQueryable<ZoneDto>>> GetAllZones()
+        public async Task<ActionResult<List<ZoneDto>>> GetAllZones()
         {
             var result = await _zonesService.GetAllZonesAsync();
-            return Ok(result);
+            return Ok(result.ToList());
         }
 
         [HttpGet("available")]
@@ -70,6 +69,15 @@ namespace wm_be.Controllers
         {
             var result = await _zonesService.UpdateOccupiedCapacityAsync(id, updateDto);
             return ApiResponse<ZoneDto>.Ok(result, "Zone occupied capacity updated successfully");
+        }
+        [HttpPatch("{id}/status")]
+        public async Task<ActionResult<ApiResponse<ZoneDto>>> UpdateZoneStatus(
+            Guid id,
+            [FromBody] UpdateZoneStatusDto updateDto
+        )
+        {
+            var result = await _zonesService.UpdateZoneStatusAsync(id, updateDto.Status);
+            return ApiResponse<ZoneDto>.Ok(result, "Zone status updated successfully");
         }
 
         [HttpDelete("{id}")]

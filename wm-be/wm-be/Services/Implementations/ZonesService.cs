@@ -82,8 +82,30 @@ public class ZonesService : IZonesService
         if (existingZone == null)
             throw new ApiException((int)HttpStatusCode.NotFound, $"Zone with ID {id} not found.");
 
+        // If trying to deactivate a zone that has occupied capacity, prevent the change
+        if (updateDto.Status == RecordStatus.Inactive && existingZone.OccupiedCapacity > 0)
+            throw new ApiException((int)HttpStatusCode.BadRequest, "Cannot deactivate a zone that has occupied capacity.");
+
         _mapper.Map(updateDto, existingZone);
+        existingZone.UpdatedAt = DateTime.Now;
         await _zonesRepository.UpdateZoneAsync(existingZone);
         return _mapper.Map<ZoneDto>(existingZone);
+    }
+
+    public async Task<ZoneDto> UpdateZoneStatusAsync(Guid id, RecordStatus status)
+    {
+        var existingZone = await _zonesRepository.GetZoneByIdAsync(id);
+        if (existingZone == null)
+            throw new ApiException((int)HttpStatusCode.NotFound, $"Zone with ID {id} not found.");
+
+        // If the zone is being deactivated and has occupied capacity, prevent the change
+        if (status == RecordStatus.Inactive && existingZone.OccupiedCapacity > 0)
+            throw new ApiException((int)HttpStatusCode.BadRequest, "Cannot deactivate a zone that has occupied capacity.");
+
+        existingZone.Status = status;
+        existingZone.UpdatedAt = DateTime.Now;
+        
+        var updatedZone = await _zonesRepository.UpdateZoneAsync(existingZone);
+        return _mapper.Map<ZoneDto>(updatedZone);
     }
 }

@@ -28,11 +28,12 @@ import { getCategory } from '@/services/category';
 import { createProduct, updateProduct } from '@/services/products';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
-import { getZones, getZonesAvailable, updateZoneOccupiedCapacity, getZoneByID } from '@/services/zone';
+import { getZones, getAvailableZones, updateZoneOccupiedCapacity, getZoneById } from '@/services/zone';
 import { createProductLocation } from '@/services/product-location';
 import { buildODataQuery } from '@/lib/utils';
 import { Switch } from '@/components/ui/switch';
 import * as XLSX from 'xlsx';
+import { get } from 'http';
 
 export default function ProductForm({
   initialData,
@@ -59,7 +60,7 @@ export default function ProductForm({
     }
     async function fetchZones() {
       try {
-        const response = await getZonesAvailable(''); // Lấy tất cả zones
+        const response = await getAvailableZones(''); // Lấy tất cả zones
         setZones(response);
       } catch (error) {
         toast.error('Không thể tải danh sách zone');
@@ -145,12 +146,17 @@ export default function ProductForm({
           
           // Lấy thông tin zone hiện tại và cập nhật occupied capacity
           try {
-            const currentZone = await getZoneByID(values.zoneId);
+            const currentZone = await getZoneById(values.zoneId);
             if (currentZone) {
               const newOccupiedCapacity = Number(currentZone.occupiedCapacity) + 1;
               console.log('newOccupiedCapacity:', newOccupiedCapacity);
-              await updateZoneOccupiedCapacity(values.zoneId, newOccupiedCapacity);
-              
+              await updateZoneOccupiedCapacity(
+                values.zoneId,
+                {
+                  occupiedCapacity: newOccupiedCapacity
+                }
+              );
+
               toast.success('Thêm sản phẩm thành công và đã cập nhật occupied capacity');
             } else {
               toast.success('Thêm sản phẩm thành công');
@@ -188,8 +194,8 @@ export default function ProductForm({
       const products = jsonData.slice(1).filter(row => (row as any[]).length >= 9);
 
       // Lấy thông tin zone
-      const currentZone = await getZoneByID(zoneId);
-      const remaining = Number(currentZone.capacity) - Number(currentZone.occupiedCapacity);
+      const currentZone = await getZoneById(zoneId);
+      const remaining = currentZone ? Number(currentZone.capacity) - Number(currentZone.occupiedCapacity) : 0;
 
       if (products.length > remaining) {
         toast.error(`Zone này chỉ còn chứa được ${remaining} sản phẩm!`);
@@ -225,8 +231,10 @@ export default function ProductForm({
         }
       }
       // Chỉ cộng occupiedCapacity với số product thêm thành công
-      if (successCount > 0) {
-        await updateZoneOccupiedCapacity(zoneId, Number(currentZone.occupiedCapacity) + successCount);
+      if (successCount > 0 && currentZone) {
+        await updateZoneOccupiedCapacity(zoneId, {
+          occupiedCapacity: Number(currentZone.occupiedCapacity) + successCount,
+        });
       }
       toast.success('Đã thêm danh sách sản phẩm từ file Excel!');
       router.push('/dashboard/product');
@@ -249,6 +257,241 @@ export default function ProductForm({
                 Thêm danh sách product từ file
               </label>
             </div>
+          </div>
+        )}
+      </CardHeader>
+      <CardContent>
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className='space-y-8'>
+            {/* Trường chọn zone luôn hiển thị */}
+            <FormField
+              control={form.control}
+              name='zoneId'
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Zone</FormLabel>
+                  <Select
+                    onValueChange={field.onChange}
+                    value={field.value}
+                    disabled={!!initialData} // disable khi update
+                  >
+                    <FormControl>
+                      <SelectTrigger>
+                        <SelectValue placeholder='Chọn zone' />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      {zones.map((zone) => (
+                        <SelectItem key={zone.id} value={zone.id}>{zone.name}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            {/* Nếu KHÔNG upload file thì hiển thị các trường nhập liệu và nút submit */}
+            {!showFileInput && (
+              <>
+                <div className='grid grid-cols-1 gap-6 md:grid-cols-2'>
+                  <FormField
+                    control={form.control}
+                    name='serialNumber'
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Serial Number</FormLabel>
+                        <FormControl>
+                          <Input placeholder='Nhập số serial' {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name='status'
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Trạng thái</FormLabel>
+                        <FormControl>
+                          <Select
+                            onValueChange={field.onChange}
+                            value={field.value}
+                          >
+                            <SelectTrigger>
+                              <SelectValue placeholder='Chọn trạng thái' />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value='1'>Hoạt động</SelectItem>
+                              <SelectItem value='0'>Không hoạt động</SelectItem>
+                              <SelectItem value='2'>Tạm dừng</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name='sku'
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>SKU</FormLabel>
+                        <FormControl>
+                          <Input
+                            placeholder='Nhập mã SKU'
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name='name'
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Product Name</FormLabel>
+                        <FormControl>
+                          <Input placeholder='Enter product name' {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name='categoryId'
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Category</FormLabel>
+                        <Select
+                          onValueChange={field.onChange}
+                          value={field.value}
+                        >
+                          <FormControl>
+                            <SelectTrigger>
+                              <SelectValue placeholder='Select category' />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            {categories.map((cat) => (
+                              <SelectItem key={cat.id} value={cat.id}>{cat.name}</SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name='price'
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Price</FormLabel>
+                        <FormControl>
+                          <Input
+                            type='number'
+                            step='0.01'
+                            placeholder='Enter price'
+                            {...field}
+                            onChange={e => field.onChange(e.target.value === '' ? '' : Number(e.target.value))}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+                <FormField
+                  control={form.control}
+                  name='description'
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Description</FormLabel>
+                      <FormControl>
+                        <Textarea
+                          placeholder='Enter product description'
+                          className='resize-none'
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name='unit'
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Unit</FormLabel>
+                      <FormControl>
+                        <Input placeholder='Enter unit' {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name='barcode'
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Barcode</FormLabel>
+                      <FormControl>
+                        <Input placeholder='Enter barcode' {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name='batchTracking'
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Batch Tracking</FormLabel>
+                      <FormControl>
+                        <Select
+                          onValueChange={val => field.onChange(val === 'true')}
+                          value={field.value ? 'true' : 'false'}
+                        >
+                          <SelectTrigger>
+                            <SelectValue placeholder='Select batch tracking' />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value='true'>Có</SelectItem>
+                            <SelectItem value='false'>Không</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name='warrantyPeriod'
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Ngày bảo hành</FormLabel>
+                      <FormControl>
+                        <Input type='date' {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <Button type='submit'>
+                  {initialData && initialData.sku ? 'Cập nhật' : 'Thêm sản phẩm'}
+                </Button>
+              </>
+            )}
+            {/* Nếu upload file thì chỉ hiện phần upload file */}
             {showFileInput && (
               <div className="mb-4 flex gap-2 items-center">
                 <input
@@ -263,235 +506,6 @@ export default function ProductForm({
                 )}
               </div>
             )}
-          </div>
-        )}
-      </CardHeader>
-      <CardContent>
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className='space-y-8'>
-            <div className='grid grid-cols-1 gap-6 md:grid-cols-2'>
-              <FormField
-                control={form.control}
-                name='serialNumber'
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Serial Number</FormLabel>
-                    <FormControl>
-                      <Input placeholder='Nhập số serial' {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name='status'
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Trạng thái</FormLabel>
-                    <FormControl>
-                      <Select
-                        onValueChange={field.onChange}
-                        value={field.value}
-                      >
-                        <SelectTrigger>
-                          <SelectValue placeholder='Chọn trạng thái' />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value='1'>Hoạt động</SelectItem>
-                          <SelectItem value='0'>Không hoạt động</SelectItem>
-                          <SelectItem value='2'>Tạm dừng</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name='sku'
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>SKU</FormLabel>
-                    <FormControl>
-                      <Input
-                        placeholder='Nhập mã SKU'
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name='name'
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Product Name</FormLabel>
-                    <FormControl>
-                      <Input placeholder='Enter product name' {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name='categoryId'
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Category</FormLabel>
-                    <Select
-                      onValueChange={field.onChange}
-                      value={field.value}
-                    >
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder='Select category' />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        {categories.map((cat) => (
-                          <SelectItem key={cat.id} value={cat.id}>{cat.name}</SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              {/* Thêm trường chọn zone, disable khi update */}
-              <FormField
-                control={form.control}
-                name='zoneId'
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Zone</FormLabel>
-                    <Select
-                      onValueChange={field.onChange}
-                      value={field.value}
-                      disabled={!!initialData} // disable khi update
-                    >
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder='Chọn zone' />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        {zones.map((zone) => (
-                          <SelectItem key={zone.id} value={zone.id}>{zone.name}</SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name='price'
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Price</FormLabel>
-                    <FormControl>
-                      <Input
-                        type='number'
-                        step='0.01'
-                        placeholder='Enter price'
-                        {...field}
-                        onChange={e => field.onChange(e.target.value === '' ? '' : Number(e.target.value))}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </div>
-            <FormField
-              control={form.control}
-              name='description'
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Description</FormLabel>
-                  <FormControl>
-                    <Textarea
-                      placeholder='Enter product description'
-                      className='resize-none'
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name='unit'
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Unit</FormLabel>
-                  <FormControl>
-                    <Input placeholder='Enter unit' {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name='barcode'
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Barcode</FormLabel>
-                  <FormControl>
-                    <Input placeholder='Enter barcode' {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name='batchTracking'
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Batch Tracking</FormLabel>
-                  <FormControl>
-                    <Select
-                      onValueChange={val => field.onChange(val === 'true')}
-                      value={field.value ? 'true' : 'false'}
-                    >
-                      <SelectTrigger>
-                        <SelectValue placeholder='Select batch tracking' />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value='true'>Có</SelectItem>
-                        <SelectItem value='false'>Không</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name='warrantyPeriod'
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Ngày bảo hành</FormLabel>
-                  <FormControl>
-                    <Input type='date' {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <Button type='submit'>
-              {initialData && initialData.sku ? 'Cập nhật' : 'Thêm sản phẩm'}
-            </Button>
           </form>
         </Form>
       </CardContent>
