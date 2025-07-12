@@ -55,7 +55,7 @@ namespace wm_be.Controllers
         }
 
         [HttpPut("update")]
-        [Authorize(Policy = "Staff,Manager")]
+       // [Authorize(Policy = "Staff,Manager")]
         public async Task<IActionResult> PutInboundOrder([FromBody] UpdateInboundOrderDto dto)
         {
             var validator = new UpdateInboundOrderDtoValidator();
@@ -141,7 +141,7 @@ namespace wm_be.Controllers
         }
 
         [HttpDelete("delete/{id}")]
-        [Authorize(Policy = "Staff,Manager")]
+       // [Authorize(Policy = "Staff,Manager")]
         public async Task<IActionResult> DeleteInboundOrder(Guid id)
         {
             var result = await _service.DeleteAsync(id);

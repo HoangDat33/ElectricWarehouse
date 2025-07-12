@@ -84,6 +84,7 @@ namespace wm_be.Repositories.Implementations
             inboundOrder.ReceivedDate = DateTimeOffset.FromUnixTimeSeconds(dto.ReceivedDate).DateTime;
             inboundOrder.Note = dto.Note;
             inboundOrder.ApprovedById = dto.ApprovedById;
+            inboundOrder.CreatedById = dto.CreatedById;
             inboundOrder.UpdatedAt = DateTime.Now;
 
             await _context.SaveChangesAsync();

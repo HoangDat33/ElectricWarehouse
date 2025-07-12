@@ -29,7 +29,7 @@ import { getSuppliers } from '@/services/supplier';
 import { buildODataQuery } from '@/lib/utils';
 import { Switch } from '@/components/ui/switch';
 import { getUsers } from '@/services/user';
-import { createInboundOrder } from '@/services/inboundOrder';
+import { createInboundOrder, removeInboundOrder, updateInboundOrder } from '@/services/inboundOrder';
 import { useRouter } from 'next/navigation';
 import { getZones } from '@/services/zone';
 
@@ -49,7 +49,7 @@ export default function InboundOrderForm({
     zoneId: initialData?.zoneId || '',
     quantity: initialData?.quantity || '',
     status: initialData?.status ?? 0,
-    totalAmount: initialData?.totalAmount ?? '',
+    totalAmount: String(initialData?.totalAmount) ?? '',
     expectedDate: initialData?.expectedDate ? initialData.expectedDate.slice(0, 10) : '',
     receivedDate: initialData?.receivedDate ? initialData.receivedDate.slice(0, 10) : '',
     note: initialData?.note || '',
@@ -94,7 +94,9 @@ export default function InboundOrderForm({
   // Remove đơn hàng
   const handleDelete = async () => {
     try {
+      await removeInboundOrder(id);
       toast.success('Xóa đơn nhập hàng thành công');
+      router.push('dashboard/inbound-order')
     } catch (error: any) {
       const message = typeof error === 'string' ? error : error?.message || 'Có lỗi xảy ra';
       toast.error(message);
@@ -122,6 +124,18 @@ export default function InboundOrderForm({
         toast.success('Thêm mới đơn hàng thành công');
         router.push('/dashboard/inbound-order');
       } else {
+        await updateInboundOrder({
+          id: id,
+          code: values.code,
+          supplierId: values.supplierId,
+          totalAmount: Number(values.totalAmount),
+          expectedDate: Math.floor(new Date(values.expectedDate).getTime() / 1000),
+          receivedDate: Math.floor(new Date(values.receivedDate).getTime() / 1000),
+          note: values.note || '',
+          status: Number(values.status),
+          createdById: values.createdById,
+          approvedById: values.approvedById,
+        })
         toast.success('Cập nhật đơn hàng thành công');
         window.location.reload();
       }
@@ -131,7 +145,6 @@ export default function InboundOrderForm({
         : error?.message || 'Có lỗi xảy ra';
       toast.error(message || 'Thêm mới sản phẩm thất bại');
     }
-
   }
 
   // Test
@@ -148,7 +161,9 @@ export default function InboundOrderForm({
     <Card className='mx-auto w-full'>
       <CardHeader>
         <CardTitle className='text-left text-2xl font-bold'>{pageTitle}</CardTitle>
-        <div className="mb-4 flex items-center gap-2">
+        {
+          id === "new" && 
+          <div className="mb-4 flex items-center gap-2">
           <Switch
             checked={showFileInput}
             onCheckedChange={setShowFileInput}
@@ -158,6 +173,7 @@ export default function InboundOrderForm({
             Thêm danh sách nhập hàng từ file
           </label>
         </div>
+        }
       </CardHeader>
       <CardContent>
         <Form {...form}>

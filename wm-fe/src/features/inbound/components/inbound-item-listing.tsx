@@ -4,10 +4,12 @@ import { columns } from './inbound-item-tables/columns';
 import { useEffect, useState } from 'react';
 import { useQueryState } from 'nuqs';
 import { buildODataInboundOrderItemsQuery } from '@/lib/utils';
-import { getInboundOrderItems } from '@/services/inboundOrder';
+import { addNewInboundItem, getInboundOrderItems } from '@/services/inboundOrder';
 import { InboundItemTable } from './inbound-item-tables';
 import { Button } from '@/components/ui/button';
 import { NewInboundItemModal } from '@/components/modal/new-inbound-item-modal';
+import { InboundOrderItemFormValues } from '@/lib/validations';
+import { toast } from 'sonner';
 
 export default function InboundOrderItemListingPage({ inboundOrderId }: { inboundOrderId: string }) {
   const [totalItem, setTotalItem] = useState(0);
@@ -21,9 +23,23 @@ export default function InboundOrderItemListingPage({ inboundOrderId }: { inboun
   const [openModal, setOpenModal] = useState(false);
 
   // Handler for confirming in modal
-  const handleConfirm = () => {
-    // TODO: Add logic for confirming new item
-    setOpenModal(false);
+  const handleConfirm = async (values: InboundOrderItemFormValues) => {
+    try {
+      await addNewInboundItem({
+        inboundOrderId: inboundOrderId,
+        zoneId: values.zoneId,
+        productSerialNumber: values.productSerialNumber,
+        quantity: Number(values.quantity),
+      });
+      toast.success('Thêm mới thành phần đơn hàng thành công');
+      setOpenModal(false);
+      window.location.reload();
+    } catch (error: any) {
+      const message = typeof error === 'string'
+        ? error
+        : error?.message || 'Có lỗi xảy ra';
+      toast.error(message || 'Thêm mới thành phần đơn hàng thất bại');
+    }
   };
 
   // Handler for closing modal
