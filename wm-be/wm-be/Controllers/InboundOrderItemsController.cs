@@ -10,7 +10,7 @@ using wm_be.Validators.InboundOrderItem;
 
 namespace wm_be.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("api/inbound-order-item")]
     [ApiController]
     public class InboundOrderItemsController : ControllerBase
     {
@@ -44,7 +44,7 @@ namespace wm_be.Controllers
             return ApiResponse<InboundOrderItem>.ApiOk(inboundOrderItem, "Lấy thông tin item đơn nhập hàng thành công");
         }
 
-        [HttpPut("{id}")]
+        [HttpPut("update")]
         [Authorize(Policy = "Staff,Manager")]
         public async Task<IActionResult> PutInboundOrderItem([FromBody] UpdateInboundOrderItemDto dto)
         {
@@ -72,7 +72,7 @@ namespace wm_be.Controllers
             return ApiResponse<string>.ApiOk<string>(null, "Cập nhật item đơn nhập hàng thành công");
         }
 
-        [HttpPost]
+        [HttpPost("create")]
         [Authorize(Policy = "Staff,Manager")]
         public async Task<IActionResult> PostInboundOrderItem([FromBody] CreateInboundOrderItemDto dto)
         {
@@ -100,7 +100,7 @@ namespace wm_be.Controllers
             return ApiResponse<InboundOrder>.ApiOk(inboundOrder, "Thêm mới item đơn nhập hàng thành công");
         }
 
-        [HttpDelete("{id}")]
+        [HttpDelete("delete/{id}")]
         [Authorize(Policy = "Staff,Manager")]
         public async Task<IActionResult> DeleteInboundOrderItem(Guid id)
         {

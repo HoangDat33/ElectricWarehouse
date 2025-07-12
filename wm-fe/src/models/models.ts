@@ -1,10 +1,27 @@
-export type Zone = {
-    id: string;
-    name: string;
-    description: string;
-    capacity: number;
-    status: number;
-};
+export interface Zone {
+  id: string;
+  name: string;
+  description: string;
+  capacity: number;
+  occupiedCapacity: number;
+  status: number; // 0: Available, 1: Unavailable
+  createdAt: string;
+  updatedAt: string;
+  deletedAt?: string | null;
+}
+
+export interface CreateZoneDto {
+  name: string;
+  description: string;
+  capacity: number;
+  status: number;
+}
+
+export interface UpdateZoneDto extends CreateZoneDto {}
+
+export interface UpdateOccupiedCapacityDto {
+  occupiedCapacity: number;
+}
 
 export type User = {
     id: string;
@@ -72,8 +89,6 @@ export type InboundOrderItem = {
   zoneId: string;
   quantity: number;
   unitPrice: number;
-  batchNumber: string;
-  expiryDate: string | null;
 };
 
   
@@ -121,7 +136,6 @@ export type InboundOrderItem = {
     zoneId: string;
     quantity: number;
     unitPrice: number;
-    batchNumber: string;
   };
   
   export type Customer = {

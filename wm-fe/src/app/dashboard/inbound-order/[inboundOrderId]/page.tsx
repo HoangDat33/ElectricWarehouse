@@ -24,7 +24,7 @@ export default async function Page(props: PageProps) {
         <div className='mt-5'>
           {
             params.inboundOrderId == 'new' ? (
-              <div className='italic'>Đơn nhập hàng chưa tồn tại Item nào!</div>
+              <></>
             ) : (
               <div className='flex flex-col gap-1'>
                 <Label className='font-semibold text-2xl'>Thành phần đơn nhập hàng</Label>

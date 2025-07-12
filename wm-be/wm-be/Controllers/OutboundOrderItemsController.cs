@@ -18,7 +18,7 @@ using wm_be.Validators.OutboundOrderItem;
 
 namespace wm_be.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("api/outbound-order-item")]
     [ApiController]
     public class OutboundOrderItemsController : ControllerBase
     {
@@ -52,7 +52,7 @@ namespace wm_be.Controllers
             return ApiResponse<OutboundOrderItem>.ApiOk(outboundOrderItem, "Lấy thông tin item đơn xuất hàng thành công");
         }
 
-        [HttpPut("{id}")]
+        [HttpPut("update")]
         [Authorize(Policy = "Staff,Manager")]
         public async Task<IActionResult> PutOutboundOrderItem([FromBody] UpdateOutboundOrderItemDto dto)
         {
@@ -80,7 +80,7 @@ namespace wm_be.Controllers
             return ApiResponse<string>.ApiOk<string>(null, "Cập nhật item đơn xuất hàng thành công");
         }
 
-        [HttpPost]
+        [HttpPost("create")]
         [Authorize(Policy = "Staff,Manager")]
         public async Task<IActionResult> PostInboundOrderItem([FromBody] CreateOutboundOrderItemDto dto)
         {
@@ -108,7 +108,7 @@ namespace wm_be.Controllers
             return ApiResponse<InboundOrder>.ApiOk(inboundOrder, "Thêm mới item đơn xuất hàng thành công");
         }
 
-        [HttpDelete("{id}")]
+        [HttpDelete("delete/{id}")]
         [Authorize(Policy = "Staff,Manager")]
         public async Task<IActionResult> DeleteOutboundOrderItem(Guid id)
         {

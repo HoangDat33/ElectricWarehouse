@@ -338,10 +338,6 @@ namespace wm_be.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("BatchNumber")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<Guid>("InboundOrderId")
                         .HasColumnType("uniqueidentifier");
 
@@ -356,9 +352,6 @@ namespace wm_be.Migrations
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<DateTime?>("WarrantyPeriod")
-                        .HasColumnType("datetime2");
-
                     b.Property<Guid>("ZoneId")
                         .HasColumnType("uniqueidentifier");
 
@@ -372,7 +365,6 @@ namespace wm_be.Migrations
                         new
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222222"),
-                            BatchNumber = "Batch001",
                             InboundOrderId = new Guid("bbbb1111-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                             ProductInfoJson = "{\"SKU\":\"EL001\",\"Name\":\"iPhone 14 Pro\",\"Description\":\"\\u0110i\\u1EC7n tho\\u1EA1i Apple iPhone 14 Pro 128GB\",\"Unit\":\"C\\u00E1i\",\"Price\":15000,\"Barcode\":\"123456789\"}",
                             Quantity = 100,
@@ -382,7 +374,6 @@ namespace wm_be.Migrations
                         new
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222223"),
-                            BatchNumber = "Batch002",
                             InboundOrderId = new Guid("bbbb2222-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                             ProductInfoJson = "{\"SKU\":\"EL002\",\"Name\":\"Laptop Dell XPS 13\",\"Description\":\"Laptop Dell XPS 13 i7 16GB\",\"Unit\":\"C\\u00E1i\",\"Price\":25000,\"Barcode\":\"987654321\"}",
                             Quantity = 200,
@@ -392,7 +383,6 @@ namespace wm_be.Migrations
                         new
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222224"),
-                            BatchNumber = "Batch003",
                             InboundOrderId = new Guid("bbbb3333-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                             ProductInfoJson = "{\"SKU\":\"EL003\",\"Name\":\"Samsung Galaxy S23\",\"Description\":\"\\u0110i\\u1EC7n tho\\u1EA1i Samsung Galaxy S23 256GB\",\"Unit\":\"C\\u00E1i\",\"Price\":20000,\"Barcode\":\"123456780\"}",
                             Quantity = 150,
@@ -402,7 +392,6 @@ namespace wm_be.Migrations
                         new
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222225"),
-                            BatchNumber = "Batch004",
                             InboundOrderId = new Guid("bbbb4444-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                             ProductInfoJson = "{\"SKU\":\"EL004\",\"Name\":\"Tai nghe Sony WH-1000XM5\",\"Description\":\"Tai nghe kh\\u00F4ng d\\u00E2y Sony WH-1000XM5\",\"Unit\":\"C\\u00E1i\",\"Price\":10000,\"Barcode\":\"987654322\"}",
                             Quantity = 250,
@@ -412,7 +401,6 @@ namespace wm_be.Migrations
                         new
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222226"),
-                            BatchNumber = "Batch005",
                             InboundOrderId = new Guid("bbbb5555-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                             ProductInfoJson = "{\"SKU\":\"EL005\",\"Name\":\"Oppo Find X5 Pro\",\"Description\":\"\\u0110i\\u1EC7n tho\\u1EA1i Oppo Find X5 Pro 256GB\",\"Unit\":\"C\\u00E1i\",\"Price\":23000,\"Barcode\":\"123456781\"}",
                             Quantity = 300,
@@ -422,7 +410,6 @@ namespace wm_be.Migrations
                         new
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222227"),
-                            BatchNumber = "Batch006",
                             InboundOrderId = new Guid("bbbb6666-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                             ProductInfoJson = "{\"SKU\":\"EL006\",\"Name\":\"B\\u00E0n ph\\u00EDm Logitech MX Keys\",\"Description\":\"B\\u00E0n ph\\u00EDm kh\\u00F4ng d\\u00E2y Logitech MX Keys\",\"Unit\":\"C\\u00E1i\",\"Price\":5000,\"Barcode\":\"987654323\"}",
                             Quantity = 120,
@@ -432,7 +419,6 @@ namespace wm_be.Migrations
                         new
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222228"),
-                            BatchNumber = "Batch007",
                             InboundOrderId = new Guid("bbbb7777-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                             ProductInfoJson = "{\"SKU\":\"EL001\",\"Name\":\"iPhone 14 Pro\",\"Description\":\"\\u0110i\\u1EC7n tho\\u1EA1i Apple iPhone 14 Pro 128GB\",\"Unit\":\"C\\u00E1i\",\"Price\":15000,\"Barcode\":\"123456789\"}",
                             Quantity = 400,
@@ -442,7 +428,6 @@ namespace wm_be.Migrations
                         new
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222229"),
-                            BatchNumber = "Batch008",
                             InboundOrderId = new Guid("bbbb8888-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                             ProductInfoJson = "{\"SKU\":\"EL002\",\"Name\":\"Laptop Dell XPS 13\",\"Description\":\"Laptop Dell XPS 13 i7 16GB\",\"Unit\":\"C\\u00E1i\",\"Price\":25000,\"Barcode\":\"987654321\"}",
                             Quantity = 500,
@@ -452,7 +437,6 @@ namespace wm_be.Migrations
                         new
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222230"),
-                            BatchNumber = "Batch009",
                             InboundOrderId = new Guid("bbbb9999-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                             ProductInfoJson = "{\"SKU\":\"EL003\",\"Name\":\"Samsung Galaxy S23\",\"Description\":\"\\u0110i\\u1EC7n tho\\u1EA1i Samsung Galaxy S23 256GB\",\"Unit\":\"C\\u00E1i\",\"Price\":20000,\"Barcode\":\"123456780\"}",
                             Quantity = 550,
@@ -462,7 +446,6 @@ namespace wm_be.Migrations
                         new
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222231"),
-                            BatchNumber = "Batch010",
                             InboundOrderId = new Guid("bbbb0000-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                             ProductInfoJson = "{\"SKU\":\"EL004\",\"Name\":\"Tai nghe Sony WH-1000XM5\",\"Description\":\"Tai nghe kh\\u00F4ng d\\u00E2y Sony WH-1000XM5\",\"Unit\":\"C\\u00E1i\",\"Price\":10000,\"Barcode\":\"987654322\"}",
                             Quantity = 600,
@@ -642,10 +625,6 @@ namespace wm_be.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("BatchNumber")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<Guid>("OutboundOrderId")
                         .HasColumnType("uniqueidentifier");
 
@@ -673,7 +652,6 @@ namespace wm_be.Migrations
                         new
                         {
                             Id = new Guid("11111111-1111-1111-1111-111111111111"),
-                            BatchNumber = "Batch001",
                             OutboundOrderId = new Guid("99999999-9999-9999-9999-999999999999"),
                             ProductInfoJson = "{\"SKU\":\"EL001\",\"Name\":\"iPhone 14 Pro\",\"Description\":\"\\u0110i\\u1EC7n tho\\u1EA1i Apple iPhone 14 Pro 128GB\",\"Unit\":\"C\\u00E1i\",\"Price\":15000,\"Barcode\":\"123456789\"}",
                             Quantity = 50,
@@ -1132,7 +1110,6 @@ namespace wm_be.Migrations
                         .HasColumnType("bit");
 
                     b.Property<string>("Note")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("StartDate")

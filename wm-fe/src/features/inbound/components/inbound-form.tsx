@@ -24,10 +24,14 @@ import * as z from 'zod';
 import { type InboundOrderFormValues, inboundOrderFormSchema } from '@/lib/validations';
 import { toast } from 'sonner';
 import { useEffect, useState } from 'react';
-import { Supplier } from '@/models/models';
+import { Supplier, User, Zone } from '@/models/models';
 import { getSuppliers } from '@/services/supplier';
 import { buildODataQuery } from '@/lib/utils';
 import { Switch } from '@/components/ui/switch';
+import { getUsers } from '@/services/user';
+import { createInboundOrder } from '@/services/inboundOrder';
+import { useRouter } from 'next/navigation';
+import { getZones } from '@/services/zone';
 
 export default function InboundOrderForm({
   initialData,
@@ -41,13 +45,17 @@ export default function InboundOrderForm({
   const defaultValues = {
     supplierId: initialData?.supplierId || '',
     code: initialData?.code || '',
+    productSerialNumber: initialData?.productSerialNumber || '',
+    zoneId: initialData?.zoneId || '',
+    quantity: initialData?.quantity || '',
     status: initialData?.status ?? 0,
     totalAmount: initialData?.totalAmount ?? '',
     expectedDate: initialData?.expectedDate ? initialData.expectedDate.slice(0, 10) : '',
     receivedDate: initialData?.receivedDate ? initialData.receivedDate.slice(0, 10) : '',
     note: initialData?.note || '',
     createdById: initialData?.createdById || '',
-    approvedById: initialData?.approvedById || 'Chưa có',
+    approvedById: initialData?.approvedById || '',
+    file: undefined,
   };
 
   const form = useForm<z.infer<typeof inboundOrderFormSchema>>({
@@ -56,36 +64,34 @@ export default function InboundOrderForm({
   });
 
   const [suppliers, setSuppliers] = useState<Supplier[]>([]);
+  const [users, setUsers] = useState<User[]>([]);
+  const [zones, setZones] = useState<any[]>([]);
   const [showFileInput, setShowFileInput] = useState(false);
-
+  const router = useRouter();
+  // Lấy thông tin mẫu
   useEffect(() => {
     const fetchData = async () => {
-      // Lấy danh sách nhà cung cấp
       const queryString = buildODataQuery({
         page: '1',
         limit: '100',
         status: '',
         search: '',
       });
-      const data = await getSuppliers(queryString);
-      setSuppliers(data);
+      const dataSupplier = await getSuppliers(queryString);
+      const dataUser = await getUsers(queryString);
+      const allData = await getZones();
+      setSuppliers(dataSupplier);
+      setUsers(dataUser)
+      setZones(allData);
     };
     fetchData();
   }, []);
-  const watchedFile = form.watch('file');
 
   useEffect(() => {
-    if (watchedFile) {
-      console.log('Watched file:', watchedFile);
-      console.log('File name:', watchedFile.name);
-      console.log('File size:', watchedFile.size);
-    }
-  }, [watchedFile]);
+    form.reset(defaultValues);
+  }, [initialData, suppliers, users]);
 
-  function onSubmit(values: InboundOrderFormValues) {
-    console.log('Update: ', values);
-  }
-
+  // Remove đơn hàng
   const handleDelete = async () => {
     try {
       toast.success('Xóa đơn nhập hàng thành công');
@@ -95,6 +101,49 @@ export default function InboundOrderForm({
     }
   };
 
+  async function onSubmit(values: InboundOrderFormValues) {
+    try {
+      if (id === "new") {
+        await createInboundOrder({
+          code: values.code,
+          supplierId: values.supplierId,
+          totalAmount: Number(values.totalAmount),
+          expectedDate: Math.floor(new Date(values.expectedDate).getTime() / 1000),
+          receivedDate: Math.floor(new Date(values.receivedDate).getTime() / 1000),
+          note: values.note || '',
+          status: Number(values.status),
+          createdById: values.createdById,
+          approvedById: values.approvedById,
+          zoneId: values.zoneId,
+          productSerialNumber: values.productSerialNumber,
+          quantity: Number(values.quantity)
+        });
+
+        toast.success('Thêm mới đơn hàng thành công');
+        router.push('/dashboard/inbound-order');
+      } else {
+        toast.success('Cập nhật đơn hàng thành công');
+        window.location.reload();
+      }
+    } catch (error: any) {
+      const message = typeof error === 'string'
+        ? error
+        : error?.message || 'Có lỗi xảy ra';
+      toast.error(message || 'Thêm mới sản phẩm thất bại');
+    }
+
+  }
+
+  // Test
+  const watchedFile = form.watch('file');
+
+  useEffect(() => {
+    if (watchedFile) {
+      console.log('Watched file:', watchedFile);
+      console.log('File name:', watchedFile.name);
+      console.log('File size:', watchedFile.size);
+    }
+  }, [watchedFile]);
   return (
     <Card className='mx-auto w-full'>
       <CardHeader>
@@ -232,7 +281,18 @@ export default function InboundOrderForm({
                   <FormItem>
                     <FormLabel>Người tạo đơn</FormLabel>
                     <FormControl>
-                      <Input placeholder='Nhập người tạo đơn' {...field} disabled/>
+                      <Select value={field.value} onValueChange={field.onChange}>
+                        <SelectTrigger className='w-full'>
+                          <SelectValue placeholder='Chọn người tạo đơn' />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {users.map((user) => (
+                            <SelectItem key={user.id} value={user.id}>
+                              {user.fullName}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -245,22 +305,33 @@ export default function InboundOrderForm({
                   <FormItem>
                     <FormLabel>Người xác nhận</FormLabel>
                     <FormControl>
-                      <Input placeholder='Nhập ghi chú' {...field} disabled/>
+                      <Select value={field.value} onValueChange={field.onChange}>
+                        <SelectTrigger className='w-full'>
+                          <SelectValue placeholder='Chọn người xác nhận' />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {users.map((user) => (
+                            <SelectItem key={user.id} value={user.id}>
+                              {user.fullName}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
-              {!showFileInput && id == null && (
+              {!showFileInput && id === "new" && (
                 <>
                   <FormField
                     control={form.control}
-                    name='productId'
+                    name='productSerialNumber'
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Sản phẩm</FormLabel>
+                        <FormLabel>Mã sản phẩm</FormLabel>
                         <FormControl>
-                          <Input placeholder='Nhập seri sản phẩm' {...field} />
+                          <Input placeholder='Nhập mã sản phẩm' {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -273,7 +344,18 @@ export default function InboundOrderForm({
                       <FormItem>
                         <FormLabel>Khu vực</FormLabel>
                         <FormControl>
-                          <Input placeholder='Nhập mã khu vực' {...field} />
+                          <Select value={field.value} onValueChange={field.onChange}>
+                            <SelectTrigger className='w-full'>
+                              <SelectValue placeholder='Chọn khu vực' />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {zones.map((zone) => (
+                                <SelectItem key={zone.id} value={zone.id}>
+                                  {zone.name}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -287,45 +369,6 @@ export default function InboundOrderForm({
                         <FormLabel>Số lượng</FormLabel>
                         <FormControl>
                           <Input placeholder='Nhập số lượng' {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name='unitPrize'
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Đơn giá</FormLabel>
-                        <FormControl>
-                          <Input placeholder='Nhập đơn giá' {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name='batchNumber'
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Số lô</FormLabel>
-                        <FormControl>
-                          <Input placeholder='Nhập số lô' {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name='warrantyPeriod'
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Ghi chú</FormLabel>
-                        <FormControl>
-                          <Input placeholder='Nhập hạn bảo hành' {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -357,7 +400,7 @@ export default function InboundOrderForm({
             </div>
             <div className='flex justify-start gap-2'>
               <Button type='submit'>Lưu phiếu nhập</Button>
-              {id && (
+              {id !== "new" && (
                 <Button type='button' onClick={handleDelete}>Xóa</Button>
               )}
             </div>

@@ -24,3 +24,8 @@ export function formatDate2(value: string | undefined | null) {
     `${(date.getMonth() + 1).toString().padStart(2, '0')}/` +
     `${date.getFullYear()}`;
 }
+
+export function formatNumber(value: number | undefined | null): string {
+  if (value === undefined || value === null) return '0';
+  return new Intl.NumberFormat('vi-VN').format(value);
+}

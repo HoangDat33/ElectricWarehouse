@@ -23,7 +23,6 @@ namespace wm_be.Repositories.Implementations
                 ZoneId = dto.ZoneId,
                 Quantity = dto.Quantity,
                 UnitPrice = dto.UnitPrice,
-                BatchNumber = dto.BatchNumber,
             };
 
             await _context.OutboundOrderItems.AddAsync(inboundItem);
@@ -68,8 +67,6 @@ namespace wm_be.Repositories.Implementations
 
             outboundOrderItem.Quantity = dto.Quantity;
             outboundOrderItem.UnitPrice = dto.UnitPrice;
-            outboundOrderItem.BatchNumber = dto.BatchNumber;
-
             await _context.SaveChangesAsync();
 
             return true;

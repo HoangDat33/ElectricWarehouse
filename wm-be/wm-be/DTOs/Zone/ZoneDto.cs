@@ -13,4 +13,6 @@ public class ZoneDto
 	public double Capacity { get; set; }
 	public double OccupiedCapacity { get; set; }
 	public RecordStatus Status { get; set; }
+	public DateTime CreatedAt { get; set; }
+	public DateTime UpdatedAt { get; set; }
 }

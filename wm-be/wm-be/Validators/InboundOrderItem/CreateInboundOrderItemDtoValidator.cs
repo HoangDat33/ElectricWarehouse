@@ -16,11 +16,9 @@ namespace wm_be.Validators.InboundOrderItem
                 .WithMessage("ID đơn nhập kho không hợp lệ");
 
             // Validate ProductId
-            RuleFor(x => x.ProductId)
+            RuleFor(x => x.ProductSerialNumber)
                 .NotEmpty()
-                .WithMessage("ID sản phẩm không được để trống")
-                .NotEqual(Guid.Empty)
-                .WithMessage("ID sản phẩm không hợp lệ");
+                .WithMessage("Seri sản phẩm không được để trống");
 
             // Validate ZoneId
             RuleFor(x => x.ZoneId)
@@ -35,28 +33,6 @@ namespace wm_be.Validators.InboundOrderItem
                 .WithMessage("Số lượng sản phẩm phải lớn hơn 0")
                 .LessThanOrEqualTo(1000000)
                 .WithMessage("Số lượng sản phẩm không được vượt quá 1,000,000");
-
-            // Validate UnitPrice
-            RuleFor(x => x.UnitPrice)
-                .GreaterThan(0)
-                .WithMessage("Giá đơn vị sản phẩm phải lớn hơn 0")
-                .LessThanOrEqualTo(999999999.99m)
-                .WithMessage("Giá đơn vị sản phẩm không được vượt quá 999,999,999.99");
-
-            // Validate BatchNumber (optional)
-            RuleFor(x => x.BatchNumber)
-                .MaximumLength(100)
-                .WithMessage("Số lô không được vượt quá 100 ký tự");
-
-            // Validate ExpiryDate
-            RuleFor(x => x.WarrantyPeriod)
-                .Must(BeValidTimestampOrZero)
-                .WithMessage("Ngày hết hạn phải là timestamp hợp lệ hoặc 0 (nếu không có hạn)");
-
-            // Business rule: Nếu có ExpiryDate thì phải là ngày trong tương lai
-            RuleFor(x => x)
-                .Must(x => x.WarrantyPeriod == 0 || BeInFuture(x.WarrantyPeriod))
-                .WithMessage("Ngày hết hạn phải là ngày trong tương lai nếu được nhập");
         }
 
         private bool BeValidTimestamp(long timestamp)

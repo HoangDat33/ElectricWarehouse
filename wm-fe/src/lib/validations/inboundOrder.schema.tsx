@@ -4,9 +4,15 @@ export const inboundOrderFormSchema = z.object({
   supplierId: z.string().min(1, { message: 'Vui lòng chọn nhà cung cấp' }),
   code: z.string().min(1, { message: 'Vui lòng nhập mã phiếu nhập' }),
   status: z.number().optional(),
-  totalAmount: z.string().optional(),
-  expectedDate: z.string().optional(),
-  receivedDate: z.string().optional(),
+  totalAmount: z.string().min(1, {
+    message: 'Vui lòng điền tổng số tiền.',
+}),
+  expectedDate: z.string().min(1, {
+    message: 'Vui lòng chọn ngày bắt đầu.',
+  }),
+  receivedDate: z.string().min(1, {
+    message: 'Vui lòng chọn ngày bắt đầu.',
+  }),
   note: z.string().optional(),
   createdById: z.string().optional(),
   approvedById: z.string().optional(),
@@ -16,12 +22,9 @@ export const inboundOrderFormSchema = z.object({
       message: 'Vui lòng chọn file hợp lệ',
     })
     .optional(),
-  productId: z.string().optional(),
-  zoneId: z.string().optional(),
-  quantity: z.string().optional(),
-  unitPrize: z.string().optional(),
-  batchNumber: z.string().optional(),
-  warrantyPeriod: z.string().optional(),
+  productSerialNumber: z.string().min(1, { message: 'Vui lòng điền seri sản phẩm' }),
+  zoneId: z.string().min(1, { message: 'Vui lòng chọn khu vực' }),
+  quantity: z.string().min(1, { message: 'Vui lòng điến số lượng' }),
 });
 
 export type InboundOrderFormValues = z.infer<typeof inboundOrderFormSchema>;

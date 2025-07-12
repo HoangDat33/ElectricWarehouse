@@ -90,8 +90,6 @@ namespace wm_be.Databases
                     ZoneId = Guid.Parse("77777777-7777-7777-7777-777777777777"),
                     Quantity = 100,
                     UnitPrice = 12345.67m,
-                    BatchNumber = "Batch001",
-                    WarrantyPeriod = null,
                 },
                 new InboundOrderItem
                 {
@@ -101,8 +99,6 @@ namespace wm_be.Databases
                     ZoneId = Guid.Parse("77777777-7777-7777-7777-777777777778"),
                     Quantity = 200,
                     UnitPrice = 12345.67m,
-                    BatchNumber = "Batch002",
-                    WarrantyPeriod = null
                 },
                 new InboundOrderItem
                 {
@@ -112,8 +108,6 @@ namespace wm_be.Databases
                     ZoneId = Guid.Parse("77777777-7777-7777-7777-777777777779"),
                     Quantity = 150,
                     UnitPrice = 12345.67m,
-                    BatchNumber = "Batch003",
-                    WarrantyPeriod = null
                 },
                 new InboundOrderItem
                 {
@@ -123,8 +117,6 @@ namespace wm_be.Databases
                     ZoneId = Guid.Parse("77777777-7777-7777-7777-777777777780"),
                     Quantity = 250,
                     UnitPrice = 12345.67m,
-                    BatchNumber = "Batch004",
-                    WarrantyPeriod = null
                 },
                 new InboundOrderItem
                 {
@@ -134,8 +126,6 @@ namespace wm_be.Databases
                     ZoneId = Guid.Parse("77777777-7777-7777-7777-777777777781"),
                     Quantity = 300,
                     UnitPrice = 12345.67m,
-                    BatchNumber = "Batch005",
-                    WarrantyPeriod = null
                 },
                 new InboundOrderItem
                 {
@@ -145,8 +135,6 @@ namespace wm_be.Databases
                     ZoneId = Guid.Parse("77777777-7777-7777-7777-777777777782"),
                     Quantity = 120,
                     UnitPrice = 12345.67m,
-                    BatchNumber = "Batch006",
-                    WarrantyPeriod = null
                 },
                 new InboundOrderItem
                 {
@@ -156,8 +144,6 @@ namespace wm_be.Databases
                     ZoneId = Guid.Parse("77777777-7777-7777-7777-777777777783"),
                     Quantity = 400,
                     UnitPrice = 12345.67m,
-                    BatchNumber = "Batch007",
-                    WarrantyPeriod = null
                 },
                 new InboundOrderItem
                 {
@@ -167,8 +153,6 @@ namespace wm_be.Databases
                     ZoneId = Guid.Parse("77777777-7777-7777-7777-777777777784"),
                     Quantity = 500,
                     UnitPrice = 12345.67m,
-                    BatchNumber = "Batch008",
-                    WarrantyPeriod = null
                 },
                 new InboundOrderItem
                 {
@@ -178,8 +162,6 @@ namespace wm_be.Databases
                     ZoneId = Guid.Parse("77777777-7777-7777-7777-777777777785"),
                     Quantity = 550,
                     UnitPrice = 12345.67m,
-                    BatchNumber = "Batch009",
-                    WarrantyPeriod = null
                 },
                 new InboundOrderItem
                 {
@@ -189,8 +171,6 @@ namespace wm_be.Databases
                     ZoneId = Guid.Parse("77777777-7777-7777-7777-777777777786"),
                     Quantity = 600,
                     UnitPrice = 12345.67m,
-                    BatchNumber = "Batch010",
-                    WarrantyPeriod = null
                 }
             );
 
@@ -210,7 +190,6 @@ namespace wm_be.Databases
                     ZoneId = Guid.Parse("77777777-7777-7777-7777-777777777777"),
                     Quantity = 50,
                     UnitPrice = 700,
-                    BatchNumber = "Batch001"
                 }
             );
 

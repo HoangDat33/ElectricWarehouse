@@ -65,11 +65,26 @@ const handleError = (error: any) => {
         throw new Error('Hết thời gian yêu cầu: máy chủ không phản hồi kịp thời!');
     }
     if (error.response) {
-        throw error.response.data.message;
+        console.error('Backend error response:', {
+            status: error.response.status,
+            statusText: error.response.statusText,
+            data: error.response.data,
+            url: error.config?.url,
+            method: error.config?.method
+        });
+        
+        // Lấy message từ response
+        const errorMessage = error.response.data?.message || 
+                           error.response.data?.error || 
+                           error.response.statusText || 
+                           `HTTP ${error.response.status}`;
+        throw new Error(errorMessage);
     } else if (error.request) {
-        throw new Error(' Không có phản hồi từ máy chủ!');
+        console.error('No response from server:', error.request);
+        throw new Error('Không có phản hồi từ máy chủ!');
     } else {
-        throw new Error(' Lỗi thiết lập yêu cầu!');
+        console.error('Request setup error:', error.message);
+        throw new Error('Lỗi thiết lập yêu cầu!');
     }
 };
 

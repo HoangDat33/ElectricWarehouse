@@ -5,7 +5,6 @@ namespace wm_be.DTOs.InboundOrder
 {
     public class CreateInboundOrderDto
     {
-
         public string Code { get; set; } 
         public Guid SupplierId { get; set; }
         public double TotalAmount { get; set; } // Tổng giá trị đơn hàng
@@ -15,6 +14,9 @@ namespace wm_be.DTOs.InboundOrder
         public TransferStatus Status { get; set; } // Trạng thái của phiếu nhập (ví dụ: Pending, Received)
         public Guid CreatedById { get; set; }
         public Guid? ApprovedById { get; set; } // ID người duyệt đơn, nullable nếu chưa duyệt
+        public string ProductSerialNumber { get; set; }
+        public Guid ZoneId { get; set; }
+        public int Quantity { get; set; }
     }
 
     public class CreateInboundOrderWithFileDto

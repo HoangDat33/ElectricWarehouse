@@ -16,16 +16,15 @@ namespace wm_be.Repositories.Implementations
 
         public async Task<InboundOrderItem> CreateAsync(CreateInboundOrderItemDto dto)
         {
-            var product = _context.Products.FindAsync(dto.ProductId);
+            var product = await _context.Products
+                .FirstOrDefaultAsync(p => p.SerialNumber == dto.ProductSerialNumber);
             var inboundItem = new InboundOrderItem
             {
                 InboundOrderId = dto.InboundOrderId,
                 ProductInfoJson = JsonSerializer.Serialize(product),
                 ZoneId = dto.ZoneId,
                 Quantity = dto.Quantity,
-                UnitPrice = dto.UnitPrice,
-                BatchNumber = dto.BatchNumber,
-                WarrantyPeriod = DateTimeOffset.FromUnixTimeSeconds(dto.WarrantyPeriod).DateTime,
+                UnitPrice = product.Price,
             };
 
             await _context.InboundOrderItems.AddAsync(inboundItem);
@@ -70,9 +69,6 @@ namespace wm_be.Repositories.Implementations
 
             inboundOrderItem.Quantity = dto.Quantity;
             inboundOrderItem.UnitPrice = dto.UnitPrice;
-            inboundOrderItem.BatchNumber = dto.BatchNumber;
-            inboundOrderItem.WarrantyPeriod = DateTimeOffset.FromUnixTimeSeconds(dto.ExpiryDate).DateTime;
-
             await _context.SaveChangesAsync();
 
             return true;
