@@ -18,17 +18,25 @@ namespace wm_be.Services.Implementations
             _repo = repo;
             _mapper = mapper;
         }
-
         public async Task<InboundOrderItem> CreateAsync(CreateInboundOrderItemDto dto)
         {
             return await _repo.CreateAsync(dto);
+        }
+
+        public async Task<bool> CreateFileAsync(List<CreateInboundOrderItemFromFileDto> dto, Guid inboundOrderId)
+        {
+            return await _repo.CreateFileAsync(dto, inboundOrderId);
+        }
+
+        public Task<InboundOrderItem> CreateFileAsync(CreateInboundOrderItemDto dto)
+        {
+            throw new NotImplementedException();
         }
 
         public async Task<bool> DeleteAsync(Guid id)
         {
             return await _repo.DeleteAsync(id);
         }
-
         public async Task<List<InboundOrderItemDto>> GetAllAsync()
         {
             var items = await _repo.GetAllAsync().ToListAsync();
@@ -48,7 +56,6 @@ namespace wm_be.Services.Implementations
             }
             return _mapper.Map<List<InboundOrderItemDto>>(items);
         }
-
         public async Task<InboundOrderItemDto> GetByIdAsync(Guid id)
         {
             var item = await _repo.GetByIdAsync(id);
@@ -66,9 +73,6 @@ namespace wm_be.Services.Implementations
             }
             return _mapper.Map<InboundOrderItemDto>(item);
         }
-
-
-
         public async Task<bool> UpdateAsync(UpdateInboundOrderItemDto dto)
         {
             return await _repo.UpdateAsync(dto);

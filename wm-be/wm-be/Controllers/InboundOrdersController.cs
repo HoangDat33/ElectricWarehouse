@@ -140,6 +140,64 @@ namespace wm_be.Controllers
             return ApiResponse<InboundOrderDto>.ApiOk(inboundOrderDto, "Thêm mới đơn nhập hàng thành công");
         }
 
+
+        [HttpPost("create-from-file")]
+        //      [Authorize(Policy = "Staff,Manager")]
+        public async Task<IActionResult> PostInboundOrderFromFile([FromBody] CreateInboundOrderWithFileDto dto)
+        {
+            var validator = new CreateInboundOrderDtoValidator();
+            var validationResult = await validator.ValidateAsync(dto);
+
+            if (!validationResult.IsValid)
+            {
+                return ApiResponse<string>.ApiFail(
+                    message: "Dữ liệu đơn hàng không hợp lệ",
+                    errorCode: ErrorCode.ValidationError,
+                    statusCode: StatusCodes.Status400BadRequest
+                );
+            }
+
+            var inboundOrder = await _service.CreateAsync(dto);
+            if (inboundOrder == null)
+            {
+                return ApiResponse<string>.ApiFail(
+                    message: "Thêm mới đơn nhập hàng thất bại",
+                    errorCode: ErrorCode.ServerError,
+                    statusCode: StatusCodes.Status500InternalServerError
+                );
+            }
+
+            var validatorItem = new CreateInboundOrderItemDtoValidator();
+            var createItemDto = new CreateInboundOrderItemDto
+            {
+                InboundOrderId = inboundOrder.Id,
+                ProductSerialNumber = dto.ProductSerialNumber,
+                ZoneId = dto.ZoneId,
+                Quantity = dto.Quantity,
+            };
+
+            var validationItemResult = await validatorItem.ValidateAsync(createItemDto);
+            if (!validationItemResult.IsValid)
+            {
+                return ApiResponse<string>.ApiFail(
+                    message: "Dữ liệu thành phần đơn hàng không hợp lệ",
+                    errorCode: ErrorCode.ValidationError,
+                    statusCode: StatusCodes.Status400BadRequest
+                );
+            }
+            var inboundOrderItem = await _serviceItem.CreateAsync(createItemDto);
+            if (inboundOrderItem == null)
+            {
+                return ApiResponse<string>.ApiFail(
+                    message: "Thêm mới đơn nhập hàng thất bại",
+                    errorCode: ErrorCode.ServerError,
+                    statusCode: StatusCodes.Status500InternalServerError
+                );
+            }
+
+            var inboundOrderDto = _mapper.Map<InboundOrderDto>(inboundOrder);
+            return ApiResponse<InboundOrderDto>.ApiOk(inboundOrderDto, "Thêm mới đơn nhập hàng thành công");
+        }
         [HttpDelete("delete/{id}")]
        // [Authorize(Policy = "Staff,Manager")]
         public async Task<IActionResult> DeleteInboundOrder(Guid id)
