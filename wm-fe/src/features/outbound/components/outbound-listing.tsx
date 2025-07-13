@@ -15,7 +15,7 @@ export default function OutboundOrderListingPage() {
   const [page] = useQueryState('page', { defaultValue: '1' });
   const [limit] = useQueryState('perPage', { defaultValue: '10' });
   const [status] = useQueryState('status');
-
+  const [totalAmount] = useQueryState('totalAmount');
   useEffect(() => {
     const fetchUsers = async () => {
       try {
@@ -24,6 +24,7 @@ export default function OutboundOrderListingPage() {
           limit: limit ?? undefined,
           status: status ?? undefined,
           search: search ?? undefined,
+          totalAmount: totalAmount ?? undefined,
         });
         const data = await getOutboundOrders(queryString);
         setData(data);
@@ -32,7 +33,7 @@ export default function OutboundOrderListingPage() {
       }
     };
     fetchUsers();
-  }, [search, page, limit, status]);
+  }, [search, page, limit, status, totalAmount]);
 
   return (
     <OutboundTable

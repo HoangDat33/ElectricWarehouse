@@ -11,7 +11,8 @@ export const searchParams = {
   name: parseAsString,
   gender: parseAsString,
   category: parseAsString,
-  status: parseAsInteger.withDefault(1)
+  status: parseAsInteger.withDefault(1),
+  totalAmount: parseAsInteger.withDefault(1)
   // advanced filter
   // filters: getFiltersStateParser().withDefault([]),
   // joinOperator: parseAsStringEnum(['and', 'or']).withDefault('and')
