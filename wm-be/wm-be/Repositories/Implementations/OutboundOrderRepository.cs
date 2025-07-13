@@ -11,7 +11,6 @@ namespace wm_be.Repositories.Implementations
         public OutboundOrderRepository(WarehouseManagementDbContext context, IMapper mapper) : base(context, mapper)
         {
         }
-
         public async Task<OutboundOrder> CreateAsync(CreateOutboundOrderDto dto)
         {
             var outboundOrder = new OutboundOrder
@@ -32,7 +31,6 @@ namespace wm_be.Repositories.Implementations
 
             return outboundOrder;
         }
-
         public async Task<bool> DeleteAsync(Guid id)
         {
             var outboundOrder = await _context.OutboundOrders.FindAsync(id);
@@ -46,36 +44,35 @@ namespace wm_be.Repositories.Implementations
 
             return true;
         }
-
         public async Task<IQueryable<OutboundOrder>> GetAllAsync()
         {
             return await Task.FromResult(_context.OutboundOrders.Include(o => o.Customer));
         }
-
         public async Task<OutboundOrder> GetByIdAsync(Guid id)
         {
             return await _context.OutboundOrders
                 .Include(o => o.Customer)
                 .FirstOrDefaultAsync(i => i.Id == id);
         }
-
         public async Task<bool> UpdateAsync(UpdateOutboundOrderDto dto)
         {
-            var inboundOrder = await _context.OutboundOrders.FindAsync(dto.Id);
+            var ouboundOrder = await _context.OutboundOrders.FindAsync(dto.Id);
 
-            if (inboundOrder == null)
+            if (ouboundOrder == null)
             {
                 return false;
             }
 
-            inboundOrder.Code = dto.Code;
-            inboundOrder.CustomerId = dto.CustomerId;
-            inboundOrder.Status = dto.Status;
-            inboundOrder.TotalAmount = dto.TotalAmount;
-            inboundOrder.ShippingAddress = dto.ShippingAddress;
-            inboundOrder.ShippedDate = DateTimeOffset.FromUnixTimeSeconds(dto.ShippedDate).DateTime;
-            inboundOrder.Note = dto.Note;
-            inboundOrder.UpdatedAt = DateTime.Now;
+            ouboundOrder.Code = dto.Code;
+            ouboundOrder.CustomerId = dto.CustomerId;
+            ouboundOrder.Status = dto.Status;
+            ouboundOrder.TotalAmount = dto.TotalAmount;
+            ouboundOrder.ShippingAddress = dto.ShippingAddress;
+            ouboundOrder.ShippedDate = DateTimeOffset.FromUnixTimeSeconds(dto.ShippedDate).DateTime;
+            ouboundOrder.Note = dto.Note;
+            ouboundOrder.UpdatedAt = DateTime.Now;
+            ouboundOrder.ApprovedById = dto.ApprovedById;
+            ouboundOrder.CreatedById = dto.CreatedById;
 
             await _context.SaveChangesAsync();
 

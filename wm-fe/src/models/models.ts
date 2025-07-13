@@ -56,6 +56,7 @@ export interface Category {
   
 export interface Product {
   id: string;
+    serialNumber: string;
     sku: string;
     name: string;
     description: string;
@@ -67,8 +68,9 @@ export interface Product {
     };
     unit: string;
     barcode: string;
+    status: number;
     batchTracking: boolean;
-    expiryDate: string | null;
+    WarrantyPeriod: string | null;
     createdAt: string;
     updatedAt: string;
     deletedAt: string | null;
@@ -89,8 +91,6 @@ export type InboundOrderItem = {
   zoneId: string;
   quantity: number;
   unitPrice: number;
-  batchNumber: string;
-  expiryDate: string | null;
 };
 
   
@@ -138,7 +138,6 @@ export type InboundOrderItem = {
     zoneId: string;
     quantity: number;
     unitPrice: number;
-    batchNumber: string;
   };
   
   export type Customer = {
