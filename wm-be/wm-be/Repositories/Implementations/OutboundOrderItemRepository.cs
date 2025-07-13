@@ -12,17 +12,17 @@ namespace wm_be.Repositories.Implementations
         public OutboundOrderItemRepository(WarehouseManagementDbContext context, IMapper mapper) : base(context, mapper)
         {
         }
-
         public async Task<OutboundOrderItem> CreateAsync(CreateOutboundOrderItemDto dto)
         {
-            var product = _context.Products.FindAsync(dto.ProductId);
+            var product = await _context.Products
+               .FirstOrDefaultAsync(p => p.SerialNumber == dto.ProductSerialNumber);
             var inboundItem = new OutboundOrderItem
             {
                 OutboundOrderId = dto.OutboundOrderId,
                 ProductInfoJson = JsonSerializer.Serialize(product),
                 ZoneId = dto.ZoneId,
                 Quantity = dto.Quantity,
-                UnitPrice = dto.UnitPrice,
+                UnitPrice = product.Price,
             };
 
             await _context.OutboundOrderItems.AddAsync(inboundItem);
@@ -30,7 +30,44 @@ namespace wm_be.Repositories.Implementations
 
             return inboundItem;
         }
+        public async Task<bool> CreateFileAsync(List<CreateOutboundOrderItemFromFileDto> dtoList, Guid outboundOrderId)
+        {
+            if (dtoList == null || !dtoList.Any())
+                return false;
 
+            var serialNumbers = dtoList.Select(d => d.ProductSerialNumber).Distinct().ToList();
+            var products = await _context.Products
+                .Where(p => serialNumbers.Contains(p.SerialNumber))
+                .ToDictionaryAsync(p => p.SerialNumber);
+
+            var outboundItems = new List<OutboundOrderItem>();
+
+            foreach (var dto in dtoList)
+            {
+                if (!products.TryGetValue(dto.ProductSerialNumber, out var product))
+                    continue;
+
+                var outboundItem = new OutboundOrderItem
+                {
+                    Id = Guid.NewGuid(),
+                    OutboundOrderId = outboundOrderId,
+                    ProductInfoJson = JsonSerializer.Serialize(product),
+                    ZoneId = dto.ZoneId,
+                    Quantity = dto.Quantity,
+                    UnitPrice = product.Price
+                };
+
+                outboundItems.Add(outboundItem);
+            }
+
+            if (outboundItems.Count == 0)
+                return false;
+
+            await _context.OutboundOrderItems.AddRangeAsync(outboundItems);
+            await _context.SaveChangesAsync();
+
+            return true;
+        }
         public async Task<bool> DeleteAsync(Guid id)
         {
             var inboundItem = await _context.OutboundOrderItems.FindAsync(id);
@@ -45,17 +82,14 @@ namespace wm_be.Repositories.Implementations
 
             return true;
         }
-
         public async Task<List<OutboundOrderItem>> GetAllAsync()
         {
             return await _context.OutboundOrderItems.Include(i => i.OutboundOrder).ToListAsync();
         }
-
         public async Task<OutboundOrderItem> GetByIdAsync(Guid id)
         {
             return await _context.OutboundOrderItems.Include(i => i.OutboundOrder).FirstOrDefaultAsync(i => i.Id == id);
         }
-
         public async Task<bool> UpdateAsync(UpdateOutboundOrderItemDto dto)
         {
             var outboundOrderItem = await _context.OutboundOrderItems.FindAsync(dto.Id);

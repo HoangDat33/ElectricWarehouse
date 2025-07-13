@@ -53,7 +53,7 @@ namespace wm_be.Controllers
         }
 
         [HttpPut("update")]
-        [Authorize(Policy = "Staff,Manager")]
+      //  [Authorize(Policy = "Staff,Manager")]
         public async Task<IActionResult> PutOutboundOrderItem([FromBody] UpdateOutboundOrderItemDto dto)
         {
             var validator = new UpdateOutboundOrderItemDtoValidator();
@@ -81,7 +81,7 @@ namespace wm_be.Controllers
         }
 
         [HttpPost("create")]
-        [Authorize(Policy = "Staff,Manager")]
+      //  [Authorize(Policy = "Staff,Manager")]
         public async Task<IActionResult> PostInboundOrderItem([FromBody] CreateOutboundOrderItemDto dto)
         {
             var validator = new CreateOutboundOrderItemDtoValidator();
@@ -108,8 +108,42 @@ namespace wm_be.Controllers
             return ApiResponse<InboundOrder>.ApiOk(inboundOrder, "Thêm mới item đơn xuất hàng thành công");
         }
 
+        [HttpPost("create-from-file")]
+        [Consumes("multipart/form-data")]
+        //  [Authorize(Policy = "Staff,Manager")]
+        public async Task<IActionResult> PostOutboundOrderItemWithFile([FromForm] CreateOutboundOrderItemWithFileDto dto)
+        {
+            var validator = new CreateOutboundOrderItemFromFileDtoValidator();
+            var validationResult = await validator.ValidateAsync(dto);
+            if (!validationResult.IsValid)
+            {
+                return ApiResponse<string>.ApiFail(
+                    message: "Dữ liệu không hợp lệ",
+                    errorCode: ErrorCode.ValidationError,
+                    statusCode: StatusCodes.Status400BadRequest
+                );
+            }
+
+            var createFileItemDto = new CreateOutboundOrderWithFileDto
+            {
+                FileItem = dto.FileItem
+            };
+
+            var inboundOrder = await _service.CreateFileAsync(createFileItemDto, dto.OutboundOrderId);
+            if (!inboundOrder)
+            {
+                return ApiResponse<string>.ApiFail(
+                    message: "Thêm mới item đơn xuất hàng thất bại",
+                    errorCode: ErrorCode.ServerError,
+                    statusCode: StatusCodes.Status500InternalServerError
+                );
+            }
+
+            return ApiResponse<bool>.ApiOk(inboundOrder, "Thêm mới item đơn xuất hàng thành công");
+        }
+
         [HttpDelete("delete/{id}")]
-        [Authorize(Policy = "Staff,Manager")]
+      //  [Authorize(Policy = "Staff,Manager")]
         public async Task<IActionResult> DeleteOutboundOrderItem(Guid id)
         {
             var result = await _service.DeleteAsync(id);

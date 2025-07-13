@@ -1,5 +1,6 @@
 ﻿using wm_be.Databases.Models;
 using wm_be.DTOs.InboundOrder;
+using wm_be.DTOs.OutboundOrder;
 
 namespace wm_be.Repositories.Interfaces
 {

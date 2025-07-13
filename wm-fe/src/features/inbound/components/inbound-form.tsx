@@ -161,17 +161,6 @@ export default function InboundOrderForm({
       toast.error(message || 'Thêm mới sản phẩm thất bại');
     }
   }
-
-  // Test
-  const watchedFile = form.watch('file');
-
-  useEffect(() => {
-    if (watchedFile) {
-      console.log('Watched file:', watchedFile);
-      console.log('File name:', watchedFile.name);
-      console.log('File size:', watchedFile.size);
-    }
-  }, [watchedFile]);
   return (
     <Card className='mx-auto w-full'>
       <CardHeader>

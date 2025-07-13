@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using AutoMapper;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -14,7 +15,9 @@ using wm_be.DTOs.OutboundOrder;
 using wm_be.Helpers;
 using wm_be.Services.Interfaces;
 using wm_be.Validators.InboundOrder;
+using wm_be.Validators.InboundOrderItem;
 using wm_be.Validators.OutboundOrder;
+using wm_be.Validators.OutboundOrderItem;
 
 namespace wm_be.Controllers
 {
@@ -23,10 +26,15 @@ namespace wm_be.Controllers
     public class OutboundOrdersController : ControllerBase
     {
         private readonly IOutboundOrderService _service;
-
-        public OutboundOrdersController(IOutboundOrderService service)
+        private readonly IOutboundOrderItemService _serviceItem;
+        private readonly IMapper _mapper;
+        private readonly ILogger<OutboundOrdersController> _logger;
+        public OutboundOrdersController(IOutboundOrderService service, IOutboundOrderItemService serviceItem, IMapper mapper, ILogger<OutboundOrdersController> logger)
         {
             _service = service;
+            _serviceItem = serviceItem;
+            _mapper = mapper;
+            _logger = logger;
         }
 
         [HttpGet]
@@ -53,8 +61,8 @@ namespace wm_be.Controllers
         }
 
         [HttpPut("update")]
-        [Authorize(Policy = "Staff,Manager")]
-        public async Task<IActionResult> PutInboundOrder([FromBody] UpdateOutboundOrderDto dto)
+       // [Authorize(Policy = "Staff,Manager")]
+        public async Task<IActionResult> PutOutboundOrder([FromBody] UpdateOutboundOrderDto dto)
         {
             var validator = new UpdateOutboundOrderDtoValidator();
             var validationResult = await validator.ValidateAsync(dto);
@@ -81,8 +89,8 @@ namespace wm_be.Controllers
         }
 
         [HttpPost("create")]
-        [Authorize(Policy = "Staff,Manager")]
-        public async Task<IActionResult> PostInboundOrder([FromBody] CreateOutboundOrderDto dto)
+       // [Authorize(Policy = "Staff,Manager")]
+        public async Task<IActionResult> PostOutboundOrder([FromBody] CreateOutboundOrderDto dto)
         {
             var validator = new CreateOutboundOrderDtoValidator();
             var validationResult = await validator.ValidateAsync(dto);
@@ -105,11 +113,98 @@ namespace wm_be.Controllers
                 );
             }
 
-            return ApiResponse<InboundOrder>.ApiOk(inboundOrder, "Thêm mới đơn xuất hàng thành công");
+            // Item
+            var validatorItem = new CreateOutboundOrderItemDtoValidator();
+            var createItemDto = new CreateOutboundOrderItemDto
+            {
+                OutboundOrderId = inboundOrder.Id,
+                ProductSerialNumber = dto.ProductSerialNumber,
+                ZoneId = dto.ZoneId,
+                Quantity = dto.Quantity,
+            };
+
+            var validationItemResult = await validatorItem.ValidateAsync(createItemDto);
+            if (!validationItemResult.IsValid)
+            {
+                return ApiResponse<string>.ApiFail(
+                    message: "Dữ liệu thành phần đơn hàng không hợp lệ",
+                    errorCode: ErrorCode.ValidationError,
+                    statusCode: StatusCodes.Status400BadRequest
+                );
+            }
+            var outboundOrderItem = await _serviceItem.CreateAsync(createItemDto);
+            if (outboundOrderItem == null)
+            {
+                return ApiResponse<string>.ApiFail(
+                    message: "Thêm mới đơn nhập hàng thất bại",
+                    errorCode: ErrorCode.ServerError,
+                    statusCode: StatusCodes.Status500InternalServerError
+                );
+            }
+
+            var outboundOrderDto = _mapper.Map<OutboundOrderDto>(inboundOrder);
+
+            return ApiResponse<OutboundOrder>.ApiOk(outboundOrderDto, "Thêm mới đơn xuất hàng thành công");
         }
 
+        [HttpPost("create-from-file")]
+        [Consumes("multipart/form-data")]
+        //      [Authorize(Policy = "Staff,Manager")]
+        public async Task<IActionResult> PostOutboundOrderWithFile([FromForm] CreateOutboundOrderWithFileDto dto)
+        {
+            var validator = new CreateOutboundOrderWithFileDtoValidator();
+            var validationResult = await validator.ValidateAsync(dto);
+
+            if (!validationResult.IsValid)
+            {
+                return ApiResponse<string>.ApiFail(
+                    message: "Dữ liệu đơn hàng không hợp lệ",
+                    errorCode: ErrorCode.ValidationError,
+                    statusCode: StatusCodes.Status400BadRequest
+                );
+            }
+
+            var createInboundOrderDto = new CreateOutboundOrderDto
+            {
+                Code = dto.Code,
+                CustomerId  = dto.CustomerId,
+                TotalAmount = dto.TotalAmount,
+                ShippingAddress = dto.ShippingAddress,
+                ShippedDate = dto.ShippedDate,
+                Note = dto.Note,
+                Status = dto.Status,
+                CreatedById = dto.CreatedById,
+                ApprovedById = dto.ApprovedById,
+            };
+
+            var outboundOrder = await _service.CreateAsync(createInboundOrderDto);
+            if (outboundOrder == null)
+            {
+                return ApiResponse<string>.ApiFail(
+                    message: "Thêm mới đơn xuất hàng thất bại",
+                    errorCode: ErrorCode.ServerError,
+                    statusCode: StatusCodes.Status500InternalServerError
+                );
+            }
+
+            // Thêm item từ file
+            var inboundOrderItem = await _serviceItem.CreateFileAsync(dto, outboundOrder.Id);
+            if (!inboundOrderItem)
+            {
+                return ApiResponse<string>.ApiFail(
+                    message: "Thêm mới đơn xuất hàng thất bại",
+                    errorCode: ErrorCode.ServerError,
+                    statusCode: StatusCodes.Status500InternalServerError
+                );
+            }
+
+            var outboundOrderDto = _mapper.Map<OutboundOrderDto>(outboundOrder);
+            return ApiResponse<OutboundOrderDto>.ApiOk(outboundOrderDto, "Thêm mới đơn xuất hàng thành công");
+        }
+
+
         [HttpDelete("delete/{id}")]
-        [Authorize(Policy = "Staff,Manager")]
+       // [Authorize(Policy = "Staff,Manager")]
         public async Task<IActionResult> DeleteOutboundOrder(Guid id)
         {
             var result = await _service.DeleteAsync(id);

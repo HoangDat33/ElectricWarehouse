@@ -13,7 +13,6 @@ namespace wm_be.Repositories.Implementations
         public InboundOrderRepository(WarehouseManagementDbContext context, IMapper mapper) : base(context, mapper)
         {
         }
-
         public async Task<InboundOrder> CreateAsync(CreateInboundOrderDto dto)
         {
             var inboundOrder = new InboundOrder
@@ -34,7 +33,6 @@ namespace wm_be.Repositories.Implementations
 
             return inboundOrder;
         }
-
         public async Task<bool> DeleteAsync(Guid id)
         {
             var inboundOrder = await _context.InboundOrders.FindAsync(id);
@@ -50,12 +48,10 @@ namespace wm_be.Repositories.Implementations
 
             return true;
         }
-
         public async Task<IQueryable<InboundOrder>> GetAllAsync()
         {
             return await Task.FromResult(_context.InboundOrders.Include(i => i.Supplier));
         }
-
         public async Task<InboundOrder> GetByIdAsync(Guid id)
         {
             var inbound = await _context.InboundOrders
@@ -64,7 +60,6 @@ namespace wm_be.Repositories.Implementations
 
             return inbound;
         }
-
         public async Task<bool> UpdateAsync(UpdateInboundOrderDto dto)
         {
             var inboundOrder = await _context.InboundOrders.FindAsync(dto.Id);

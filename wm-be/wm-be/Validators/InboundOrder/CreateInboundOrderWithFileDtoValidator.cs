@@ -1,7 +1,5 @@
 ﻿using FluentValidation;
 using wm_be.DTOs.InboundOrder;
-using System;
-using Microsoft.AspNetCore.Http;
 
 namespace wm_be.Validators.InboundOrderItem
 {
@@ -31,6 +29,10 @@ namespace wm_be.Validators.InboundOrderItem
 
             RuleFor(x => x.CreatedById)
                 .NotEmpty().WithMessage("Người tạo đơn không được để trống.");
+
+            RuleFor(x => x.ApprovedById)
+                .NotEqual(Guid.Empty).WithMessage("ID người duyệt không hợp lệ")
+                .When(x => x.ApprovedById.HasValue);
 
             RuleFor(x => x.Note)
                 .MaximumLength(500).WithMessage("Ghi chú không được vượt quá 500 ký tự.")

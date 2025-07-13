@@ -1,10 +1,10 @@
 'use client'
 
-import { columns } from './inbound-item-tables/columns';
+import { columns } from './outbound-item-tables/columns';
 import { useEffect, useState } from 'react';
 import { useQueryState } from 'nuqs';
 import { buildODataOutboundOrderItemsQuery } from '@/lib/utils';
-import { OutboundItemTable } from './inbound-item-tables';
+import { OutboundItemTable } from './outbound-item-tables';
 import { getOutboundOrderItems } from '@/services/outboudOrder';
 import { Button } from '@/components/ui/button';
 import { NewOutboundItemModal } from '@/components/modal/new-outbound-item-modal';
