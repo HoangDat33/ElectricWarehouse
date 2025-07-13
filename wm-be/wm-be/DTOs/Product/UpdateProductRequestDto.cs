@@ -15,6 +15,6 @@ namespace wm_be.DTOs.Product
         public string Barcode { get; set; } // Mã vạch sản phẩm
         public int Status { get; set; } // Trạng thái sản phẩm (ví dụ: 0 - không hoạt động, 1 - hoạt động, 2 - tạm dừng)
         public bool BatchTracking { get; set; } // Có theo dõi lô hàng hay không
-        public DateTime? ExpiryDate { get; set; }
+        public DateTime? WarrantyPeriod { get; set; }
     }
 }

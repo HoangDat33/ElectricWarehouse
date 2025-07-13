@@ -19,7 +19,7 @@ namespace wm_be.Controllers
             _productLocationService = productLocationService;
         }
 
-        [HttpPost]
+        [HttpPost("create")]
         public async Task<IActionResult> Create([FromBody] CreateProductLocationRequestDto productLocationDto)
         {
             var validator = new CreateProductLocationValidator();
@@ -46,7 +46,7 @@ namespace wm_be.Controllers
             return ApiResponse<ProductLocationDto>.ApiOk(createdProductLocation, "Tạo vị trí sản phẩm thành công");
         }
 
-        [HttpGet]
+        [HttpGet("list")]
         [EnableQuery(PageSize = 20, MaxTop = 100)]
         public async Task<IActionResult> GetAll()
         {
@@ -54,7 +54,7 @@ namespace wm_be.Controllers
             return ApiResponse<List<ProductLocationDto>>.ApiOk(productLocations, "Lấy danh sách vị trí sản phẩm thành công");
         }
 
-        [HttpGet("{id}")]
+        [HttpGet("detail/{id}")]
         public async Task<IActionResult> GetById(Guid id)
         {
             var productLocation = await _productLocationService.GetByIdAsync(id);
@@ -70,7 +70,7 @@ namespace wm_be.Controllers
             return ApiResponse<ProductLocationDto>.ApiOk(productLocation, "Lấy thông tin vị trí sản phẩm thành công");
         }
 
-        [HttpPut("{id}")]
+        [HttpPut("update")]
         public async Task<IActionResult> Update([FromBody] UpdateProductLocationRequestDto productLocationDto)
         {
             var validator = new UpdateProductLocationValidator();
@@ -97,7 +97,7 @@ namespace wm_be.Controllers
             return ApiResponse<ProductLocationDto>.ApiOk(updatedProductLocation, "Cập nhật vị trí sản phẩm thành công");
         }
 
-        [HttpDelete("{id}")]
+        [HttpDelete("delete/{id}")]
         public async Task<IActionResult> Delete(Guid id)
         {
             var result = await _productLocationService.DeleteAsync(id);

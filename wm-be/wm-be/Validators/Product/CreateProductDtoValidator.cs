@@ -42,10 +42,10 @@ namespace wm_be.Validators.Product
                 .When(x => !string.IsNullOrWhiteSpace(x.Barcode));
 
             // ExpiryDate: Nếu có, phải là ngày tương lai (nếu sản phẩm có hạn dùng)
-            RuleFor(x => x.ExpiryDate)
+            RuleFor(x => x.WarrantyPeriod)
                 .Must(date => date == null || date > DateTime.UtcNow)
                 .WithMessage("Ngày hết hạn phải là ngày trong tương lai")
-                .When(x => x.ExpiryDate.HasValue);
+                .When(x => x.WarrantyPeriod.HasValue);
         }
     }
 }

@@ -16,6 +16,12 @@ export const API_ENDPOINTS = {
     CATEGORIES_DELETE: '/category/delete',
     CATEGORIES_DETAIL: '/category/detail',
 
+    PRODUCT_LOCATION_LIST: '/productlocation/list',
+    PRODUCT_LOCATION_CREATE: '/productlocation/create',
+    PRODUCT_LOCATION_UPDATE: '/productlocation/update',
+    PRODUCT_LOCATION_DELETE: '/productlocation/delete',
+    PRODUCT_LOCATION_DETAIL: '/productlocation/detail',
+
     USER_LIST: '/users',
     USER_DETAIL: '/users',
     USER_UPDATE: '/users/UpdateUser',
@@ -29,6 +35,9 @@ export const API_ENDPOINTS = {
     CUSTOMER_DETAIL: '/customer',
 
     ZONE_LIST: '/zones',
+    ZONE_AVAILABLE: '/zones/available',
+    ZONE_UPDATE_CAPACITY: '/zones/:id/occupied-capacity',
+    ZONE_DETAIL: '/zones/:id',
 
     ROLE_LIST: '/roles',
 
