@@ -26,6 +26,8 @@ interface NewInboundItemModalProps {
     onConfirm: (data: InboundOrderItemFormValues) => void;
     loading: boolean;
     id: string;
+    showFileInput: boolean;
+    setShowFileInput: (value: boolean) => void;
 }
 
 export const NewInboundItemModal: React.FC<NewInboundItemModalProps> = ({
@@ -34,6 +36,8 @@ export const NewInboundItemModal: React.FC<NewInboundItemModalProps> = ({
     onConfirm,
     loading,
     id,
+    showFileInput,
+    setShowFileInput
 }) => {
     const form = useForm<InboundOrderItemFormValues>({
         resolver: zodResolver(inboundOrderItemFormSchema),
@@ -46,7 +50,6 @@ export const NewInboundItemModal: React.FC<NewInboundItemModalProps> = ({
     });
 
     const [zones, setZones] = useState<any[]>([]);
-    const [showFileInput, setShowFileInput] = useState(false);
     useEffect(() => {
         const fetchData = async () => {
             const allData = await getZones();

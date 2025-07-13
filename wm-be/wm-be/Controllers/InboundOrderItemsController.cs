@@ -100,6 +100,40 @@ namespace wm_be.Controllers
             return ApiResponse<InboundOrder>.ApiOk(inboundOrder, "Thêm mới item đơn nhập hàng thành công");
         }
 
+        [HttpPost("create-from-file")]
+        [Consumes("multipart/form-data")]
+        //  [Authorize(Policy = "Staff,Manager")]
+        public async Task<IActionResult> PostInboundOrderItemWithFile([FromForm] CreateInboundOrderItemWithFileDto dto)
+        {
+            var validator = new CreateInboundOrderItemFromFileDtoValidator();
+            var validationResult = await validator.ValidateAsync(dto);
+            if (!validationResult.IsValid)
+            {
+                return ApiResponse<string>.ApiFail(
+                    message: "Dữ liệu không hợp lệ",
+                    errorCode: ErrorCode.ValidationError,
+                    statusCode: StatusCodes.Status400BadRequest
+                );
+            }
+
+            var createFileItemDto = new CreateInboundOrderWithFileDto
+            {
+                FileItem = dto.FileItem
+            };
+
+            var inboundOrder = await _service.CreateFileAsync(createFileItemDto, dto.InboundOrderId);
+            if (!inboundOrder)
+            {
+                return ApiResponse<string>.ApiFail(
+                    message: "Thêm mới item đơn nhập hàng thất bại",
+                    errorCode: ErrorCode.ServerError,
+                    statusCode: StatusCodes.Status500InternalServerError
+                );
+            }
+
+            return ApiResponse<bool>.ApiOk(inboundOrder, "Thêm mới item đơn nhập hàng thành công");
+        }
+
         [HttpDelete("delete/{id}")]
       //  [Authorize(Policy = "Staff,Manager")]
         public async Task<IActionResult> DeleteInboundOrderItem(Guid id)

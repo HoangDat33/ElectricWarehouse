@@ -29,7 +29,7 @@ import { getSuppliers } from '@/services/supplier';
 import { buildODataQuery } from '@/lib/utils';
 import { Switch } from '@/components/ui/switch';
 import { getUsers } from '@/services/user';
-import { createInboundOrder, removeInboundOrder, updateInboundOrder } from '@/services/inboundOrder';
+import { createInboundOrder, createInboundOrderFromFile, removeInboundOrder, updateInboundOrder } from '@/services/inboundOrder';
 import { useRouter } from 'next/navigation';
 import { getZones } from '@/services/zone';
 
@@ -106,20 +106,35 @@ export default function InboundOrderForm({
   async function onSubmit(values: InboundOrderFormValues) {
     try {
       if (id === "new") {
-        await createInboundOrder({
-          code: values.code,
-          supplierId: values.supplierId,
-          totalAmount: Number(values.totalAmount),
-          expectedDate: Math.floor(new Date(values.expectedDate).getTime() / 1000),
-          receivedDate: Math.floor(new Date(values.receivedDate).getTime() / 1000),
-          note: values.note || '',
-          status: Number(values.status),
-          createdById: values.createdById,
-          approvedById: values.approvedById,
-          zoneId: values.zoneId,
-          productSerialNumber: values.productSerialNumber,
-          quantity: Number(values.quantity)
-        });
+        if (!showFileInput) {
+          await createInboundOrder({
+            code: values.code,
+            supplierId: values.supplierId,
+            totalAmount: Number(values.totalAmount),
+            expectedDate: Math.floor(new Date(values.expectedDate).getTime() / 1000),
+            receivedDate: Math.floor(new Date(values.receivedDate).getTime() / 1000),
+            note: values.note || '',
+            status: Number(values.status),
+            createdById: values.createdById,
+            approvedById: values.approvedById,
+            zoneId: values.zoneId,
+            productSerialNumber: values.productSerialNumber,
+            quantity: Number(values.quantity)
+          });
+        } else {
+          await createInboundOrderFromFile({
+            code: values.code,
+            supplierId: values.supplierId,
+            totalAmount: Number(values.totalAmount),
+            expectedDate: Math.floor(new Date(values.expectedDate).getTime() / 1000),
+            receivedDate: Math.floor(new Date(values.receivedDate).getTime() / 1000),
+            note: values.note || '',
+            status: Number(values.status),
+            createdById: values.createdById,
+            approvedById: values.approvedById,
+            fileItem: values.file
+          });
+        }
 
         toast.success('Thêm mới đơn hàng thành công');
         router.push('/dashboard/inbound-order');
@@ -162,17 +177,17 @@ export default function InboundOrderForm({
       <CardHeader>
         <CardTitle className='text-left text-2xl font-bold'>{pageTitle}</CardTitle>
         {
-          id === "new" && 
+          id === "new" &&
           <div className="mb-4 flex items-center gap-2">
-          <Switch
-            checked={showFileInput}
-            onCheckedChange={setShowFileInput}
-            id="toggle-file-input"
-          />
-          <label htmlFor="toggle-file-input" className="cursor-pointer select-none">
-            Thêm danh sách nhập hàng từ file
-          </label>
-        </div>
+            <Switch
+              checked={showFileInput}
+              onCheckedChange={setShowFileInput}
+              id="toggle-file-input"
+            />
+            <label htmlFor="toggle-file-input" className="cursor-pointer select-none">
+              Thêm danh sách nhập hàng từ file
+            </label>
+          </div>
         }
       </CardHeader>
       <CardContent>

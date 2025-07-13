@@ -35,7 +35,6 @@ namespace wm_be.Repositories.Implementations
             return inboundOrder;
         }
 
-
         public async Task<bool> DeleteAsync(Guid id)
         {
             var inboundOrder = await _context.InboundOrders.FindAsync(id);
@@ -65,7 +64,6 @@ namespace wm_be.Repositories.Implementations
 
             return inbound;
         }
-
 
         public async Task<bool> UpdateAsync(UpdateInboundOrderDto dto)
         {

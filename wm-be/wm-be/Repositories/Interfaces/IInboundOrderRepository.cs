@@ -7,7 +7,6 @@ namespace wm_be.Repositories.Interfaces
     {
         Task<IQueryable<InboundOrder>> GetAllAsync();
         Task<InboundOrder> CreateAsync(CreateInboundOrderDto dto);
-        Task<bool> CreateFileAsync(List<CreateInboundOrderItemDto> dto);
         Task<InboundOrder> GetByIdAsync(Guid id);
         Task<bool> UpdateAsync(UpdateInboundOrderDto dto);
         Task<bool> DeleteAsync(Guid id);

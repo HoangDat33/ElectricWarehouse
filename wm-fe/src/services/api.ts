@@ -141,3 +141,19 @@ export const head = async (url: string, config?: AxiosRequestConfig) => {
         throw handleError(error);
     }
 };
+
+// Method FormData
+// Method POST with FormData
+export const postFormData = async (url: string, formData: FormData, config?: AxiosRequestConfig) => {
+    try {
+        return await apiClient.post(url, formData, {
+            ...config,
+            headers: {
+                ...(config?.headers || {}),
+                'Content-Type': 'multipart/form-data',
+            },
+        });
+    } catch (error) {
+        throw handleError(error);
+    }
+};

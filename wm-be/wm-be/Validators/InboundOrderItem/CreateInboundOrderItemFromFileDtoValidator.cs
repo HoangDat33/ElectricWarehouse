@@ -1,45 +1,31 @@
 ﻿using FluentValidation;
 using wm_be.DTOs.InboundOrder;
 using System;
+using Microsoft.AspNetCore.Http;
 
 namespace wm_be.Validators.InboundOrderItem
 {
-    public class CreateInboundOrderFromFileDtoValidator : AbstractValidator<CreateInboundOrderWithFileDto>
+    public class CreateInboundOrderItemFromFileDtoValidator : AbstractValidator<CreateInboundOrderItemWithFileDto>
     {
-        public CreateInboundOrderFromFileDtoValidator()
+        public CreateInboundOrderItemFromFileDtoValidator()
         {
-          
-        }
+            RuleFor(x => x.InboundOrderId)
+                .NotEmpty().WithMessage("Mã đơn hàng không được để trống.");
 
-        private bool BeValidTimestamp(long timestamp)
+            RuleFor(x => x.FileItem)
+                .NotNull().WithMessage("File sản phẩm đính kèm không được để trống.")
+                .Must(BeValidFileType).WithMessage("Định dạng file không được hỗ trợ.")
+                .Must(f => f.Length <= 5 * 1024 * 1024).WithMessage("Kích thước file không được vượt quá 5MB.");
+        } 
+        private bool BeValidFileType(IFormFile file)
         {
-            try
-            {
-                var dateTime = DateTimeOffset.FromUnixTimeSeconds(timestamp);
-                return dateTime.Year >= 1970 && dateTime.Year <= 2100;
-            }
-            catch
-            {
-                return false;
-            }
-        }
+            var allowedExtensions = new[] { ".xlsx", ".xls", ".csv" };
+            var fileName = file?.FileName;
 
-        private bool BeValidTimestampOrZero(long timestamp)
-        {
-            return timestamp == 0 || BeValidTimestamp(timestamp);
-        }
+            if (string.IsNullOrWhiteSpace(fileName)) return false;
 
-        private bool BeInFuture(long timestamp)
-        {
-            try
-            {
-                var dateTime = DateTimeOffset.FromUnixTimeSeconds(timestamp);
-                return dateTime > DateTimeOffset.UtcNow.AddDays(-1); // Cho phép sai lệch 1 ngày
-            }
-            catch
-            {
-                return false;
-            }
+            var extension = System.IO.Path.GetExtension(fileName).ToLowerInvariant();
+            return Array.Exists(allowedExtensions, ext => ext == extension);
         }
     }
 }

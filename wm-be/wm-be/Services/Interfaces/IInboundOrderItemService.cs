@@ -8,7 +8,7 @@ namespace wm_be.Services.Interfaces
         Task<List<InboundOrderItemDto>> GetAllAsync();
         Task<InboundOrderItemDto> GetByIdAsync(Guid id);
         Task<InboundOrderItem> CreateAsync(CreateInboundOrderItemDto dto);
-        Task<bool> CreateFileAsync(List<CreateInboundOrderItemFromFileDto> dto, Guid inboundOrderId);
+        Task<bool> CreateFileAsync(CreateInboundOrderWithFileDto dto, Guid inboundOrderId);
         Task<bool> UpdateAsync(UpdateInboundOrderItemDto dto);
         Task<bool> DeleteAsync(Guid id);
     }

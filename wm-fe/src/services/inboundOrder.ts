@@ -1,4 +1,4 @@
-import { get, post, del, put } from './api'
+import { get, post, del, put, postFormData } from './api'
 import { API_ENDPOINTS } from '@/constants/api_endpoint';
 
 export const getInboundOrders = async (query: string) => {
@@ -48,6 +48,48 @@ export interface CreateInboundOrderParams {
   export const createInboundOrder = async (params: CreateInboundOrderParams) => {
     try {
       const response = await post(API_ENDPOINTS.INBOUND_ORDER_CREATE, params);
+      return response.data;
+    } catch (error: any) {
+      throw new Error("Lỗi khi thêm mới đơn nhập hàng: " + (error?.message || String(error)));
+    }
+  };
+
+  export interface CreateInboundOrderFromFileParams {
+    code: string;
+    supplierId: string;
+    totalAmount: number;
+    expectedDate: number;
+    receivedDate: number;
+    note: string;
+    status: number;
+    createdById?: string;
+    approvedById?: string;
+    fileItem: File;
+  }
+  
+  export const createInboundOrderFromFile = async (params: CreateInboundOrderFromFileParams) => {
+    try {
+      const formData = new FormData();
+  
+      formData.append('Code', params.code);
+      formData.append('SupplierId', params.supplierId);
+      formData.append('TotalAmount', String(params.totalAmount));
+      formData.append('ExpectedDate', String(params.expectedDate));
+      formData.append('ReceivedDate', String(params.receivedDate));
+      formData.append('Note', params.note);
+      formData.append('Status', String(params.status));
+  
+      if (params.createdById) {
+        formData.append('CreatedById', params.createdById);
+      }
+  
+      if (params.approvedById) {
+        formData.append('ApprovedById', params.approvedById);
+      }
+  
+      formData.append('FileItem', params.fileItem);
+  
+      const response = await postFormData(API_ENDPOINTS.INBOUND_ORDER_CREATE_FROM_FILE, formData);
       return response.data;
     } catch (error: any) {
       throw new Error("Lỗi khi thêm mới đơn nhập hàng: " + (error?.message || String(error)));
@@ -119,3 +161,21 @@ export const removeInboundOrderItem = async (id: string) => {
         throw new Error("Lỗi khi xóa thành phần đơn nhập hàng: " + (error?.message || String(error)));
     }
 }
+
+export interface CreateInboundOrderItemFromFileParams {
+  inboundOrderId: string;
+  fileItem: File;
+}
+
+export const createInboundOrderItemFromFile = async (params: CreateInboundOrderItemFromFileParams) => {
+  try {
+    const formData = new FormData();
+    formData.append('InboundOrderId', params.inboundOrderId);
+    formData.append('FileItem', params.fileItem);
+
+    const response = await postFormData(API_ENDPOINTS.INBOUND_ORDER_ITEM_CREATE_FROM_FILE, formData);
+    return response.data;
+  } catch (error: any) {
+    throw new Error("Lỗi khi thêm mới đơn nhập hàng: " + (error?.message || String(error)));
+  }
+};

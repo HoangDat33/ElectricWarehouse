@@ -34,6 +34,7 @@ export const API_ENDPOINTS = {
     INBOUND_ORDER_CREATE: '/inbound-order/create',
     INBOUND_ORDER_UPDATE: '/inbound-order/update',
     INBOUND_ORDER_DELETE: '/inbound-order/delete',
+    INBOUND_ORDER_CREATE_FROM_FILE: '/inbound-order/create-from-file',
 
     INBOUND_ORDER_ITEM_LIST: '/inbound-order-item',
     INBOUND_ORDER_ITEM_CREATE: '/inbound-order-item/create',

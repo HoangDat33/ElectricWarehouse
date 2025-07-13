@@ -13,6 +13,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.OData.Query;
 using wm_be.Validators.InboundOrderItem;
 using AutoMapper;
+using static wm_be.Databases.Models.Enums;
 
 namespace wm_be.Controllers
 {
@@ -23,12 +24,14 @@ namespace wm_be.Controllers
         private readonly IInboundOrderService _service;
         private readonly IInboundOrderItemService _serviceItem;
         private readonly IMapper _mapper;
+        private readonly ILogger<InboundOrdersController> _logger;
 
-        public InboundOrdersController(IInboundOrderService service, IInboundOrderItemService serviceItem, IMapper mapper)
+        public InboundOrdersController(IInboundOrderService service, IInboundOrderItemService serviceItem, IMapper mapper, ILogger<InboundOrdersController> logger)
         {
             _service = service;
             _serviceItem = serviceItem;
             _mapper = mapper;
+            _logger = logger;
         }
 
         [HttpGet]
@@ -55,7 +58,7 @@ namespace wm_be.Controllers
         }
 
         [HttpPut("update")]
-       // [Authorize(Policy = "Staff,Manager")]
+        // [Authorize(Policy = "Staff,Manager")]
         public async Task<IActionResult> PutInboundOrder([FromBody] UpdateInboundOrderDto dto)
         {
             var validator = new UpdateInboundOrderDtoValidator();
@@ -83,12 +86,12 @@ namespace wm_be.Controllers
         }
 
         [HttpPost("create")]
-  //      [Authorize(Policy = "Staff,Manager")]
+        //      [Authorize(Policy = "Staff,Manager")]
         public async Task<IActionResult> PostInboundOrder([FromBody] CreateInboundOrderDto dto)
         {
             var validator = new CreateInboundOrderDtoValidator();
             var validationResult = await validator.ValidateAsync(dto);
-            
+
             if (!validationResult.IsValid)
             {
                 return ApiResponse<string>.ApiFail(
@@ -142,10 +145,11 @@ namespace wm_be.Controllers
 
 
         [HttpPost("create-from-file")]
+        [Consumes("multipart/form-data")]
         //      [Authorize(Policy = "Staff,Manager")]
-        public async Task<IActionResult> PostInboundOrderFromFile([FromBody] CreateInboundOrderWithFileDto dto)
+        public async Task<IActionResult> PostInboundOrderWithFile([FromForm] CreateInboundOrderWithFileDto dto)
         {
-            var validator = new CreateInboundOrderDtoValidator();
+            var validator = new CreateInboundOrderFromFileDtoValidator();
             var validationResult = await validator.ValidateAsync(dto);
 
             if (!validationResult.IsValid)
@@ -157,7 +161,20 @@ namespace wm_be.Controllers
                 );
             }
 
-            var inboundOrder = await _service.CreateAsync(dto);
+            var createInboundOrderDto = new CreateInboundOrderDto
+            {
+                Code = dto.Code,
+                SupplierId = dto.SupplierId,
+                TotalAmount = dto.TotalAmount,
+                ExpectedDate = dto.ExpectedDate,
+                ReceivedDate = dto.ReceivedDate,
+                Note = dto.Note,
+                Status = dto.Status,
+                CreatedById = dto.CreatedById,
+                ApprovedById = dto.ApprovedById,
+            };
+
+            var inboundOrder = await _service.CreateAsync(createInboundOrderDto);
             if (inboundOrder == null)
             {
                 return ApiResponse<string>.ApiFail(
@@ -167,26 +184,10 @@ namespace wm_be.Controllers
                 );
             }
 
-            var validatorItem = new CreateInboundOrderItemDtoValidator();
-            var createItemDto = new CreateInboundOrderItemDto
-            {
-                InboundOrderId = inboundOrder.Id,
-                ProductSerialNumber = dto.ProductSerialNumber,
-                ZoneId = dto.ZoneId,
-                Quantity = dto.Quantity,
-            };
-
-            var validationItemResult = await validatorItem.ValidateAsync(createItemDto);
-            if (!validationItemResult.IsValid)
-            {
-                return ApiResponse<string>.ApiFail(
-                    message: "Dữ liệu thành phần đơn hàng không hợp lệ",
-                    errorCode: ErrorCode.ValidationError,
-                    statusCode: StatusCodes.Status400BadRequest
-                );
-            }
-            var inboundOrderItem = await _serviceItem.CreateAsync(createItemDto);
-            if (inboundOrderItem == null)
+            // Thêm item từ file
+            var inboundOrderItem = await _serviceItem.CreateFileAsync(dto, inboundOrder.Id);
+            _logger.LogInformation("✅ CreateFileAsync result: {Result}", inboundOrderItem);
+            if (!inboundOrderItem)
             {
                 return ApiResponse<string>.ApiFail(
                     message: "Thêm mới đơn nhập hàng thất bại",
@@ -199,7 +200,7 @@ namespace wm_be.Controllers
             return ApiResponse<InboundOrderDto>.ApiOk(inboundOrderDto, "Thêm mới đơn nhập hàng thành công");
         }
         [HttpDelete("delete/{id}")]
-       // [Authorize(Policy = "Staff,Manager")]
+        // [Authorize(Policy = "Staff,Manager")]
         public async Task<IActionResult> DeleteInboundOrder(Guid id)
         {
             var result = await _service.DeleteAsync(id);
