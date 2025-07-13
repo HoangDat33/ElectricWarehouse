@@ -2,7 +2,7 @@
 import { ZoneTable } from './zone-tables';
 import { createColumns } from './zone-tables/columns';
 import { useEffect, useState } from 'react';
-import { getZones } from '@/services/zone';
+import { getZones, getZonesOData } from '@/services/zone';
 import { Zone } from '@/models/models';
 import { Heading } from '@/components/ui/heading';
 import { Separator } from '@/components/ui/separator';
@@ -10,6 +10,50 @@ import { Button } from '@/components/ui/button';
 import { Plus } from 'lucide-react';
 import Link from 'next/link';
 import { parseAsInteger, useQueryState } from 'nuqs';
+
+// OData query builder utility for zone filtering
+interface ZoneFilterOptions {
+  search?: string;
+  status?: number;
+  page?: number;
+  pageSize?: number;
+}
+
+const buildZoneODataQuery = (options: ZoneFilterOptions): string => {
+  const queryParts: string[] = [];
+  const filterParts: string[] = [];
+
+  // Search filter
+  if (options.search && options.search.trim()) {
+    const searchTerm = options.search.toLowerCase();
+    filterParts.push(`(contains(tolower(name), '${searchTerm}') or contains(tolower(description), '${searchTerm}'))`);
+  }
+
+  // Status filter
+  if (options.status !== undefined) {
+    filterParts.push(`status eq ${options.status}`);
+  }
+
+  // Add filter to query if any filters exist
+  if (filterParts.length > 0) {
+    queryParts.push(`$filter=${filterParts.join(' and ')}`);
+  }
+
+  // Default sorting by name
+  queryParts.push(`$orderby=name asc`);
+
+  // Pagination
+  if (options.page !== undefined && options.pageSize !== undefined) {
+    const skip = (options.page - 1) * options.pageSize;
+    queryParts.push(`$skip=${skip}`);
+    queryParts.push(`$top=${options.pageSize}`);
+  }
+
+  // Add count for pagination
+  queryParts.push('$count=true');
+
+  return queryParts.join('&');
+};
 
 export default function ZoneListingPage() {
   const [totalItem, setTotalItem] = useState(0);
@@ -28,35 +72,34 @@ export default function ZoneListingPage() {
   useEffect(() => {
     const fetchZones = async () => {
       try {
-        const allData = await getZones();
+        // Build OData query
+        const odataQuery = buildZoneODataQuery({
+          search: search || undefined,
+          status: statusFilter ? parseInt(statusFilter) : undefined,
+          page,
+          pageSize
+        });
+
+        console.log('OData Query:', odataQuery);
+        const response = await getZonesOData(odataQuery);
         
-        // Filter data based on search and status
-        let filteredData = allData;
-        
-        // Apply search filter
-        if (search) {
-          filteredData = filteredData.filter((zone: Zone) => 
-            zone.name.toLowerCase().includes(search.toLowerCase()) ||
-            zone.description?.toLowerCase().includes(search.toLowerCase())
-          );
+        // Handle OData response format
+        if (response && Array.isArray(response.value)) {
+          // OData response with count
+          setData(response.value);
+          setTotalItem(response['@odata.count'] || response.value.length);
+        } else if (Array.isArray(response)) {
+          // Regular array response (fallback)
+          setData(response);
+          setTotalItem(response.length);
+        } else {
+          setData([]);
+          setTotalItem(0);
         }
-        
-        // Apply status filter
-        if (statusFilter) {
-          filteredData = filteredData.filter((zone: Zone) => 
-            zone.status.toString() === statusFilter
-          );
-        }
-        
-        // Calculate pagination
-        const startIndex = (page - 1) * pageSize;
-        const endIndex = startIndex + pageSize;
-        const paginatedData = filteredData.slice(startIndex, endIndex);
-        
-        setData(paginatedData);
-        setTotalItem(filteredData.length);
       } catch (err) {
         console.error("Error fetching zones", err);
+        setData([]);
+        setTotalItem(0);
       }
     };
     fetchZones();

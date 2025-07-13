@@ -35,6 +35,7 @@ export const API_ENDPOINTS = {
     CUSTOMER_DETAIL: '/customer',
 
     ZONE_LIST: '/zones',
+    ZONE_ODATA: '/zones/odata',
     ZONE_AVAILABLE: '/zones/available',
     ZONE_UPDATE_CAPACITY: '/zones/:id/occupied-capacity',
     ZONE_DETAIL: '/zones/:id',
