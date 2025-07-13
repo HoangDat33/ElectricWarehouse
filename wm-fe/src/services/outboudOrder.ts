@@ -128,7 +128,7 @@ export const removeOutboundOrder = async (id: string) => {
 
 // OutboundOrderItem
 export interface CreateOutboundOrderItemParams {
-    inboundOrderId: string,
+    outboundOrderId: string,
     zoneId?: string;
     productSerialNumber: string;
     quantity?: number;
@@ -142,20 +142,9 @@ export const addNewOutboundItem = async ( params: CreateOutboundOrderItemParams 
     }
 }
 
-export const addNewOutboundItemFromFile = async () => {
-    try {
-        const response = await post(API_ENDPOINTS.CREATE_USER, {
-           
-          });
-          return response.data;
-    } catch (error: any) {
-        throw new Error("Lỗi khi thêm thành phần đơn xuất hàng: " + (error?.message || String(error)));
-    }
-}
-
 export const removeOutboundOrderItem = async (id: string) => {
     try {
-        const response = await del(API_ENDPOINTS.INBOUND_ORDER_ITEM_DELETE + '/' + id);
+        const response = await del(API_ENDPOINTS.OUTBOUND_ORDER_ITEM_DELETE + '/' + id);
         return response.data;
     } catch (error: any) {
         throw new Error("Lỗi khi xóa thành phần đơn xuất hàng: " + (error?.message || String(error)));
@@ -163,19 +152,19 @@ export const removeOutboundOrderItem = async (id: string) => {
 }
 
 export interface CreateOutboundOrderItemFromFileParams {
-  inboundOrderId: string;
+  outboundOrderId: string;
   fileItem: File;
 }
 
 export const createOutboundOrderItemFromFile = async (params: CreateOutboundOrderItemFromFileParams) => {
   try {
     const formData = new FormData();
-    formData.append('OutboundOrderId', params.inboundOrderId);
+    formData.append('OutboundOrderId', params.outboundOrderId);
     formData.append('FileItem', params.fileItem);
 
-    const response = await postFormData(API_ENDPOINTS.INBOUND_ORDER_ITEM_CREATE_FROM_FILE, formData);
+    const response = await postFormData(API_ENDPOINTS.OUTBOUND_ORDER_ITEM_CREATE_FROM_FILE, formData);
     return response.data;
   } catch (error: any) {
-    throw new Error("Lỗi khi thêm mới đơn nhập hàng: " + (error?.message || String(error)));
+    throw new Error("Lỗi khi thêm mới đơn xuất hàng: " + (error?.message || String(error)));
   }
 };

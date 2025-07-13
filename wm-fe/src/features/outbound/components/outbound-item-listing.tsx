@@ -5,9 +5,11 @@ import { useEffect, useState } from 'react';
 import { useQueryState } from 'nuqs';
 import { buildODataOutboundOrderItemsQuery } from '@/lib/utils';
 import { OutboundItemTable } from './outbound-item-tables';
-import { getOutboundOrderItems } from '@/services/outboudOrder';
+import { addNewOutboundItem, createOutboundOrderItemFromFile, getOutboundOrderItems } from '@/services/outboudOrder';
 import { Button } from '@/components/ui/button';
 import { NewOutboundItemModal } from '@/components/modal/new-outbound-item-modal';
+import { OutboundOrderItemFormValues } from '@/lib/validations';
+import { toast } from 'sonner';
 
 export default function OutboundOrderItemListingPage({ outboundOrderId }: { outboundOrderId: string }) {
   const [totalItem, setTotalItem] = useState(0);
@@ -18,11 +20,32 @@ export default function OutboundOrderItemListingPage({ outboundOrderId }: { outb
   const [limit] = useQueryState('perPage', { defaultValue: '10' });
   const [status] = useQueryState('status');
   const [openModal, setOpenModal] = useState(false);
-
+  const [showFileInput, setShowFileInput] = useState(false);
   // Handler for confirming in modal
-  const handleConfirm = () => {
-    // TODO: Add logic for confirming new item
-    setOpenModal(false);
+  const handleConfirm = async (values: OutboundOrderItemFormValues) => {
+    try {
+      if (!showFileInput) {
+        await addNewOutboundItem({
+          outboundOrderId: outboundOrderId,
+          zoneId: values.zoneId,
+          productSerialNumber: values.productSerialNumber || '',
+          quantity: Number(values.quantity),
+        });
+      } else {
+        await createOutboundOrderItemFromFile({
+          outboundOrderId: outboundOrderId,
+          fileItem: values.file
+        });
+      }
+      toast.success('Thêm mới thành phần đơn hàng thành công');
+      setOpenModal(false);
+      window.location.reload();
+    } catch (error: any) {
+      const message = typeof error === 'string'
+        ? error
+        : error?.message || 'Có lỗi xảy ra';
+      toast.error(message || 'Thêm mới thành phần đơn hàng thất bại');
+    }
   };
 
   // Handler for closing modal
@@ -59,6 +82,8 @@ export default function OutboundOrderItemListingPage({ outboundOrderId }: { outb
         onConfirm={handleConfirm}
         loading={false}
         id={outboundOrderId}
+        showFileInput={showFileInput}
+        setShowFileInput={setShowFileInput}
       />
       <OutboundItemTable
         data={data || []}

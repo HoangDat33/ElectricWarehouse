@@ -142,17 +142,6 @@ export const addNewInboundItem = async ( params: CreateInboundOrderItemParams ) 
     }
 }
 
-export const addNewInboundItemFromFile = async () => {
-    try {
-        const response = await post(API_ENDPOINTS.CREATE_USER, {
-           
-          });
-          return response.data;
-    } catch (error: any) {
-        throw new Error("Lỗi khi thêm thành phần đơn nhập hàng: " + (error?.message || String(error)));
-    }
-}
-
 export const removeInboundOrderItem = async (id: string) => {
     try {
         const response = await del(API_ENDPOINTS.INBOUND_ORDER_ITEM_DELETE + '/' + id);

@@ -29,14 +29,9 @@ export type OutboundOrderFormValues = z.infer<typeof outboundOrderFormSchema>;
 
 export const outboundOrderItemFormSchema = z.object({
   outboundOrderId: z.string().optional(),
-  productSerialNumber: z.string().min(1, { message: 'Vui lòng chọn sản phẩm' }),
-  zoneId: z.string().min(1, { message: 'Vui lòng chọn vị trí' }),
-  quantity: z
-    .string()
-    .min(1, { message: 'Vui lòng nhập số lượng' })
-    .refine((val) => !isNaN(Number(val)) && Number(val) > 0, {
-      message: 'Số lượng phải là số lớn hơn 0',
-    }),
+  productSerialNumber: z.string().optional(),
+  zoneId:  z.string().optional(),
+  quantity:  z.string().optional(),
   file: z
     .any()
     .refine((file) => file instanceof File || file === undefined, {
