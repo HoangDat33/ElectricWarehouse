@@ -31,6 +31,9 @@ export const API_ENDPOINTS = {
     SUPPLIER_LIST: '/supplier',
     SUPPLIER_DETAIL: '/supplier',
 
+    CUSTOMER_LIST: '/customer',
+    CUSTOMER_DETAIL: '/customer',
+
     ZONE_LIST: '/zones',
     ZONE_AVAILABLE: '/zones/available',
     ZONE_UPDATE_CAPACITY: '/zones/:id/occupied-capacity',
@@ -38,14 +41,32 @@ export const API_ENDPOINTS = {
 
     ROLE_LIST: '/roles',
 
-    INBOUND_ORDER_LIST: '/InboundOrders',
-    INBOUND_ORDER_DETAIL: '/InboundOrders',
-    INBOUND_ORDER_UPDATE: '/InboundOrders',
-    INBOUND_ORDER_ITEM_LIST: '/InboundOrderItems',
+    INBOUND_ORDER_LIST: '/inbound-order',
+    INBOUND_ORDER_DETAIL: '/inbound-order',
+    INBOUND_ORDER_CREATE: '/inbound-order/create',
+    INBOUND_ORDER_UPDATE: '/inbound-order/update',
+    INBOUND_ORDER_DELETE: '/inbound-order/delete',
+    INBOUND_ORDER_CREATE_FROM_FILE: '/inbound-order/create-from-file',
 
-    OUTBOUND_ORDER_LIST: '/OutboundOrders',
-    OUTBOUND_ORDER_DETAIL: '/OutboundOrders',
-    OUTBOUND_ORDER_ITEM_LIST: '/OutboundOrderItems'
+    INBOUND_ORDER_ITEM_LIST: '/inbound-order-item',
+    INBOUND_ORDER_ITEM_CREATE: '/inbound-order-item/create',
+    INBOUND_ORDER_ITEM_CREATE_FROM_FILE: '/inbound-order-item/create-from-file',
+    INBOUND_ORDER_ITEM_UPDATE: '/inbound-order-item/update',
+    INBOUND_ORDER_ITEM_DELETE: '/inbound-order-item/delete',
+
+
+    OUTBOUND_ORDER_LIST: '/outbound-order',
+    OUTBOUND_ORDER_DETAIL: '/outbound-order',
+    OUTBOUND_ORDER_CREATE: '/outbound-order/create',
+    OUTBOUND_ORDER_UPDATE: '/outbound-order/update',
+    OUTBOUND_ORDER_DELETE: '/outbound-order/delete',
+    OUTBOUND_ORDER_CREATE_FROM_FILE: '/inbound-order/create-from-file',
+
+    OUTBOUND_ORDER_ITEM_LIST: '/outbound-order-item',
+    OUTBOUND_ORDER_ITEM_CREATE: '/outbound-order-item/create',
+    OUTBOUND_ORDER_ITEM_CREATE_FROM_FILE: '/outbound-order-item/create-from-file',
+    OUTBOUND_ORDER_ITEM_UPDATE: '/outbound-order-item/update',
+    OUTBOUND_ORDER_ITEM_DELETE: '/outbound-order-item/delete',
 
   };
   

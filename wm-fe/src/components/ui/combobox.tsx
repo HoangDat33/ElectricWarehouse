@@ -41,14 +41,14 @@ export function Combobox({ options, value, onChange, placeholder, searchPlacehol
         >
           {value
             ? options.find((option) => option.value === value)?.label
-            : placeholder ?? "Select option..."}
+            : placeholder ?? "Lựa chọn..."}
           <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-[--radix-popover-trigger-width] p-0">
         <Command>
-          <CommandInput placeholder={searchPlaceholder ?? "Search..."} />
-          <CommandEmpty>No option found.</CommandEmpty>
+          <CommandInput placeholder={searchPlaceholder ?? "Tìm kiếm..."} />
+          <CommandEmpty>Không có lựa chọn nào tồn tại.</CommandEmpty>
           <CommandList>
             <CommandGroup>
                 {options.map((option) => (

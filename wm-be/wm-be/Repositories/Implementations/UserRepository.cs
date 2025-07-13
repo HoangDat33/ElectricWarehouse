@@ -29,7 +29,6 @@ namespace wm_be.Repositories.Implementations
                 .Include(x => x.Role)
                 .FirstOrDefaultAsync(x => x.Username == username);
         }
-
         public async Task<bool> CreateAsync(CreateUserForAdminDto dto)
         {
             var newUser = new User
@@ -67,8 +66,6 @@ namespace wm_be.Repositories.Implementations
             var saved = await _context.SaveChangesAsync();
             return saved > 0;
         }
-
-
         public async Task<bool> DeleteAsync(Guid id)
         {
             var user = await _context.Users.FindAsync(id);
@@ -310,6 +307,5 @@ namespace wm_be.Repositories.Implementations
 
             return true;
         }
-
     }
 }

@@ -18,7 +18,5 @@ namespace wm_be.Databases.Models
         public Guid ZoneId { get; set; }
         public int Quantity { get; set; }
         public decimal UnitPrice { get; set; }
-        public string BatchNumber { get; set; }
-        public DateTime? WarrantyPeriod { get; set; }
     }
 }

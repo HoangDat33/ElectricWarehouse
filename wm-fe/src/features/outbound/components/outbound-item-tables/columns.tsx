@@ -38,11 +38,6 @@ export const columns: ColumnDef<OutboundOrderItem>[] = [
     cell: ({ cell }) => <div>{cell.getValue<OutboundOrderItem['unitPrice']>()}</div>,
   },
   {
-    accessorKey: 'batchNumber',
-    header: 'Số lô',
-    cell: ({ cell }) => <div>{cell.getValue<OutboundOrderItem['batchNumber']>()}</div>,
-  },
-  {
     id: 'Thao tác',
     header: 'Thao tác',
     cell: ({ row }) => <CellAction data={row.original} />,

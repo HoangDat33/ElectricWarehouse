@@ -5,24 +5,38 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
 import { OutboundOrderItem } from '@/models/models';
-import { IconEdit, IconDotsVertical, IconTrash } from '@tabler/icons-react';
-import { useRouter } from 'next/navigation';
+import { removeOutboundOrderItem } from '@/services/outboudOrder';
+import { IconDotsVertical, IconTrash } from '@tabler/icons-react';
 import { useState } from 'react';
+import { toast } from 'sonner';
 
 interface CellActionProps {
   data: OutboundOrderItem;
 }
 
 export const CellAction: React.FC<CellActionProps> = ({ data }) => {
-  const [loading] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
-  const router = useRouter();
 
-  const onConfirm = async () => {};
+  const onConfirm = async () => {
+    setLoading(true);
+    try {
+      await removeOutboundOrderItem(data.id);
+      toast.success('Xóa thành phần đơn hàng thành công');
+      window.location.reload();
+    } catch (error: any) {
+      const message = typeof error === 'string'
+        ? error
+        : error?.message || 'Có lỗi xảy ra';
+      toast.error(message);
+    } finally {
+      setLoading(false);
+      setOpen(false); // đóng modal sau khi xử lý xong
+    }
+  };
 
   return (
     <>
@@ -40,11 +54,6 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align='end'>
-          <DropdownMenuItem
-            onClick={() => router.push(`/dashboard/inbound-order/${data.id}`)}
-          >
-            <IconEdit className='mr-2 h-4 w-4' /> Chi tiết
-          </DropdownMenuItem>
           <DropdownMenuItem onClick={() => setOpen(true)}>
             <IconTrash className='mr-2 h-4 w-4' /> Xóa
           </DropdownMenuItem>
