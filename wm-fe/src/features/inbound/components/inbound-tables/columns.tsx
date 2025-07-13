@@ -30,6 +30,7 @@ export const columns: ColumnDef<InboundOrder>[] = [
   },
   {
     accessorKey: 'status',
+    id: 'status',
     header: 'Trạng thái',
     cell: ({ cell }) => {
       const status = cell.getValue<InboundOrder['status']>();
@@ -52,17 +53,17 @@ export const columns: ColumnDef<InboundOrder>[] = [
   },
   {
     accessorKey: 'totalAmount',
+    id: 'totalAmount',
     header: 'Tổng tiền',
     cell: ({ cell }) => <div>{cell.getValue<InboundOrder['totalAmount']>()}</div>,
     meta: {
       label: 'Giá trị đơn hàng',
       variant: 'multiSelect',
       options:  [
-        { label: '>100M', value: "0" },
-        { label: '<100M', value: "1" },
-        { label: '>500M', value: "2" },
-        { label: '>1000M', value: "3" },
-        { label: '>2000M', value: "4" },
+        { label: '<100M', value: "100" },
+        { label: '<200M', value: "200" },
+        { label: '<500M', value: "500" },
+        { label: '<1000M', value: "4000" },
       ],
     },
     enableColumnFilter: true,

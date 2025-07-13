@@ -60,7 +60,7 @@ export function buildODataQuery({ page, limit, status, search }: { page: string;
   return params.join('&');
 }
 
-export function buildODataInboundOrdersQuery({ page, limit, status, search }: { page: string; limit: string; status?: string; search?: string }) {
+export function buildODataInboundOrdersQuery({ page, limit, status, search, totalAmount }: { page: string; limit: string; status?: string; search?: string; totalAmount?: string }) {
   const params: string[] = [];
 
   // Phân trang
@@ -79,6 +79,12 @@ export function buildODataInboundOrdersQuery({ page, limit, status, search }: { 
     const searchFilter = `contains(supplier/name,'${search}')`;
     filter += filter ? ` and ${searchFilter}` : searchFilter;
   }
+
+    // Lọc theo TotalAmount nhỏ hơn giá trị truyền vào
+    if (totalAmount) {
+      const amountFilter = `TotalAmount lt ${totalAmount}`;
+      filter += filter ? ` and ${amountFilter}` : amountFilter;
+    }
 
   if (filter) {
     params.push(`$filter=${encodeURIComponent(filter)}`);
@@ -125,7 +131,7 @@ export function buildODataInboundOrderItemsQuery({ page, limit, status, search, 
   return params.join('&');
 }
 
-export function buildODataOutboundOrdersQuery({ page, limit, status, search }: { page: string; limit: string; status?: string; search?: string }) {
+export function buildODataOutboundOrdersQuery({ page, limit, status, search, totalAmount }: { page: string; limit: string; status?: string; search?: string; totalAmount?: string }) {
   const params: string[] = [];
 
   // Phân trang
@@ -144,6 +150,12 @@ export function buildODataOutboundOrdersQuery({ page, limit, status, search }: {
     const searchFilter = `contains(customer/name,'${search}')`;
     filter += filter ? ` and ${searchFilter}` : searchFilter;
   }
+
+    // Lọc theo TotalAmount nhỏ hơn giá trị truyền vào
+    if (totalAmount) {
+      const amountFilter = `TotalAmount lt ${totalAmount}`;
+      filter += filter ? ` and ${amountFilter}` : amountFilter;
+    }
 
   if (filter) {
     params.push(`$filter=${encodeURIComponent(filter)}`);

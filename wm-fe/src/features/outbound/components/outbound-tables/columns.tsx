@@ -30,6 +30,7 @@ export const columns: ColumnDef<OutboundOrder>[] = [
   },
   {
     accessorKey: 'status',
+    id: 'status',
     header: 'Trạng thái',
     cell: ({ cell }) => {
       const status = cell.getValue<OutboundOrder['status']>();
@@ -52,6 +53,7 @@ export const columns: ColumnDef<OutboundOrder>[] = [
   },
   {
     accessorKey: 'totalAmount',
+    id: 'totalAmount',
     header: 'Tổng tiền',
     cell: ({ cell }) => <div>{cell.getValue<OutboundOrder['totalAmount']>()}</div>,
     meta: {
