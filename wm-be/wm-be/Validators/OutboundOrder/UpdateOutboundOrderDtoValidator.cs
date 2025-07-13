@@ -65,23 +65,23 @@ namespace wm_be.Validators.OutboundOrder
                 .IsInEnum()
                 .WithMessage("Trạng thái đơn xuất kho không hợp lệ");
 
-            // Validate ApprovedById (nullable)
-            RuleFor(x => x.ApprovedById)
-                .NotEqual(Guid.Empty)
-                .WithMessage("ID người duyệt không hợp lệ")
-                .When(x => x.ApprovedById.HasValue);
+            //// Validate ApprovedById (nullable)
+            //RuleFor(x => x.ApprovedById)
+            //    .NotEqual(Guid.Empty)
+            //    .WithMessage("ID người duyệt không hợp lệ")
+            //    .When(x => x.ApprovedById.HasValue);
 
-            // Business rule: Nếu status là Approved thì phải có ApprovedById
-            RuleFor(x => x.ApprovedById)
-                .NotNull()
-                .WithMessage("Phải có người duyệt khi trạng thái là đã duyệt")
-                .When(x => x.Status == TransferStatus.Approved);
+            //// Business rule: Nếu status là Approved thì phải có ApprovedById
+            //RuleFor(x => x.ApprovedById)
+            //    .NotNull()
+            //    .WithMessage("Phải có người duyệt khi trạng thái là đã duyệt")
+            //    .When(x => x.Status == TransferStatus.Approved);
 
             // Business rule: Nếu đã có ApprovedById thì Status không được là Pending
-            RuleFor(x => x.Status)
-                .NotEqual(TransferStatus.Pending)
-                .WithMessage("Trạng thái không thể là Pending khi đã có người duyệt")
-                .When(x => x.ApprovedById.HasValue);
+            //RuleFor(x => x.Status)
+            //    .NotEqual(TransferStatus.Pending)
+            //    .WithMessage("Trạng thái không thể là Pending khi đã có người duyệt")
+            //    .When(x => x.ApprovedById.HasValue);
         }
 
         private bool BeValidTimestamp(long timestamp)

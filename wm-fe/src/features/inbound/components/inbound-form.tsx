@@ -24,10 +24,14 @@ import * as z from 'zod';
 import { type InboundOrderFormValues, inboundOrderFormSchema } from '@/lib/validations';
 import { toast } from 'sonner';
 import { useEffect, useState } from 'react';
-import { Supplier } from '@/models/models';
+import { Supplier, User, Zone } from '@/models/models';
 import { getSuppliers } from '@/services/supplier';
 import { buildODataQuery } from '@/lib/utils';
 import { Switch } from '@/components/ui/switch';
+import { getUsers } from '@/services/user';
+import { createInboundOrder, createInboundOrderFromFile, removeInboundOrder, updateInboundOrder } from '@/services/inboundOrder';
+import { useRouter } from 'next/navigation';
+import { getZones } from '@/services/zone';
 
 export default function InboundOrderForm({
   initialData,
@@ -41,13 +45,17 @@ export default function InboundOrderForm({
   const defaultValues = {
     supplierId: initialData?.supplierId || '',
     code: initialData?.code || '',
+    productSerialNumber: initialData?.productSerialNumber || '',
+    zoneId: initialData?.zoneId || '',
+    quantity: initialData?.quantity || '',
     status: initialData?.status ?? 0,
-    totalAmount: initialData?.totalAmount ?? '',
+    totalAmount: String(initialData?.totalAmount) ?? '',
     expectedDate: initialData?.expectedDate ? initialData.expectedDate.slice(0, 10) : '',
     receivedDate: initialData?.receivedDate ? initialData.receivedDate.slice(0, 10) : '',
     note: initialData?.note || '',
     createdById: initialData?.createdById || '',
     approvedById: initialData?.approvedById || '',
+    file: undefined,
   };
 
   const form = useForm<z.infer<typeof inboundOrderFormSchema>>({
@@ -56,59 +64,120 @@ export default function InboundOrderForm({
   });
 
   const [suppliers, setSuppliers] = useState<Supplier[]>([]);
+  const [users, setUsers] = useState<User[]>([]);
+  const [zones, setZones] = useState<any[]>([]);
   const [showFileInput, setShowFileInput] = useState(false);
-
+  const router = useRouter();
+  // Lấy thông tin mẫu
   useEffect(() => {
     const fetchData = async () => {
-      // Lấy danh sách nhà cung cấp
       const queryString = buildODataQuery({
         page: '1',
         limit: '100',
         status: '',
         search: '',
       });
-      const data = await getSuppliers(queryString);
-      setSuppliers(data);
+      const dataSupplier = await getSuppliers(queryString);
+      const dataUser = await getUsers(queryString);
+      const allData = await getZones();
+      setSuppliers(dataSupplier);
+      setUsers(dataUser)
+      setZones(allData);
     };
     fetchData();
   }, []);
-  const watchedFile = form.watch('file');
 
   useEffect(() => {
-    if (watchedFile) {
-      console.log('Watched file:', watchedFile);
-      console.log('File name:', watchedFile.name);
-      console.log('File size:', watchedFile.size);
-    }
-  }, [watchedFile]);
+    form.reset(defaultValues);
+  }, [initialData, suppliers, users]);
 
-  function onSubmit(values: InboundOrderFormValues) {
-    console.log('Update: ', values);
-  }
-
+  // Remove đơn hàng
   const handleDelete = async () => {
     try {
+      await removeInboundOrder(id);
       toast.success('Xóa đơn nhập hàng thành công');
+      router.push('dashboard/inbound-order')
     } catch (error: any) {
       const message = typeof error === 'string' ? error : error?.message || 'Có lỗi xảy ra';
       toast.error(message);
     }
   };
 
+  async function onSubmit(values: InboundOrderFormValues) {
+    try {
+      if (id === "new") {
+        if (!showFileInput) {
+          await createInboundOrder({
+            code: values.code,
+            supplierId: values.supplierId,
+            totalAmount: Number(values.totalAmount),
+            expectedDate: Math.floor(new Date(values.expectedDate).getTime() / 1000),
+            receivedDate: Math.floor(new Date(values.receivedDate).getTime() / 1000),
+            note: values.note || '',
+            status: Number(values.status),
+            createdById: values.createdById,
+            approvedById: values.approvedById,
+            zoneId: values.zoneId,
+            productSerialNumber: values.productSerialNumber,
+            quantity: Number(values.quantity)
+          });
+        } else {
+          await createInboundOrderFromFile({
+            code: values.code,
+            supplierId: values.supplierId,
+            totalAmount: Number(values.totalAmount),
+            expectedDate: Math.floor(new Date(values.expectedDate).getTime() / 1000),
+            receivedDate: Math.floor(new Date(values.receivedDate).getTime() / 1000),
+            note: values.note || '',
+            status: Number(values.status),
+            createdById: values.createdById,
+            approvedById: values.approvedById,
+            fileItem: values.file
+          });
+        }
+
+        toast.success('Thêm mới đơn hàng thành công');
+        router.push('/dashboard/inbound-order');
+      } else {
+        await updateInboundOrder({
+          id: id,
+          code: values.code,
+          supplierId: values.supplierId,
+          totalAmount: Number(values.totalAmount),
+          expectedDate: Math.floor(new Date(values.expectedDate).getTime() / 1000),
+          receivedDate: Math.floor(new Date(values.receivedDate).getTime() / 1000),
+          note: values.note || '',
+          status: Number(values.status),
+          createdById: values.createdById,
+          approvedById: values.approvedById,
+        })
+        toast.success('Cập nhật đơn hàng thành công');
+        window.location.reload();
+      }
+    } catch (error: any) {
+      const message = typeof error === 'string'
+        ? error
+        : error?.message || 'Có lỗi xảy ra';
+      toast.error(message || 'Thêm mới sản phẩm thất bại');
+    }
+  }
   return (
     <Card className='mx-auto w-full'>
       <CardHeader>
         <CardTitle className='text-left text-2xl font-bold'>{pageTitle}</CardTitle>
-        <div className="mb-4 flex items-center gap-2">
-          <Switch
-            checked={showFileInput}
-            onCheckedChange={setShowFileInput}
-            id="toggle-file-input"
-          />
-          <label htmlFor="toggle-file-input" className="cursor-pointer select-none">
-            Thêm danh sách nhập hàng từ file
-          </label>
-        </div>
+        {
+          id === "new" &&
+          <div className="mb-4 flex items-center gap-2">
+            <Switch
+              checked={showFileInput}
+              onCheckedChange={setShowFileInput}
+              id="toggle-file-input"
+            />
+            <label htmlFor="toggle-file-input" className="cursor-pointer select-none">
+              Thêm danh sách nhập hàng từ file
+            </label>
+          </div>
+        }
       </CardHeader>
       <CardContent>
         <Form {...form}>
@@ -225,6 +294,108 @@ export default function InboundOrderForm({
                   </FormItem>
                 )}
               />
+              <FormField
+                control={form.control}
+                name='createdById'
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Người tạo đơn</FormLabel>
+                    <FormControl>
+                      <Select value={field.value} onValueChange={field.onChange}>
+                        <SelectTrigger className='w-full'>
+                          <SelectValue placeholder='Chọn người tạo đơn' />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {users.map((user) => (
+                            <SelectItem key={user.id} value={user.id}>
+                              {user.fullName}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name='approvedById'
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Người xác nhận</FormLabel>
+                    <FormControl>
+                      <Select value={field.value} onValueChange={field.onChange}>
+                        <SelectTrigger className='w-full'>
+                          <SelectValue placeholder='Chọn người xác nhận' />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {users.map((user) => (
+                            <SelectItem key={user.id} value={user.id}>
+                              {user.fullName}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              {!showFileInput && id === "new" && (
+                <>
+                  <FormField
+                    control={form.control}
+                    name='productSerialNumber'
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Mã sản phẩm</FormLabel>
+                        <FormControl>
+                          <Input placeholder='Nhập mã sản phẩm' {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name='zoneId'
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Khu vực</FormLabel>
+                        <FormControl>
+                          <Select value={field.value} onValueChange={field.onChange}>
+                            <SelectTrigger className='w-full'>
+                              <SelectValue placeholder='Chọn khu vực' />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {zones.map((zone) => (
+                                <SelectItem key={zone.id} value={zone.id}>
+                                  {zone.name}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name='quantity'
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Số lượng</FormLabel>
+                        <FormControl>
+                          <Input placeholder='Nhập số lượng' {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </>
+              )}
               {showFileInput && (
                 <FormField
                   control={form.control}
@@ -249,7 +420,7 @@ export default function InboundOrderForm({
             </div>
             <div className='flex justify-start gap-2'>
               <Button type='submit'>Lưu phiếu nhập</Button>
-              {id && (
+              {id !== "new" && (
                 <Button type='button' onClick={handleDelete}>Xóa</Button>
               )}
             </div>

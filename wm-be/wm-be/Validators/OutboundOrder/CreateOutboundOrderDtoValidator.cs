@@ -71,17 +71,17 @@ namespace wm_be.Validators.OutboundOrder
                 .WithMessage("ID người duyệt không hợp lệ")
                 .When(x => x.ApprovedById.HasValue);
 
-            // Business rule: Nếu status là Approved thì phải có ApprovedById
-            RuleFor(x => x.ApprovedById)
-                .NotNull()
-                .WithMessage("Phải có người duyệt khi trạng thái là đã duyệt")
-                .When(x => x.Status == TransferStatus.Approved);
+            #region Product
+            RuleFor(x => x.ProductSerialNumber)
+                .NotEmpty().WithMessage("Số serial sản phẩm không được để trống")
+                .MaximumLength(100).WithMessage("Số serial không được vượt quá 100 ký tự");
 
-            // Business rule: Nếu đã có ApprovedById thì Status không được là Pending
-            RuleFor(x => x.Status)
-                .NotEqual(TransferStatus.Pending)
-                .WithMessage("Trạng thái không thể là Pending khi đã có người duyệt")
-                .When(x => x.ApprovedById.HasValue);
+            RuleFor(x => x.ZoneId)
+                .NotEqual(Guid.Empty).WithMessage("Khu vực lưu trữ không hợp lệ");
+
+            RuleFor(x => x.Quantity)
+                .GreaterThan(0).WithMessage("Số lượng sản phẩm phải lớn hơn 0");
+            #endregion
         }
 
         private bool BeValidTimestamp(long timestamp)

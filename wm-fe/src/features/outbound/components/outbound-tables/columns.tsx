@@ -5,6 +5,7 @@ import { DataTableColumnHeader } from '@/components/ui/table/data-table-column-h
 import { Column, ColumnDef } from '@tanstack/react-table';
 import { CellAction } from './cell-action';
 import { OutboundOrder } from '@/models/models';
+import { formatDate2 } from '@/lib/format';
 
 export const columns: ColumnDef<OutboundOrder>[] = [
   {
@@ -13,6 +14,7 @@ export const columns: ColumnDef<OutboundOrder>[] = [
       <DataTableColumnHeader column={column} title='Mã phiếu xuất' />
     ),
     cell: ({ cell }) => <div>{cell.getValue<OutboundOrder['code']>()}</div>,
+    enableSorting: false
   },
   {
     accessorKey: 'customer.name',
@@ -74,7 +76,10 @@ export const columns: ColumnDef<OutboundOrder>[] = [
   {
     accessorKey: 'shippedDate',
     header: 'Ngày giao',
-    cell: ({ cell }) => <div>{cell.getValue<OutboundOrder['shippedDate']>()}</div>,
+    cell: ({ cell }) => {
+      const value = cell.getValue<OutboundOrder['shippedDate']>();
+      return <div>{formatDate2(value)}</div>;
+    },
   },
   {
     accessorKey: 'note',
@@ -89,22 +94,34 @@ export const columns: ColumnDef<OutboundOrder>[] = [
   {
     accessorKey: 'approvedById',
     header: 'Người duyệt',
-    cell: ({ cell }) => <div>{cell.getValue<OutboundOrder['approvedById']>()}</div>,
+    cell: ({ cell }) => {
+      const value = cell.getValue<OutboundOrder['approvedById']>();
+      return <div>{value ? value : 'Trống'}</div>;
+    },
   },
   {
     accessorKey: 'approvedAt',
     header: 'Ngày duyệt',
-    cell: ({ cell }) => <div>{cell.getValue<OutboundOrder['approvedAt']>()}</div>,
+    cell: ({ cell }) => {
+      const value = cell.getValue<OutboundOrder['approvedAt']>();
+      return <div>{formatDate2(value)}</div>;
+    },
   },
   {
     accessorKey: 'createdAt',
     header: 'Ngày tạo',
-    cell: ({ cell }) => <div>{cell.getValue<OutboundOrder['createdAt']>()}</div>,
+    cell: ({ cell }) => {
+      const value = cell.getValue<OutboundOrder['createdAt']>();
+      return <div>{formatDate2(value)}</div>;
+    },
   },
   {
     accessorKey: 'updatedAt',
     header: 'Ngày cập nhật',
-    cell: ({ cell }) => <div>{cell.getValue<OutboundOrder['updatedAt']>()}</div>,
+    cell: ({ cell }) => {
+      const value = cell.getValue<OutboundOrder['updatedAt']>();
+      return <div>{formatDate2(value)}</div>;
+    },
   },
   {
     id: 'Thao tác',

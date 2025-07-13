@@ -89,8 +89,6 @@ export type InboundOrderItem = {
   zoneId: string;
   quantity: number;
   unitPrice: number;
-  batchNumber: string;
-  expiryDate: string | null;
 };
 
   
@@ -138,7 +136,6 @@ export type InboundOrderItem = {
     zoneId: string;
     quantity: number;
     unitPrice: number;
-    batchNumber: string;
   };
   
   export type Customer = {
