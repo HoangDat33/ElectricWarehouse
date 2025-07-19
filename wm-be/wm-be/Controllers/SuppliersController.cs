@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.OData.Query;
 using wm_be.Databases.Models;
 using wm_be.Services.Suppliers;
 
@@ -15,15 +16,14 @@ namespace wm_be.Controllers
             _supplierService = supplierService;
         }
 
-        // GET: api/Supplier
         [HttpGet]
+        [EnableQuery(PageSize = 20, MaxTop = 100)]
         public async Task<IActionResult> GetAll()
         {
             var suppliers = await _supplierService.GetAllAsync();
             return Ok(suppliers);
         }
 
-        // GET: api/Supplier/{id}
         [HttpGet("{id}")]
         public async Task<IActionResult> GetById(Guid id)
         {
@@ -31,7 +31,6 @@ namespace wm_be.Controllers
             return supplier == null ? NotFound() : Ok(supplier);
         }
 
-        // POST: api/Supplier
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] Supplier supplier)
         {
@@ -39,7 +38,6 @@ namespace wm_be.Controllers
             return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
         }
 
-        // PUT: api/Supplier
         [HttpPut]
         public async Task<IActionResult> Update([FromBody] Supplier supplier)
         {
@@ -47,7 +45,6 @@ namespace wm_be.Controllers
             return success ? Ok() : NotFound();
         }
 
-        // DELETE: api/Supplier/{id}
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(Guid id)
         {

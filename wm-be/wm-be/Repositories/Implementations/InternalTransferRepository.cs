@@ -1,21 +1,36 @@
-﻿using System;
+﻿using AutoMapper;
 using Microsoft.EntityFrameworkCore;
 using wm_be.Databases.Models;
+using wm_be.Repositories.Interfaces;
+using wm_be.Services.InternalTransfers;
 
-namespace wm_be.Services.InternalTransfers
+namespace wm_be.Repositories.Implementations
 {
-    public class InternalTransferService : IInternalTransferService
+    public class InternalTransferRepository : BaseRepository, IInternalTransferRepository
     {
-        private readonly WarehouseManagementDbContext _context;
-
-        public InternalTransferService(WarehouseManagementDbContext context)
+        public InternalTransferRepository(WarehouseManagementDbContext context, IMapper mapper) : base(context, mapper)
         {
-            _context = context;
+        }
+
+        public async Task<InternalTransfer> CreateAsync(InternalTransfer transfer)
+        {
+            _context.InternalTransfers.Add(transfer);
+            await _context.SaveChangesAsync();
+            return transfer;
+        }
+
+        public async Task<bool> DeleteAsync(Guid id)
+        {
+            var existing = await _context.InternalTransfers.FindAsync(id);
+            if (existing == null) return false;
+
+            _context.InternalTransfers.Remove(existing);
+            await _context.SaveChangesAsync();
+            return true;
         }
 
         public async Task<IEnumerable<InternalTransfer>> GetAllAsync()
         {
-            Console.WriteLine("GET CUSTOMER: .....");
             return await _context.InternalTransfers
                 .Include(t => t.InternalTransferItems)
                 .ToListAsync();
@@ -26,13 +41,6 @@ namespace wm_be.Services.InternalTransfers
             return await _context.InternalTransfers
                 .Include(t => t.InternalTransferItems)
                 .FirstOrDefaultAsync(t => t.Id == id);
-        }
-
-        public async Task<InternalTransfer> CreateAsync(InternalTransfer transfer)
-        {
-            _context.InternalTransfers.Add(transfer);
-            await _context.SaveChangesAsync();
-            return transfer;
         }
 
         public async Task<InternalTransfer?> UpdateAsync(Guid id, InternalTransfer updated)
@@ -54,16 +62,6 @@ namespace wm_be.Services.InternalTransfers
 
             await _context.SaveChangesAsync();
             return existing;
-        }
-
-        public async Task<bool> DeleteAsync(Guid id)
-        {
-            var existing = await _context.InternalTransfers.FindAsync(id);
-            if (existing == null) return false;
-
-            _context.InternalTransfers.Remove(existing);
-            await _context.SaveChangesAsync();
-            return true;
         }
     }
 }

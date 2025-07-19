@@ -201,7 +201,7 @@ namespace wm_be.Databases
 
             // Seed Internal Transfer Items
             modelBuilder.Entity<InternalTransferItem>().HasData(
-                new InternalTransferItem { Id = Guid.Parse("77777777-7777-7777-7777-777777777777"), InternalTransferId = Guid.Parse("66666666-6666-6666-6666-666666666666"), ProductID = Guid.Parse("44444444-4444-4444-4444-444444444444"), FormZoneID = Guid.Parse("77777777-7777-7777-7777-777777777777"), ToZoneID = Guid.Parse("77777777-7777-7777-7777-777777777778"), Quantity = 50, Batch = "Batch001" }
+                new InternalTransferItem { Id = Guid.Parse("77777777-7777-7777-7777-777777777777"), InternalTransferId = Guid.Parse("66666666-6666-6666-6666-666666666666"), ProductID = Guid.Parse("44444444-4444-4444-4444-444444444444"), FormZoneID = Guid.Parse("77777777-7777-7777-7777-777777777777"), ToZoneID = Guid.Parse("77777777-7777-7777-7777-777777777778"), Quantity = 50 }
             );
 
             // Seed Product Locations

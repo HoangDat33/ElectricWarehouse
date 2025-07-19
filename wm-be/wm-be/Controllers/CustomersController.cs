@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.OData.Query;
 using wm_be.Databases.Models;
 using wm_be.Services.Customers;
 
@@ -17,6 +18,7 @@ namespace wm_be.Controllers
 
         // GET: api/Customer
         [HttpGet]
+        [EnableQuery(PageSize = 20, MaxTop = 100)]
         public async Task<IActionResult> GetAll()
         {
             var customers = await _customerService.GetAllAsync();

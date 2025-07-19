@@ -18,3 +18,4 @@ namespace wm_be.Databases.Models
         public DateTime? DeletedAt { get; set; }
     }
 }
+
