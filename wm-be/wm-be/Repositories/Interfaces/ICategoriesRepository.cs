@@ -5,7 +5,7 @@ namespace wm_be.Repositories.Interfaces
 {
     public interface ICategoriesRepository
     {
-        Task<List<CategoryDto>> GetAllAsync();
+        Task<IQueryable<CategoryDto>> GetAllAsync();
         Task<CategoryDto?> GetByIdAsync(Guid id);
         Task<Category?> CreateAsync(CreateCategoryRequestDto category);
         Task<CategoryDto?> UpdateAsync(UpdateCategoryRequestDto categoriesDto);

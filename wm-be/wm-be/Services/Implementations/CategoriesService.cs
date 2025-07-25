@@ -27,7 +27,7 @@ namespace wm_be.Services.Implementations
             return await _repo.DeleteAsync(id);
         }
 
-        public async Task<List<CategoryDto>> GetAllAsync()
+        public async Task<IQueryable<CategoryDto>> GetAllAsync()
         {
             return await _repo.GetAllAsync();
         }

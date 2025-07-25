@@ -1,11 +1,12 @@
 import { API_ENDPOINTS } from "@/constants/api_endpoint";
 import { get, post, del, put } from "./api";
 
-export const getProducts = async (
+export const getProducts = async ( query: string
 ) => {
   try {
-    const response = await get(API_ENDPOINTS.PRODUCT_LIST);
-    return response;
+    const prefix = query.startsWith('?') ? '' : '?';
+    const response = await get(API_ENDPOINTS.PRODUCT_LIST  + prefix + query);
+    return response.data;
   } catch (error: any) {
     throw new Error(error?.message || 'Lỗi gọi API getProducts');
   }

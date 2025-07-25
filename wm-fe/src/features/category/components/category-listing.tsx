@@ -4,18 +4,29 @@ import { columns } from './category-tables/columns';
 import { getCategory } from '@/services/category';
 import { CategoryTable } from './category-tables';
 import { Category } from '@/models/models';
+import { useQueryState } from 'nuqs';
+import { buildODataCategoriesQuery } from '@/lib/utils';
 
 export default function CategoryListingPage() {
   const [totalItem, setTotalItem] = useState(0);
   const [categories, setCategories] = useState<Category[]>([]);
-
+  const [search] = useQueryState('name');
+  const [page] = useQueryState('page', { defaultValue: '1' });
+  const [limit] = useQueryState('perPage', { defaultValue: '10' });
+  const [status] = useQueryState('status');
   useEffect(() => {
     const fetchCategories = async () => {
       try {
-        const response = await getCategory();
-        if (response.data.success && Array.isArray(response.data.data)) {
-          setCategories(response.data.data);
-          setTotalItem(response.data.data.length);
+        const queryString = buildODataCategoriesQuery({
+          page: page ?? undefined,
+          limit: limit ?? undefined,
+          status: status ?? undefined,
+          search: search ?? undefined,
+        });
+        const data = await getCategory(queryString);
+        if (data) {
+          setCategories(data);
+          setTotalItem(data.length);
         } else {
           setCategories([]);
           setTotalItem(0);
@@ -27,7 +38,7 @@ export default function CategoryListingPage() {
       }
     };
     fetchCategories();
-  }, []);
+  }, [search, page, limit, status]);
 
   return (
     <CategoryTable

@@ -47,10 +47,9 @@ namespace wm_be.Controllers
         }
         [HttpGet("list")]
         [EnableQuery(PageSize = 20, MaxTop = 100)]
-        public async Task<IActionResult> GetAll()
+        public async Task<IQueryable<CategoryDto>> GetAll()
         {
-            var categories = await _categoriesService.GetAllAsync();
-            return ApiResponse<List<CategoryDto>>.ApiOk(categories, "Lấy danh sách danh mục thành công");
+            return await _categoriesService.GetAllAsync();
         }
 
         [HttpGet("detail/{id}")]

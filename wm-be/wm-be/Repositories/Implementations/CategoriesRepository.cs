@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using AutoMapper.QueryableExtensions;
 using Microsoft.EntityFrameworkCore;
 using wm_be.Databases.Models;
 using wm_be.DTOs.Category;
@@ -42,14 +43,15 @@ namespace wm_be.Repositories.Implementations
             return true;
         }
 
-        public async Task<List<CategoryDto>> GetAllAsync()
+        public Task<IQueryable<CategoryDto>> GetAllAsync()
         {
-            var categories = await _context.Categories
+            var query = _context.Categories
                 .Where(p => p.DeletedAt == null)
-                .ToListAsync();
+                .ProjectTo<CategoryDto>(_mapper.ConfigurationProvider);
 
-            return _mapper.Map<List<CategoryDto>>(categories);
+            return Task.FromResult(query);
         }
+
 
         public async Task<CategoryDto?> GetByIdAsync(Guid id)
         {

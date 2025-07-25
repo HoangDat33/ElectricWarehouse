@@ -35,7 +35,7 @@ namespace wm_be.Services.Implementations
             return await _productRepository.DeleteAsync(id);
         }
 
-        public async Task<List<ProductDto>> GetAllAsync()
+        public async Task<IQueryable<ProductDto>> GetAllAsync()
         {
             return await _productRepository.GetAllAsync();
         }

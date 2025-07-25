@@ -1,13 +1,17 @@
 import { API_ENDPOINTS } from "@/constants/api_endpoint";
 import { get, post, del, put } from "@/services/api";
 
-export const getCategory = async () => {
+export const getCategory = async (query: string) => {
   try {
-    return await get(API_ENDPOINTS.CATEGORY_LIST);
+    const prefix = query.startsWith('?') ? '' : '?';
+    const url = `${API_ENDPOINTS.CATEGORY_LIST}${prefix}${query}`;
+    const response = await get(url);
+    return response.data;
   } catch (error: any) {
     throw new Error(error?.message || 'Lỗi gọi API getCategory');
   }
 };
+
 
 export const getCategoryById = async (id: string) => {
   try {

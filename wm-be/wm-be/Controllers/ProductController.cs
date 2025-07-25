@@ -51,10 +51,9 @@ namespace wm_be.Controllers
 
         [HttpGet("list")]
         [EnableQuery(PageSize = 20, MaxTop = 100)]
-        public async Task<IActionResult> GetAll()
+        public async Task<IQueryable<ProductDto>> GetAll()
         {
-            var products = await _productService.GetAllAsync();
-            return ApiResponse<object>.ApiOk(products, "Lấy danh sách sản phẩm thành công");
+            return await _productService.GetAllAsync();
         }
 
         [HttpGet("detail/{id}")]
