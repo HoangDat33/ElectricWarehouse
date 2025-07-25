@@ -47,11 +47,12 @@ namespace wm_be.Repositories.Implementations
             return await _context.SaveChangesAsync() > 0;
         }
 
-        public async Task<List<Supplier>> GetAllAsync()
+        public Task<IQueryable<Supplier>> GetAllAsync()
         {
-            return await _context.Suppliers
-                .Where(s => s.DeletedAt == null)
-                .ToListAsync();
+            var query = _context.Suppliers
+                .Where(s => s.DeletedAt == null);
+
+            return Task.FromResult(query);
         }
 
         public async Task<Supplier?> GetByIdAsync(Guid id)

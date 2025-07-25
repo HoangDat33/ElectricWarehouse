@@ -5,7 +5,7 @@ namespace wm_be.Services.Customers
 {
     public interface ICustomerService
     {
-        Task<List<Customer>> GetAllAsync();
+        Task<IQueryable<Customer>> GetAllAsync();
         Task<Customer?> GetByIdAsync(Guid id);
         Task<Customer> CreateAsync(CreateCustomerDto customer);
         Task<bool> UpdateAsync(UpdateCustomerDto customer);

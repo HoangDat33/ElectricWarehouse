@@ -3,7 +3,8 @@ import { CustomerTable } from './customer-tables';
 import { columns } from './customer-tables/columns';
 import { useEffect, useState } from 'react';
 import { useQueryState } from 'nuqs';
-import { buildODataQuery } from '@/lib/utils';
+import { buildODataCustomersQuery } from '@/lib/utils';
+import { getCustomers } from '@/services/customer';
 
 export default function CustomerListingPage() {
 
@@ -16,21 +17,21 @@ export default function CustomerListingPage() {
   const [status] = useQueryState('status');
 
   useEffect(() => {
-    // const fetchCustomers = async () => {
-    //   try {
-    //     const queryString = buildODataQuery({
-    //       page: page ?? undefined,
-    //       limit: limit ?? undefined,
-    //       status: status ?? undefined,
-    //       search: search ?? undefined,
-    //     });
-    //     const data = await getUsers(queryString);
-    //     setData(data);
-    //   } catch (err) {
-    //     console.error("Error fetching users", err);
-    //   }
-    // };
-    // fetchCustomers();
+    const fetchCustomers = async () => {
+      try {
+        const queryString = buildODataCustomersQuery({
+          page: page ?? undefined,
+          limit: limit ?? undefined,
+          status: status ?? undefined,
+          search: search ?? undefined,
+        });
+        const data = await getCustomers(queryString);
+        setData(data);
+      } catch (err) {
+        console.error("Error fetching users", err);
+      }
+    };
+    fetchCustomers();
   }, [search, page, limit, status]);
 
   return (

@@ -47,11 +47,10 @@ namespace wm_be.Repositories.Implementations
             return await _context.SaveChangesAsync() > 0;
         }
 
-        public async Task<List<Customer>> GetAllAsync()
+        public Task<IQueryable<Customer>> GetAllAsync()
         {
-            return await _context.Customers
-               .Where(c => c.DeletedAt == null)
-               .ToListAsync();
+            var query = _context.Customers.Where(c => c.DeletedAt == null);
+            return Task.FromResult(query);
         }
 
         public async Task<Customer?> GetByIdAsync(Guid id)

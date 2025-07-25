@@ -101,10 +101,10 @@ export type InboundOrderItem = {
     phone: string;
     address: string;
     contactPerson: string;
-    supplierCode: string;
+    personCode: string;
     taxCode: string;
-    supplierType: string;
-    isActive: number;
+    type: string;
+    status: number;
     note: string;
     createdAt: string;
     updatedAt: string;
@@ -118,10 +118,10 @@ export type InboundOrderItem = {
     phone: string;
     address: string;
     contactPerson: string;
-    customerCode: string;
+    personCode: string;
     taxCode: string;
-    customerType: number;
-    isActive: boolean;
+    type: number;
+    status: number;
     note: string;
     createdAt: string;
     updatedAt: string;

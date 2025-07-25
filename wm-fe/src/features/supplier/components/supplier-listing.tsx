@@ -3,7 +3,8 @@ import { SupplierTable } from './supplier-tables';
 import { columns } from './supplier-tables/columns';
 import { useEffect, useState } from 'react';
 import { useQueryState } from 'nuqs';
-import { buildODataQuery } from '@/lib/utils';
+import { buildODataSuppliersQuery } from '@/lib/utils';
+import { getSuppliers } from '@/services/supplier';
 
 export default function SupplierListingPage() {
 
@@ -16,21 +17,21 @@ export default function SupplierListingPage() {
   const [status] = useQueryState('status');
 
   useEffect(() => {
-    // const fetchCustomers = async () => {
-    //   try {
-    //     const queryString = buildODataQuery({
-    //       page: page ?? undefined,
-    //       limit: limit ?? undefined,
-    //       status: status ?? undefined,
-    //       search: search ?? undefined,
-    //     });
-    //     const data = await getUsers(queryString);
-    //     setData(data);
-    //   } catch (err) {
-    //     console.error("Error fetching users", err);
-    //   }
-    // };
-    // fetchCustomers();
+    const fetchCustomers = async () => {
+      try {
+        const queryString = buildODataSuppliersQuery({
+          page: page ?? undefined,
+          limit: limit ?? undefined,
+          status: status ?? undefined,
+          search: search ?? undefined,
+        });
+        const data = await getSuppliers(queryString);
+        setData(data);
+      } catch (err) {
+        console.error("Error fetching users", err);
+      }
+    };
+    fetchCustomers();
   }, [search, page, limit, status]);
 
   return (

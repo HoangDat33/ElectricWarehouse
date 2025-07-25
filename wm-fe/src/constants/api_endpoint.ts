@@ -30,9 +30,15 @@ export const API_ENDPOINTS = {
 
     SUPPLIER_LIST: '/supplier',
     SUPPLIER_DETAIL: '/supplier',
+    SUPPLIER_CREATE: '/supplier/create',
+    SUPPLIER_UPDATE: '/supplier/update',
+    SUPPLIER_DELETE: '/supplier/delete',
 
     CUSTOMER_LIST: '/customer',
     CUSTOMER_DETAIL: '/customer',
+    CUSTOMER_CREATE: '/customer/create',
+    CUSTOMER_UPDATE: '/customer/update',
+    CUSTOMER_DELETE: '/customer/delete',
 
     ZONE_LIST: '/zones',
     ZONE_ODATA: '/zones/odata',

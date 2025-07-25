@@ -5,7 +5,18 @@ import { DataTableColumnHeader } from '@/components/ui/table/data-table-column-h
 import { Column, ColumnDef } from '@tanstack/react-table';
 import { CheckCircle2, XCircle, Phone, UserCircle, Mail, MapPin } from 'lucide-react';
 import { CellAction } from './cell-action';
-import { Customer, Supplier } from '@/models/models';
+import { Supplier } from '@/models/models';
+
+const supplierTypeMap: Record<number, string> = {
+  0: 'Nhà sản xuất',
+  1: 'Nhà phân phối',
+  2: 'Nhà bán buôn',
+  3: 'Nhà bán lẻ',
+  4: 'Nhà nhập khẩu',
+  5: 'Nhà xuất khẩu',
+  6: 'Nhà cung cấp dịch vụ',
+};
+
 
 export const columns: ColumnDef<Supplier>[] = [
   {
@@ -60,9 +71,9 @@ export const columns: ColumnDef<Supplier>[] = [
     cell: ({ cell }) => <div>{cell.getValue<Supplier['contactPerson']>()}</div>,
   },
   {
-    accessorKey: 'supplierCode',
+    accessorKey: 'personCode',
     header: 'Mã khách hàng',
-    cell: ({ cell }) => <div>{cell.getValue<Supplier['supplierCode']>()}</div>,
+    cell: ({ cell }) => <div>{cell.getValue<Supplier['personCode']>()}</div>,
   },
   {
     accessorKey: 'taxCode',
@@ -70,16 +81,21 @@ export const columns: ColumnDef<Supplier>[] = [
     cell: ({ cell }) => <div>{cell.getValue<Supplier['taxCode']>()}</div>,
   },
   {
-    accessorKey: 'supplierType',
-    header: 'Loại khách hàng',
-    cell: ({ cell }) => <div>{cell.getValue<Supplier['supplierType']>()}</div>,
+    accessorKey: 'type',
+    header: 'Loại nhà cung cấp',
+    cell: ({ cell }) => {
+      const value = cell.getValue<Supplier['type']>();
+      return <div>{supplierTypeMap[value as unknown as number] ?? 'Không xác định'}</div>;
+    },
   },
   {
-    accessorKey: 'isActive',
+    accessorKey: 'status',
     header: 'Trạng thái',
     cell: ({ cell }) => {
-      const isActive = cell.getValue<Supplier['isActive']>();
+      const status = cell.getValue<Supplier['status']>(); // 0 | 1
+      const isActive = status === 0;
       const Icon = isActive ? CheckCircle2 : XCircle;
+    
       return (
         <Badge variant={isActive ? 'default' : 'destructive'} className='flex items-center gap-1'>
           <Icon size={12} />
@@ -91,8 +107,8 @@ export const columns: ColumnDef<Supplier>[] = [
       label: 'Trạng thái',
       variant: 'multiSelect',
       options:  [
-        { label: 'Hoạt động', value: 'true' },
-        { label: 'Không hoạt động', value: 'false' },
+        { label: 'Hoạt động', value: '0' },
+        { label: 'Không hoạt động', value: '1' },
       ],
     },
     enableColumnFilter: true,

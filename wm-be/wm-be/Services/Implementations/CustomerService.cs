@@ -14,7 +14,7 @@ namespace wm_be.Services.Customers
             _repo = repo;
         }
 
-        public async Task<List<Customer>> GetAllAsync()
+        public async Task<IQueryable<Customer>> GetAllAsync()
         {
             return await _repo.GetAllAsync();
         }

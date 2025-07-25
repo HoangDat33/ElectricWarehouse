@@ -7,6 +7,16 @@ import { CheckCircle2, XCircle, Phone, UserCircle, Mail, MapPin } from 'lucide-r
 import { CellAction } from './cell-action';
 import { Customer } from '@/models/models';
 
+
+const customerTypeMap: Record<number, string> = {
+  0: 'Khách hàng cá nhân',
+  1: 'Doanh nghiệp (B2B)',
+  2: 'Đại lý bán lẻ',
+  3: 'Khách hàng VIP',
+  4: 'Tổ chức chính phủ / Nhà nước',
+  5: 'Khách nội bộ / dùng nội bộ',
+};
+
 export const columns: ColumnDef<Customer>[] = [
   {
     accessorKey: 'name',
@@ -60,9 +70,9 @@ export const columns: ColumnDef<Customer>[] = [
     cell: ({ cell }) => <div>{cell.getValue<Customer['contactPerson']>()}</div>,
   },
   {
-    accessorKey: 'customerCode',
+    accessorKey: 'personCode',
     header: 'Mã khách hàng',
-    cell: ({ cell }) => <div>{cell.getValue<Customer['customerCode']>()}</div>,
+    cell: ({ cell }) => <div>{cell.getValue<Customer['personCode']>()}</div>,
   },
   {
     accessorKey: 'taxCode',
@@ -70,16 +80,21 @@ export const columns: ColumnDef<Customer>[] = [
     cell: ({ cell }) => <div>{cell.getValue<Customer['taxCode']>()}</div>,
   },
   {
-    accessorKey: 'customerType',
+    accessorKey: 'type',
     header: 'Loại khách hàng',
-    cell: ({ cell }) => <div>{cell.getValue<Customer['customerType']>()}</div>,
+    cell: ({ cell }) => {
+      const value = cell.getValue<Customer['type']>();
+      return <div>{customerTypeMap[value as number] ?? 'Không xác định'}</div>;
+    },
   },
   {
-    accessorKey: 'isActive',
+    accessorKey: 'status',
     header: 'Trạng thái',
     cell: ({ cell }) => {
-      const isActive = cell.getValue<Customer['isActive']>();
+      const status = cell.getValue<Customer['status']>(); // 0 hoặc 1
+      const isActive = status === 0;
       const Icon = isActive ? CheckCircle2 : XCircle;
+  
       return (
         <Badge variant={isActive ? 'default' : 'destructive'} className='flex items-center gap-1'>
           <Icon size={12} />
@@ -90,14 +105,14 @@ export const columns: ColumnDef<Customer>[] = [
     meta: {
       label: 'Trạng thái',
       variant: 'multiSelect',
-      options:  [
-        { label: 'Hoạt động', value: 'true' },
-        { label: 'Không hoạt động', value: 'false' },
+      options: [
+        { label: 'Hoạt động', value: '0' },
+        { label: 'Không hoạt động', value: '1' },
       ],
     },
     enableColumnFilter: true,
     enableSorting: false
-  },
+  },  
   {
     accessorKey: 'note',
     header: 'Ghi chú',

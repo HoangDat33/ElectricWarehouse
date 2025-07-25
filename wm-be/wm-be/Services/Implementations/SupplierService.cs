@@ -13,7 +13,7 @@ namespace wm_be.Services.Suppliers
             _repo = repo;
         }
 
-        public async Task<List<Supplier>> GetAllAsync()
+        public async Task<IQueryable<Supplier>> GetAllAsync()
         {
             return await _repo.GetAllAsync();
         }

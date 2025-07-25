@@ -5,7 +5,7 @@ namespace wm_be.Repositories.Interfaces
 {
     public interface ISupplierRepository
     {
-        Task<List<Supplier>> GetAllAsync();
+        Task<IQueryable<Supplier>> GetAllAsync();
         Task<Supplier?> GetByIdAsync(Guid id);
         Task<Supplier> CreateAsync(CreateSupplierDto dto);
         Task<bool> UpdateAsync(UpdateSupplierDto dto);

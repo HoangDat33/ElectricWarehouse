@@ -201,3 +201,62 @@ export function buildODataOutboundOrderItemsQuery({ page, limit, status, search,
 
   return params.join('&');
 }
+
+
+export function buildODataCustomersQuery({ page, limit, status, search }: { page: string; limit: string; status?: string; search?: string }) {
+  const params: string[] = [];
+
+  // Phân trang
+  const skip = (parseInt(page) - 1) * parseInt(limit);
+  params.push(`$top=${limit}`);
+  params.push(`$skip=${skip}`);
+
+  // Lọc status
+  let filter = '';
+  if (status) {
+    filter += `Status eq ${status}`;
+  }
+
+  if (search) {
+    const searchFilter = `contains(Name,'${search}')`;
+    filter += filter ? ` and ${searchFilter}` : searchFilter;
+  }
+
+  if (filter) {
+    params.push(`$filter=${encodeURIComponent(filter)}`);
+  }
+
+  // Thêm sắp xếp nếu cần
+  // params.push(`$orderby=CreatedAt desc`);
+
+  return params.join('&');
+}
+
+export function buildODataSuppliersQuery({ page, limit, status, search }: { page: string; limit: string; status?: string; search?: string }) {
+  const params: string[] = [];
+
+  // Phân trang
+  const skip = (parseInt(page) - 1) * parseInt(limit);
+  params.push(`$top=${limit}`);
+  params.push(`$skip=${skip}`);
+
+  // Lọc status
+  let filter = '';
+  if (status) {
+    filter += `Status eq ${status}`;
+  }
+
+  if (search) {
+    const searchFilter = `contains(Name,'${search}')`;
+    filter += filter ? ` and ${searchFilter}` : searchFilter;
+  }
+
+  if (filter) {
+    params.push(`$filter=${encodeURIComponent(filter)}`);
+  }
+
+  // Thêm sắp xếp nếu cần
+  // params.push(`$orderby=CreatedAt desc`);
+
+  return params.join('&');
+}
