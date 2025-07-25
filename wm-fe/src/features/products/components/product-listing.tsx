@@ -5,6 +5,8 @@ import { getProducts } from '@/services/products';
 import { ProductTable } from './product-tables';
 import { columns } from './product-tables/columns';
 import { Product } from '@/models/models';
+import { useQueryState } from 'nuqs';
+import { buildODataProductsQuery } from '@/lib/utils';
 // import { getCategories } from '@/services/categories';
 
 export default function ProductListingPage() {
@@ -12,13 +14,23 @@ export default function ProductListingPage() {
   const [totalItem, setTotalItem] = useState(0);
   const [categories, setCategories] = useState<any[]>([]);
 
+  const [search] = useQueryState('name');
+  const [page] = useQueryState('page', { defaultValue: '1' });
+  const [limit] = useQueryState('perPage', { defaultValue: '10' });
+  const [status] = useQueryState('status');
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const response = await getProducts();
-        if (response.data.success && Array.isArray(response.data.data)) {
-          setProducts(response.data.data);
-          setTotalItem(response.data.data.length); 
+        const queryString = buildODataProductsQuery({
+          page: page ?? undefined,
+          limit: limit ?? undefined,
+          status: status ?? undefined,
+          search: search ?? undefined,
+        });
+        const data = await getProducts(queryString);
+        if (data) {
+          setProducts(data); 
+          setTotalItem(data.length); 
         }
       } catch (err) {
         console.error('Error fetching products', err);
@@ -27,7 +39,7 @@ export default function ProductListingPage() {
       }
     };
     fetchProducts();
-  }, []);
+  }, [search, page, limit, status]);
 
   const categoryOptions = useMemo(
     () =>

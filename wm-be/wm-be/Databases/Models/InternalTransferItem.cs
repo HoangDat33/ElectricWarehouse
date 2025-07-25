@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using static wm_be.Databases.Models.Enums;
 
 namespace wm_be.Databases.Models
 {
@@ -14,8 +15,8 @@ namespace wm_be.Databases.Models
         public Guid ProductID { get; set; } // Foreign key to Product
         public Guid FormZoneID { get; set; } // Foreign key to Zone
         public Guid ToZoneID { get; set; } // Foreign key to Zone
+        public string ItemNote { get; set; } // Note cho từng item
+        public TransferStatus Status { get; set; }
         public int Quantity { get; set; } // Số lượng hàng hóa chuyển
-        public string Batch { get; set; } // Lô hàng (nếu có)
-
     }
 }

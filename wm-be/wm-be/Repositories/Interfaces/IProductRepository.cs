@@ -5,7 +5,7 @@ namespace wm_be.Repositories.Interfaces
 {
     public interface IProductRepository
     {
-        Task<List<ProductDto>> GetAllAsync();
+        Task<IQueryable<ProductDto>> GetAllAsync();
         Task<ProductDto?> GetByIdAsync(Guid id);
         Task<Product?> CreateAsync(CreateProductRequestDto product);
         Task<ProductDto?> UpdateAsync(UpdateProductRequestDto productDto);

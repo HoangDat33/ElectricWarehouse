@@ -81,6 +81,10 @@ namespace wm_be.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("ContactPerson")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
@@ -95,9 +99,26 @@ namespace wm_be.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Note")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PersonCode")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Phone")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TaxCode")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("int");
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime2");
@@ -111,30 +132,48 @@ namespace wm_be.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-333333333340"),
                             Address = "123 Nguyễn Huệ, TP.HCM",
+                            ContactPerson = "Nguyễn Văn A",
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "tgdd@mail.com",
                             Name = "Cửa hàng Thế Giới Di Động",
+                            Note = "Khách hàng lớn tại miền Nam",
+                            PersonCode = "P001",
                             Phone = "0901000008",
+                            Status = 0,
+                            TaxCode = "TGD123456",
+                            Type = 0,
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-333333333341"),
                             Address = "45 Lê Lợi, Hà Nội",
+                            ContactPerson = "Trần Thị B",
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "fptshop@mail.com",
                             Name = "Công ty FPT Shop",
+                            Note = "Đối tác chiến lược miền Bắc",
+                            PersonCode = "P002",
                             Phone = "0901000009",
+                            Status = 0,
+                            TaxCode = "FPT987654",
+                            Type = 1,
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-333333333342"),
                             Address = "78 Trần Phú, Đà Nẵng",
+                            ContactPerson = "Lê Văn C",
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "cellphones@mail.com",
                             Name = "Cửa hàng CellphoneS",
+                            Note = "Khách hàng thường xuyên miền Trung",
+                            PersonCode = "P003",
                             Phone = "0901000010",
+                            Status = 0,
+                            TaxCode = "CPS567890",
+                            Type = 2,
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         });
                 });
@@ -513,20 +552,23 @@ namespace wm_be.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("Batch")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<Guid>("FormZoneID")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("InternalTransferId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("ItemNote")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<Guid>("ProductID")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
                         .HasColumnType("int");
 
                     b.Property<Guid>("ToZoneID")
@@ -542,11 +584,12 @@ namespace wm_be.Migrations
                         new
                         {
                             Id = new Guid("77777777-7777-7777-7777-777777777777"),
-                            Batch = "Batch001",
                             FormZoneID = new Guid("77777777-7777-7777-7777-777777777777"),
                             InternalTransferId = new Guid("66666666-6666-6666-6666-666666666666"),
+                            ItemNote = "Seeded item",
                             ProductID = new Guid("44444444-4444-4444-4444-444444444444"),
                             Quantity = 50,
+                            Status = 0,
                             ToZoneID = new Guid("77777777-7777-7777-7777-777777777778")
                         });
                 });
@@ -970,14 +1013,15 @@ namespace wm_be.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<bool>("IsApproved")
-                        .HasColumnType("bit");
-
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Note")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PersonCode")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Phone")
@@ -990,6 +1034,9 @@ namespace wm_be.Migrations
                     b.Property<string>("TaxCode")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("int");
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime2");
@@ -1006,11 +1053,13 @@ namespace wm_be.Migrations
                             ContactPerson = "Trần Văn Hùng",
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "samsungvn@mail.com",
-                            IsApproved = true,
                             Name = "Công ty TNHH Samsung Việt Nam",
+                            Note = "Nhà cung cấp chiến lược",
+                            PersonCode = "ID123456",
                             Phone = "0902000001",
                             Status = 0,
                             TaxCode = "123456789",
+                            Type = 0,
                             UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         });
                 });

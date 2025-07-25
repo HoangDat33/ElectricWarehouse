@@ -26,6 +26,7 @@ export function columns(categoryOptions: any[]): ColumnDef<Product>[] {
     },
     {
       accessorKey: 'name',
+      id: 'name',
       header: ({ column }: { column: Column<Product, unknown> }) => (
         <DataTableColumnHeader column={column} title='Tên sản phẩm' />
       ),
@@ -94,6 +95,7 @@ export function columns(categoryOptions: any[]): ColumnDef<Product>[] {
     },
     {
       accessorKey: 'status',
+      id: 'status',
       header: 'Trạng thái',
       cell: ({ cell }) => {
         const value = cell.getValue<number>();
@@ -146,7 +148,7 @@ export function columns(categoryOptions: any[]): ColumnDef<Product>[] {
       }
     },
     {
-      accessorKey: 'warrantyPeriod',
+      accessorKey: 'warrantyPeriod', // Đúng với model và dữ liệu trả về
       header: 'Ngày bảo hành',
       cell: ({ cell }) => {
         const value = cell.getValue();

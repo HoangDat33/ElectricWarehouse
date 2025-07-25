@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using AutoMapper.QueryableExtensions;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -41,15 +42,16 @@ namespace wm_be.Repositories.Implementations
             return product == null ? null : _mapper.Map<ProductDto>(product);
         }
 
-        public async Task<List<ProductDto>> GetAllAsync()
+        public Task<IQueryable<ProductDto>> GetAllAsync()
         {
-            var products = await _context.Products
+            var query = _context.Products
                 .Include(p => p.Category)
                 .Where(p => p.DeletedAt == null)
-                .ToListAsync();
+                .ProjectTo<ProductDto>(_mapper.ConfigurationProvider);
 
-            return _mapper.Map<List<ProductDto>>(products);
+            return Task.FromResult(query);
         }
+
 
         public async Task<ProductDto?> UpdateAsync(UpdateProductRequestDto productDto)
         {

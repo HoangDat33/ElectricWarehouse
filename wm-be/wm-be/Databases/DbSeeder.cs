@@ -32,12 +32,29 @@ namespace wm_be.Databases
 
             // Seed Suppliers
             modelBuilder.Entity<Supplier>().HasData(
-                new Supplier { Id = Guid.Parse("44444444-4444-4444-4444-444444444450"), Name = "Công ty TNHH Samsung Việt Nam", Email = "samsungvn@mail.com", Phone = "0902000001", Address = "KCN Yên Phong, Bắc Ninh", ContactPerson = "Trần Văn Hùng", TaxCode = "123456789", IsApproved = true, Status = RecordStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate }
+                new Supplier
+                {
+                    Id = Guid.Parse("44444444-4444-4444-4444-444444444450"),
+                    Name = "Công ty TNHH Samsung Việt Nam",
+                    Email = "samsungvn@mail.com",
+                    Phone = "0902000001",
+                    Address = "KCN Yên Phong, Bắc Ninh",
+                    ContactPerson = "Trần Văn Hùng",
+                    TaxCode = "123456789",
+                    PersonCode = "ID123456",
+                    Type = SupplierType.Manufacturer,
+                    Status = RecordStatus.Active,
+                    Note = "Nhà cung cấp chiến lược",
+                    CreatedAt = baseDate,
+                    UpdatedAt = baseDate,
+                    DeletedAt = null
+                }
             );
+
 
             // Seed Products
             modelBuilder.Entity<Product>().HasData(
-                new Product { Id = Guid.Parse("44444444-4444-4444-4444-444444444444"), SerialNumber = "SN1001-XYA", SKU = "EL001", Name = "iPhone 14 Pro", Description = "Điện thoại Apple iPhone 14 Pro 128GB",Price = 20000, CategoryId = Guid.Parse("11111111-1111-1111-1111-111111111111"), Unit = "Cái", Barcode = "123456789", Status = 1, BatchTracking = true, WarrantyPeriod = null, CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Product { Id = Guid.Parse("44444444-4444-4444-4444-444444444444"), SerialNumber = "SN1001-XYA", SKU = "EL001", Name = "iPhone 14 Pro", Description = "Điện thoại Apple iPhone 14 Pro 128GB", Price = 20000, CategoryId = Guid.Parse("11111111-1111-1111-1111-111111111111"), Unit = "Cái", Barcode = "123456789", Status = 1, BatchTracking = true, WarrantyPeriod = null, CreatedAt = baseDate, UpdatedAt = baseDate },
                 new Product { Id = Guid.Parse("44444444-4444-4444-4444-444444444445"), SerialNumber = "SN2024-ABC", SKU = "EL002", Name = "Laptop Dell XPS 13", Description = "Laptop Dell XPS 13 i7 16GB", Price = 50000, CategoryId = Guid.Parse("11111111-1111-1111-1111-111111111112"), Unit = "Cái", Barcode = "987654321", Status = 1, BatchTracking = false, WarrantyPeriod = null, CreatedAt = baseDate, UpdatedAt = baseDate },
                 new Product { Id = Guid.Parse("44444444-4444-4444-4444-444444444446"), SerialNumber = "SN3012-XYZ", SKU = "EL003", Name = "Samsung Galaxy S23", Description = "Điện thoại Samsung Galaxy S23 256GB", Price = 50000, CategoryId = Guid.Parse("11111111-1111-1111-1111-111111111111"), Unit = "Cái", Barcode = "123456780", Status = 1, BatchTracking = true, WarrantyPeriod = null, CreatedAt = baseDate, UpdatedAt = baseDate },
                 new Product { Id = Guid.Parse("44444444-4444-4444-4444-444444444447"), SerialNumber = "SN4455-QRS", SKU = "EL004", Name = "Tai nghe Sony WH-1000XM5", Description = "Tai nghe không dây Sony WH-1000XM5", Price = 30000, CategoryId = Guid.Parse("11111111-1111-1111-1111-111111111112"), Unit = "Cái", Barcode = "987654322", Status = 1, BatchTracking = false, WarrantyPeriod = null, CreatedAt = baseDate, UpdatedAt = baseDate },
@@ -61,10 +78,59 @@ namespace wm_be.Databases
 
             // Seed Customers
             modelBuilder.Entity<Customer>().HasData(
-                new Customer { Id = Guid.Parse("33333333-3333-3333-3333-333333333340"), Name = "Cửa hàng Thế Giới Di Động", Email = "tgdd@mail.com", Phone = "0901000008", Address = "123 Nguyễn Huệ, TP.HCM", CreatedAt = baseDate, UpdatedAt = baseDate, DeletedAt = null },
-                new Customer { Id = Guid.Parse("33333333-3333-3333-3333-333333333341"), Name = "Công ty FPT Shop", Email = "fptshop@mail.com", Phone = "0901000009", Address = "45 Lê Lợi, Hà Nội", CreatedAt = baseDate, UpdatedAt = baseDate, DeletedAt = null },
-                new Customer { Id = Guid.Parse("33333333-3333-3333-3333-333333333342"), Name = "Cửa hàng CellphoneS", Email = "cellphones@mail.com", Phone = "0901000010", Address = "78 Trần Phú, Đà Nẵng", CreatedAt = baseDate, UpdatedAt = baseDate, DeletedAt = null }
-            );
+                 new Customer
+                 {
+                     Id = Guid.Parse("33333333-3333-3333-3333-333333333340"),
+                     Name = "Cửa hàng Thế Giới Di Động",
+                     Email = "tgdd@mail.com",
+                     Phone = "0901000008",
+                     Address = "123 Nguyễn Huệ, TP.HCM",
+                     ContactPerson = "Nguyễn Văn A",
+                     TaxCode = "TGD123456",
+                     PersonCode = "P001",
+                     Type = CustomerType.Retail,
+                     Status = RecordStatus.Active,
+                     Note = "Khách hàng lớn tại miền Nam",
+                     CreatedAt = baseDate,
+                     UpdatedAt = baseDate,
+                     DeletedAt = null
+                 },
+                 new Customer
+                 {
+                     Id = Guid.Parse("33333333-3333-3333-3333-333333333341"),
+                     Name = "Công ty FPT Shop",
+                     Email = "fptshop@mail.com",
+                     Phone = "0901000009",
+                     Address = "45 Lê Lợi, Hà Nội",
+                     ContactPerson = "Trần Thị B",
+                     TaxCode = "FPT987654",
+                     PersonCode = "P002",
+                     Type = CustomerType.Business,
+                     Status = RecordStatus.Active,
+                     Note = "Đối tác chiến lược miền Bắc",
+                     CreatedAt = baseDate,
+                     UpdatedAt = baseDate,
+                     DeletedAt = null
+                 },
+                 new Customer
+                 {
+                     Id = Guid.Parse("33333333-3333-3333-3333-333333333342"),
+                     Name = "Cửa hàng CellphoneS",
+                     Email = "cellphones@mail.com",
+                     Phone = "0901000010",
+                     Address = "78 Trần Phú, Đà Nẵng",
+                     ContactPerson = "Lê Văn C",
+                     TaxCode = "CPS567890",
+                     PersonCode = "P003",
+                     Type = CustomerType.Reseller,
+                     Status = RecordStatus.Active,
+                     Note = "Khách hàng thường xuyên miền Trung",
+                     CreatedAt = baseDate,
+                     UpdatedAt = baseDate,
+                     DeletedAt = null
+                 }
+             );
+
 
             // Seed Inbound Orders
             modelBuilder.Entity<InboundOrder>().HasData(
@@ -201,8 +267,19 @@ namespace wm_be.Databases
 
             // Seed Internal Transfer Items
             modelBuilder.Entity<InternalTransferItem>().HasData(
-                new InternalTransferItem { Id = Guid.Parse("77777777-7777-7777-7777-777777777777"), InternalTransferId = Guid.Parse("66666666-6666-6666-6666-666666666666"), ProductID = Guid.Parse("44444444-4444-4444-4444-444444444444"), FormZoneID = Guid.Parse("77777777-7777-7777-7777-777777777777"), ToZoneID = Guid.Parse("77777777-7777-7777-7777-777777777778"), Quantity = 50, Batch = "Batch001" }
+                new InternalTransferItem
+                {
+                    Id = Guid.Parse("77777777-7777-7777-7777-777777777777"),
+                    InternalTransferId = Guid.Parse("66666666-6666-6666-6666-666666666666"),
+                    ProductID = Guid.Parse("44444444-4444-4444-4444-444444444444"),
+                    FormZoneID = Guid.Parse("77777777-7777-7777-7777-777777777777"),
+                    ToZoneID = Guid.Parse("77777777-7777-7777-7777-777777777778"),
+                    Quantity = 50,
+                    ItemNote = "Seeded item",
+                    Status = TransferStatus.Pending
+                }
             );
+
 
             // Seed Product Locations
             modelBuilder.Entity<ProductLocation>().HasData(

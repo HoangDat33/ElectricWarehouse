@@ -20,6 +20,7 @@ namespace wm_be
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+
             // Add controller & Odata
             builder.Services.AddControllers().AddOData(opt =>
             {
@@ -37,7 +38,6 @@ namespace wm_be
             builder.Logging.ClearProviders();
             builder.Logging.AddConsole();
             builder.Logging.SetMinimumLevel(LogLevel.Information);
-
             var logger = LoggerFactory.Create(builder => builder.AddConsole()).CreateLogger("TestLogger");
             logger.LogInformation("⚡⚡⚡ Logger working test from Program.cs");
 
@@ -46,34 +46,44 @@ namespace wm_be
                 options.UseSqlServer(builder.Configuration.GetConnectionString("MyCnn"))
             );
 
-            // ─── DI for Zones ───────────────────────────────────────
+            // Zones
             builder.Services.AddScoped<IZonesRepository, ZonesRepository>();
             builder.Services.AddScoped<IZonesService, ZonesService>();
 
-            // ─── DI for Token ───────────────────────────────────────
+            // Token
             builder.Services.AddScoped<ITokenService, TokenService>();
 
-            // ─── DI for Users ───────────────────────────────────────
+            //Users
             builder.Services.AddScoped<IUserRepository, UserRepository>();
             builder.Services.AddScoped<IUserService, UserService>();
 
-            // ─── DI for Roles ───────────────────────────────────────
+            // Roles
             builder.Services.AddScoped<IRoleRepository, RoleRepository>();
             builder.Services.AddScoped<IRoleService, RoleService>();
 
-            // ─── DI for Categories ─────────────────────────────────
+            // Categories
             builder.Services.AddScoped<ICategoriesRepository, CategoriesRepository>();
             builder.Services.AddScoped<ICategoriesService, CategoriesService>();
 
-            // ─── DI for Products ───────────────────────────────────
+            // Products
             builder.Services.AddScoped<IProductRepository, ProductRepository>();
             builder.Services.AddScoped<IProductService, ProductService>();
-
-            // ─── DI for Customers, Suppliers, InternalTransfers ────
+            
+            // Customer
             builder.Services.AddScoped<ICustomerService, CustomerService>();
+            builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
+
+            // Suppliers
             builder.Services.AddScoped<ISupplierService, SupplierService>();
+            builder.Services.AddScoped<ISupplierRepository, SupplierRepository>();
+
+            // InternalTransfers
             builder.Services.AddScoped<IInternalTransferService, InternalTransferService>();
+            builder.Services.AddScoped<IInternalTransferRepository, InternalTransferRepository>();
+
+            // InternalTransfersItem
             builder.Services.AddScoped<IInternalTransferItemService, InternalTransferItemService>();
+            builder.Services.AddScoped<IInternalTransferItemRepository, InternalTransferItemRepository>();
 
             // InboundOrder
             builder.Services.AddScoped<IInboundOrderService, InboundOrderService>();
@@ -95,13 +105,13 @@ namespace wm_be
             builder.Services.AddScoped<IProductLocationService, ProductLocationService>();
             builder.Services.AddScoped<IProductLocationRepository, ProductLocationRepository>();
 
-            // ─── Swagger / JWT / AutoMapper ───────────────────────────────────────
+            // Swagger / JWT / AutoMapper
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddCustomSwagger();
             builder.Services.AddJwtAuthentication(builder.Configuration);
             builder.Services.AddAutoMapper(typeof(Program).Assembly);
 
-            // ─── CORS ───────────────────────────────────────────────
+            // CORS
             builder.Services.AddCors(options =>
             {
                 options.AddDefaultPolicy(policy =>
@@ -113,7 +123,7 @@ namespace wm_be
                 });
             });
 
-            // ─── Authorization Policies ────────────────────────────
+            // Authorization Policies
             builder.Services.AddAuthorization(options =>
             {
                 options.AddPolicy("AdminOnly", policy => policy.RequireRole("Admin"));

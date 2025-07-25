@@ -101,14 +101,32 @@ export type InboundOrderItem = {
     phone: string;
     address: string;
     contactPerson: string;
-    note: string;
+    personCode: string;
     taxCode: string;
-    isApproved: boolean;
+    type: string;
     status: number;
+    note: string;
     createdAt: string;
     updatedAt: string;
     deletedAt: string;
   };
+
+  export type Customer = {
+    id: string;
+    name: string;
+    email: string;
+    phone: string;
+    address: string;
+    contactPerson: string;
+    personCode: string;
+    taxCode: string;
+    type: number;
+    status: number;
+    note: string;
+    createdAt: string;
+    updatedAt: string;
+    deletedAt: string;
+  }
   
   export type InboundOrder = {
     id: string;
@@ -139,17 +157,7 @@ export type InboundOrderItem = {
     quantity: number;
     unitPrice: number;
   };
-  
-  export type Customer = {
-    id: string;
-    name: string;
-    email: string;
-    phone: string;
-    address: string;
-    createdAt: string;
-    updatedAt: string;
-    deletedAt: string;
-  };
+
   
   export type OutboundOrder = {
     id: string;

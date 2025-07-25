@@ -5,7 +5,7 @@ namespace wm_be.Services.Interfaces
 {
     public interface IProductService
     {
-        Task<List<ProductDto>> GetAllAsync();
+        Task<IQueryable<ProductDto>> GetAllAsync();
         Task<ProductDto?> GetByIdAsync(Guid id);
         Task<Product?> CreateAsync(CreateProductRequestDto productDto);
         Task<ProductDto?> UpdateAsync(UpdateProductRequestDto productDto);

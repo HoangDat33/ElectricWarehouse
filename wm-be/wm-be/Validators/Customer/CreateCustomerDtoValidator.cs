@@ -1,0 +1,45 @@
+﻿using FluentValidation;
+using wm_be.DTOs.Customers;
+
+namespace wm_be.Validators.Customer
+{
+    public class CreateCustomerDtoValidator : AbstractValidator<CreateCustomerDto>
+    {
+        public CreateCustomerDtoValidator()
+        {
+            RuleFor(x => x.Name)
+                .NotEmpty().WithMessage("Tên khách hàng không được để trống.")
+                .MaximumLength(100).WithMessage("Tên không được dài quá 100 ký tự.");
+
+            RuleFor(x => x.Phone)
+             .NotEmpty().WithMessage("Số điện thoại không được để trống.")
+             .Matches(@"^(\+?\d{9,15}|0\d{9})$").WithMessage("Số điện thoại không hợp lệ.");
+
+
+            RuleFor(x => x.Email)
+                .NotEmpty().WithMessage("Email không được để trống.")
+                .EmailAddress().WithMessage("Email không hợp lệ.");
+
+            RuleFor(x => x.Address)
+                .NotEmpty().WithMessage("Địa chỉ không được để trống.");
+
+            RuleFor(x => x.ContactPerson)
+                .NotEmpty().WithMessage("Người liên hệ không được để trống.");
+
+            RuleFor(x => x.TaxCode)
+                .MaximumLength(20).WithMessage("Mã số thuế không được dài quá 20 ký tự.");
+
+            RuleFor(x => x.PersonCode)
+                .MaximumLength(20).WithMessage("Mã người đại diện không được dài quá 20 ký tự.");
+
+            RuleFor(x => x.CustomerType)
+                .IsInEnum().WithMessage("Loại khách hàng không hợp lệ.");
+
+            RuleFor(x => x.Status)
+                .IsInEnum().WithMessage("Trạng thái không hợp lệ.");
+
+            RuleFor(x => x.Note)
+                .MaximumLength(255).WithMessage("Ghi chú không được dài quá 255 ký tự.");
+        }
+    }
+}

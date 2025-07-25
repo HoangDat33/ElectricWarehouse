@@ -201,3 +201,137 @@ export function buildODataOutboundOrderItemsQuery({ page, limit, status, search,
 
   return params.join('&');
 }
+
+
+export function buildODataCustomersQuery({ page, limit, status, search }: { page: string; limit: string; status?: string; search?: string }) {
+  const params: string[] = [];
+
+  // Phân trang
+  const skip = (parseInt(page) - 1) * parseInt(limit);
+  params.push(`$top=${limit}`);
+  params.push(`$skip=${skip}`);
+
+  // Lọc status
+  let filter = '';
+  if (status) {
+    filter += `Status eq ${status}`;
+  }
+
+  if (search) {
+    const searchFilter = `contains(Name,'${search}')`;
+    filter += filter ? ` and ${searchFilter}` : searchFilter;
+  }
+
+  if (filter) {
+    params.push(`$filter=${encodeURIComponent(filter)}`);
+  }
+
+  // Thêm sắp xếp nếu cần
+  // params.push(`$orderby=CreatedAt desc`);
+
+  return params.join('&');
+}
+
+export function buildODataSuppliersQuery({ page, limit, status, search }: { page: string; limit: string; status?: string; search?: string }) {
+  const params: string[] = [];
+
+  // Phân trang
+  const skip = (parseInt(page) - 1) * parseInt(limit);
+  params.push(`$top=${limit}`);
+  params.push(`$skip=${skip}`);
+
+  // Lọc status
+  let filter = '';
+  if (status) {
+    filter += `Status eq ${status}`;
+  }
+
+  if (search) {
+    const searchFilter = `contains(Name,'${search}')`;
+    filter += filter ? ` and ${searchFilter}` : searchFilter;
+  }
+
+  if (filter) {
+    params.push(`$filter=${encodeURIComponent(filter)}`);
+  }
+
+  // Thêm sắp xếp nếu cần
+  // params.push(`$orderby=CreatedAt desc`);
+
+  return params.join('&');
+}
+
+
+export function buildODataProductsQuery({
+  page,
+  limit,
+  status,
+  search
+}: {
+  page: string;
+  limit: string;
+  status?: string;
+  search?: string;
+}) {
+  const params: string[] = [];
+
+  // Phân trang
+  const skip = (parseInt(page) - 1) * parseInt(limit);
+  params.push(`$top=${limit}`);
+  params.push(`$skip=${skip}`);
+
+  // Lọc dữ liệu
+  let filter = '';
+
+  if (status) {
+    filter += `Status eq ${status}`;
+  }
+
+  if (search) {
+    const safeSearch = search.replace(/'/g, "''"); // Escape dấu '
+    const searchFilter = `(contains(Name,'${safeSearch}') or contains(SerialNumber,'${safeSearch}'))`;
+    filter += filter ? ` and ${searchFilter}` : searchFilter;
+  }
+  
+
+  if (filter) {
+    params.push(`$filter=${filter}`); // đừng encode toàn bộ filter
+  }
+
+  return params.join('&');
+}
+
+export function buildODataCategoriesQuery({
+  page,
+  limit,
+  status,
+  search
+}: {
+  page: string;
+  limit: string;
+  status?: string;
+  search?: string;
+}) {
+  const params: string[] = [];
+
+  const skip = (parseInt(page) - 1) * parseInt(limit);
+  params.push(`$top=${limit}`, `$skip=${skip}`);
+
+  const filters: string[] = [];
+
+  if (status) {
+    filters.push(`Status eq ${status}`);
+  }
+
+  if (search) {
+    const safeSearch = search.replace(/'/g, "''");
+    filters.push(`(contains(Name,'${safeSearch}'))`);
+  }
+
+  if (filters.length) {
+    params.push(`$filter=${filters.join(' and ')}`);
+  }
+
+  return params.join('&');
+}
+
