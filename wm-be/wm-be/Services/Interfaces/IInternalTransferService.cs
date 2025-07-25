@@ -1,13 +1,14 @@
 ﻿using wm_be.Databases.Models;
+using wm_be.DTOs.InternalTransfer;
 
 namespace wm_be.Services.InternalTransfers
 {
     public interface IInternalTransferService
     {
-        Task<IEnumerable<InternalTransfer>> GetAllAsync();
+        Task<IQueryable<InternalTransfer>> GetAllAsync();
         Task<InternalTransfer?> GetByIdAsync(Guid id);
-        Task<InternalTransfer> CreateAsync(InternalTransfer transfer);
-        Task<InternalTransfer?> UpdateAsync(Guid id, InternalTransfer updated);
+        Task<InternalTransfer> CreateAsync(CreateInternalTransferDto dto);
+        Task<InternalTransfer?> UpdateAsync(UpdateInternalTransferDto dto);
         Task<bool> DeleteAsync(Guid id);
     }
 }

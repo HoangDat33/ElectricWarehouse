@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Microsoft.EntityFrameworkCore;
 using wm_be.Databases.Models;
+using wm_be.DTOs.InternalTransfer;
 using wm_be.Repositories.Interfaces;
 using wm_be.Services.InternalTransfers;
 
@@ -12,8 +13,22 @@ namespace wm_be.Repositories.Implementations
         {
         }
 
-        public async Task<InternalTransfer> CreateAsync(InternalTransfer transfer)
+        public async Task<InternalTransfer> CreateAsync(CreateInternalTransferDto dto)
         {
+            var transfer = new InternalTransfer
+            {
+                Id = Guid.NewGuid(),
+                Code = dto.Code,
+                Status = dto.Status,
+                TransferDate = dto.TransferDate,
+                CreatedByID = dto.CreatedByID,
+                ApprovedBy = dto.ApprovedBy,
+                ApprovedAt = dto.ApprovedAt,
+                Note = dto.Note,
+                CreatedAt = DateTime.Now,
+                UpdatedAt = DateTime.Now,
+            };
+
             _context.InternalTransfers.Add(transfer);
             await _context.SaveChangesAsync();
             return transfer;
@@ -29,11 +44,12 @@ namespace wm_be.Repositories.Implementations
             return true;
         }
 
-        public async Task<IEnumerable<InternalTransfer>> GetAllAsync()
+        public Task<IQueryable<InternalTransfer>> GetAllAsync()
         {
-            return await _context.InternalTransfers
-                .Include(t => t.InternalTransferItems)
-                .ToListAsync();
+            IQueryable<InternalTransfer> query = _context.InternalTransfers
+                .Include(t => t.InternalTransferItems);
+
+            return Task.FromResult(query);
         }
 
         public async Task<InternalTransfer?> GetByIdAsync(Guid id)
@@ -43,25 +59,25 @@ namespace wm_be.Repositories.Implementations
                 .FirstOrDefaultAsync(t => t.Id == id);
         }
 
-        public async Task<InternalTransfer?> UpdateAsync(Guid id, InternalTransfer updated)
+        public async Task<InternalTransfer?> UpdateAsync(UpdateInternalTransferDto dto)
         {
-            var existing = await _context.InternalTransfers.Include(t => t.InternalTransferItems)
-                                                           .FirstOrDefaultAsync(t => t.Id == id);
+            var existing = await _context.InternalTransfers
+                                         .Include(t => t.InternalTransferItems)
+                                         .FirstOrDefaultAsync(t => t.Id == dto.Id);
+
             if (existing == null) return null;
 
-            // Update scalar fields
-            existing.Code = updated.Code;
-            existing.Status = updated.Status;
-            existing.TransferDate = updated.TransferDate;
-            existing.Note = updated.Note;
+            existing.Code = dto.Code;
+            existing.Status = dto.Status;
+            existing.TransferDate = dto.TransferDate;
+            existing.Note = dto.Note;
             existing.UpdatedAt = DateTime.Now;
-            existing.ApprovedAt = updated.ApprovedAt;
-            existing.ApprovedBy = updated.ApprovedBy;
-
-            // Optional: handle InternalTransferItems update logic
+            existing.ApprovedAt = dto.ApprovedAt;
+            existing.ApprovedBy = dto.ApprovedBy;
 
             await _context.SaveChangesAsync();
             return existing;
         }
+
     }
 }
