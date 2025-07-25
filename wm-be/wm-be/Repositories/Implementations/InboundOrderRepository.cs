@@ -52,6 +52,17 @@ namespace wm_be.Repositories.Implementations
         {
             return await Task.FromResult(_context.InboundOrders.Include(i => i.Supplier));
         }
+
+        public Task<IQueryable<InboundOrder>> GetAllForSupplierAsync(Guid supplierId)
+        {
+            var query = _context.InboundOrders
+                .Include(i => i.Supplier)
+                .Where(i => i.SupplierId == supplierId);
+
+            return Task.FromResult(query);
+        }
+
+
         public async Task<InboundOrder> GetByIdAsync(Guid id)
         {
             var inbound = await _context.InboundOrders

@@ -89,6 +89,7 @@ export const columns: ColumnDef<Customer>[] = [
   },
   {
     accessorKey: 'status',
+    id: 'status',
     header: 'Trạng thái',
     cell: ({ cell }) => {
       const status = cell.getValue<Customer['status']>(); // 0 hoặc 1

@@ -21,11 +21,20 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import * as z from 'zod';
 
-import { type SupplierFormValues, supplierFormSchema } from '@/lib/validations/supplier.schema';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
 import { isGuid } from '@/lib/utils';
-// import { createSupplier, updateSupplier } from '@/services/supplier'; // Uncomment and implement these
+import { CustomerFormValues, customerFormSchema } from '@/lib/validations/customer.schema';
+import { createCustomer, updateCustomer } from '@/services/customer';
+
+const customerTypeMap: Record<number, string> = {
+  0: 'Khách hàng cá nhân',
+  1: 'Doanh nghiệp (B2B)',
+  2: 'Đại lý bán lẻ',
+  3: 'Khách hàng VIP',
+  4: 'Tổ chức chính phủ / Nhà nước',
+  5: 'Khách nội bộ / dùng nội bộ',
+};
 
 export default function CustomerForm({
     initialData,
@@ -37,53 +46,75 @@ export default function CustomerForm({
     pageTitle: string;
 }) {
     const router = useRouter();
-    const defaultSupplierValues = {
+    const defaultCustomerValues = {
         name: initialData?.name || '',
         email: initialData?.email || '',
         phone: initialData?.phone || '',
         address: initialData?.address || '',
         contactPerson: initialData?.contactPerson || '',
-        supplierCode: initialData?.supplierCode || '',
+        personCode: initialData?.personCode || '',
         taxCode: initialData?.taxCode || '',
-        supplierType: initialData?.supplierType || '',
-        isActive: initialData?.isActive ?? 1,
+        type: initialData?.type !== undefined ? String(initialData.type) : '', // luôn là string
+        status: initialData?.status ?? 1,
         note: initialData?.note || '',
     };
 
-    const form = useForm<z.infer<typeof supplierFormSchema>>({
-        resolver: zodResolver(supplierFormSchema),
-        values: defaultSupplierValues
+    const form = useForm<z.infer<typeof customerFormSchema>>({
+        resolver: zodResolver(customerFormSchema),
+        values: defaultCustomerValues
     });
 
-    async function onSubmit(values: SupplierFormValues) {
+    async function onSubmit(values: CustomerFormValues) {
         try {
-            if (initialData && id) {
-                // await updateSupplier(values); // Implement this
+            if (id === "new") {
+                await createCustomer({
+                    name: values.name,
+                    email: values.email,
+                    phone: values.phone,
+                    address: values.address,
+                    contactPerson: values.contactPerson,
+                    personCode: values.personCode,
+                    taxCode: values.taxCode,
+                    customerType: Number(values.type),
+                    status: Number(values.status),
+                    note: values.note || '',
+                });
             } else {
-                // await createSupplier(values); // Implement this
+                await updateCustomer({
+                    id: id,
+                    name: values.name,
+                    email: values.email,
+                    phone: values.phone,
+                    address: values.address,
+                    contactPerson: values.contactPerson,
+                    personCode: values.personCode,
+                    taxCode: values.taxCode,
+                    customerType: Number(values.type),
+                    status: Number(values.status),
+                    note: values.note || '',
+                });
             }
-            toast.success(initialData ? 'Cập nhật nhà cung cấp thành công!' : 'Tạo nhà cung cấp thành công!');
-            router.push('/dashboard/supplier');
+            toast.success(id !== "new" ? 'Cập nhật khách hàng thành công!' : 'Tạo khách hàng thành công!');
+            router.push('/dashboard/customer');
         } catch (error: any) {
             toast.error(
                 (error?.message && typeof error.message === 'string')
                     ? error.message
-                    : (initialData && id ? 'Cập nhật thất bại!' : 'Tạo thất bại!')
+                    : (id !== "new" ? 'Cập nhật thất bại!' : 'Tạo thất bại!')
             );
         }
     }
 
     const handleDelete = async () => {
         try {
-          toast.success('Xóa nhà cung cấp thành công');
+            toast.success('Xóa khách hàng thành công');
         } catch (error: any) {
-          const message = typeof error === 'string'
-            ? error
-            : error?.message || 'Có lỗi xảy ra';
-    
-          toast.error(message);
+            const message = typeof error === 'string'
+                ? error
+                : error?.message || 'Có lỗi xảy ra';
+            toast.error(message);
         }
-      };
+    };
 
     return (
         <Card className='mx-auto w-full'>
@@ -101,9 +132,9 @@ export default function CustomerForm({
                                 name='name'
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>Tên nhà cung cấp</FormLabel>
+                                        <FormLabel>Tên khách hàng</FormLabel>
                                         <FormControl>
-                                            <Input placeholder='Nhập tên nhà cung cấp' {...field} />
+                                            <Input placeholder='Nhập tên khách hàng' {...field} />
                                         </FormControl>
                                         <FormMessage />
                                     </FormItem>
@@ -163,12 +194,12 @@ export default function CustomerForm({
                             />
                             <FormField
                                 control={form.control}
-                                name='supplierCode'
+                                name='personCode'
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>Mã nhà cung cấp</FormLabel>
+                                        <FormLabel>Mã khách hàng</FormLabel>
                                         <FormControl>
-                                            <Input placeholder='Nhập mã nhà cung cấp' {...field} />
+                                            <Input placeholder='Nhập mã khách hàng' {...field} />
                                         </FormControl>
                                         <FormMessage />
                                     </FormItem>
@@ -189,12 +220,26 @@ export default function CustomerForm({
                             />
                             <FormField
                                 control={form.control}
-                                name='supplierType'
+                                name='type'
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>Loại nhà cung cấp</FormLabel>
+                                        <FormLabel>Loại khách hàng</FormLabel>
                                         <FormControl>
-                                            <Input placeholder='Nhập loại nhà cung cấp' {...field} />
+                                            <Select
+                                                value={field.value}
+                                                onValueChange={field.onChange}
+                                            >
+                                                <SelectTrigger className='w-full'>
+                                                    <SelectValue placeholder='Chọn loại khách hàng' />
+                                                </SelectTrigger>
+                                                <SelectContent>
+                                                    {Object.entries(customerTypeMap).map(([value, label]) => (
+                                                        <SelectItem key={value} value={value}>
+                                                            {label}
+                                                        </SelectItem>
+                                                    ))}
+                                                </SelectContent>
+                                            </Select>
                                         </FormControl>
                                         <FormMessage />
                                     </FormItem>
@@ -202,7 +247,7 @@ export default function CustomerForm({
                             />
                             <FormField
                                 control={form.control}
-                                name='isActive'
+                                name='status'
                                 render={({ field }) => (
                                     <FormItem>
                                         <FormLabel>Trạng thái</FormLabel>
@@ -215,8 +260,8 @@ export default function CustomerForm({
                                                     <SelectValue placeholder='Chọn trạng thái' />
                                                 </SelectTrigger>
                                                 <SelectContent>
-                                                    <SelectItem value='1'>Hoạt động</SelectItem>
-                                                    <SelectItem value='0'>Ngừng hoạt động</SelectItem>
+                                                    <SelectItem value='0'>Hoạt động</SelectItem>
+                                                    <SelectItem value='1'>Ngừng hoạt động</SelectItem>
                                                 </SelectContent>
                                             </Select>
                                         </FormControl>
@@ -224,7 +269,6 @@ export default function CustomerForm({
                                     </FormItem>
                                 )}
                             />
-
                             <FormField
                                 control={form.control}
                                 name='note'
@@ -241,7 +285,7 @@ export default function CustomerForm({
                         </div>
                         <div className='flex justify-start gap-2'>
                             <Button type='submit'>
-                                {initialData && id ? 'Lưu thông tin' : 'Thêm'}
+                                {id !== "new" ? 'Lưu thông tin' : 'Thêm'}
                             </Button>
                             {isGuid(id) && (
                                 <Button type='button' onClick={handleDelete}>Xóa</Button>

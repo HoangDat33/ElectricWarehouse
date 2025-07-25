@@ -20,12 +20,12 @@ import {
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import * as z from 'zod';
+import { useEffect } from 'react';
 
 import { type SupplierFormValues, supplierFormSchema } from '@/lib/validations/supplier.schema';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
-import { isGuid } from '@/lib/utils';
-// import { createSupplier, updateSupplier } from '@/services/supplier'; // Uncomment and implement these
+import { createSupplier, updateSupplier } from '@/services/supplier';
 
 export default function SupplierForm({
     initialData,
@@ -43,10 +43,10 @@ export default function SupplierForm({
         phone: initialData?.phone || '',
         address: initialData?.address || '',
         contactPerson: initialData?.contactPerson || '',
-        supplierCode: initialData?.supplierCode || '',
+        personCode: initialData?.personCode || '',
         taxCode: initialData?.taxCode || '',
-        supplierType: initialData?.supplierType || '',
-        isActive: initialData?.isActive ?? 1,
+        type: initialData?.type !== undefined ? String(initialData.type) : '', // luôn là string
+        status: initialData?.status ?? 1,
         note: initialData?.note || '',
     };
 
@@ -55,35 +55,72 @@ export default function SupplierForm({
         values: defaultSupplierValues
     });
 
+    useEffect(() => {
+        form.reset(defaultSupplierValues);
+    }, [initialData]);
+
     async function onSubmit(values: SupplierFormValues) {
         try {
-            if (initialData && id) {
-                // await updateSupplier(values); // Implement this
+            if (id === "new") {
+                await createSupplier({
+                    name: values.name,
+                    email: values.email,
+                    phone: values.phone,
+                    address: values.address,
+                    contactPerson: values.contactPerson,
+                    personCode: values.personCode,
+                    taxCode: values.taxCode,
+                    supplierType: Number(values.type),
+                    status: Number(values.status),
+                    note: values.note || '',
+                });
             } else {
-                // await createSupplier(values); // Implement this
+                await updateSupplier({
+                    id: id,
+                    name: values.name,
+                    email: values.email,
+                    phone: values.phone,
+                    address: values.address,
+                    contactPerson: values.contactPerson,
+                    personCode: values.personCode,
+                    taxCode: values.taxCode,
+                    supplierType: Number(values.type),
+                    status: Number(values.status),
+                    note: values.note || '',
+                });
             }
-            toast.success(initialData ? 'Cập nhật nhà cung cấp thành công!' : 'Tạo nhà cung cấp thành công!');
+            toast.success(initialData && id !== "new" ? 'Cập nhật nhà cung cấp thành công!' : 'Tạo nhà cung cấp thành công!');
             router.push('/dashboard/supplier');
         } catch (error: any) {
             toast.error(
                 (error?.message && typeof error.message === 'string')
                     ? error.message
-                    : (initialData && id ? 'Cập nhật thất bại!' : 'Tạo thất bại!')
+                    : (initialData && id !== "new" ? 'Cập nhật thất bại!' : 'Tạo thất bại!')
             );
         }
     }
 
     const handleDelete = async () => {
         try {
-          toast.success('Xóa nhà cung cấp thành công');
+            toast.success('Xóa nhà cung cấp thành công');
         } catch (error: any) {
-          const message = typeof error === 'string'
-            ? error
-            : error?.message || 'Có lỗi xảy ra';
-    
-          toast.error(message);
+            const message = typeof error === 'string'
+                ? error
+                : error?.message || 'Có lỗi xảy ra';
+
+            toast.error(message);
         }
-      };
+    };
+
+    const supplierTypeMap: Record<number, string> = {
+        0: 'Nhà sản xuất',
+        1: 'Nhà phân phối',
+        2: 'Nhà bán buôn',
+        3: 'Nhà bán lẻ',
+        4: 'Nhà nhập khẩu',
+        5: 'Nhà xuất khẩu',
+        6: 'Nhà cung cấp dịch vụ',
+    };
 
     return (
         <Card className='mx-auto w-full'>
@@ -163,7 +200,7 @@ export default function SupplierForm({
                             />
                             <FormField
                                 control={form.control}
-                                name='supplierCode'
+                                name='personCode'
                                 render={({ field }) => (
                                     <FormItem>
                                         <FormLabel>Mã nhà cung cấp</FormLabel>
@@ -189,12 +226,26 @@ export default function SupplierForm({
                             />
                             <FormField
                                 control={form.control}
-                                name='supplierType'
+                                name='type'
                                 render={({ field }) => (
                                     <FormItem>
                                         <FormLabel>Loại nhà cung cấp</FormLabel>
                                         <FormControl>
-                                            <Input placeholder='Nhập loại nhà cung cấp' {...field} />
+                                            <Select
+                                                value={field.value}
+                                                onValueChange={field.onChange}
+                                            >
+                                                <SelectTrigger className='w-full'>
+                                                    <SelectValue placeholder='Chọn loại nhà cung cấp' />
+                                                </SelectTrigger>
+                                                <SelectContent>
+                                                    {Object.entries(supplierTypeMap).map(([value, label]) => (
+                                                        <SelectItem key={value} value={value}>
+                                                            {label}
+                                                        </SelectItem>
+                                                    ))}
+                                                </SelectContent>
+                                            </Select>
                                         </FormControl>
                                         <FormMessage />
                                     </FormItem>
@@ -202,7 +253,7 @@ export default function SupplierForm({
                             />
                             <FormField
                                 control={form.control}
-                                name='isActive'
+                                name='status'
                                 render={({ field }) => (
                                     <FormItem>
                                         <FormLabel>Trạng thái</FormLabel>
@@ -215,8 +266,8 @@ export default function SupplierForm({
                                                     <SelectValue placeholder='Chọn trạng thái' />
                                                 </SelectTrigger>
                                                 <SelectContent>
-                                                    <SelectItem value='1'>Hoạt động</SelectItem>
-                                                    <SelectItem value='0'>Ngừng hoạt động</SelectItem>
+                                                    <SelectItem value='0'>Hoạt động</SelectItem>
+                                                    <SelectItem value='1'>Ngừng hoạt động</SelectItem>
                                                 </SelectContent>
                                             </Select>
                                         </FormControl>
@@ -243,7 +294,7 @@ export default function SupplierForm({
                             <Button type='submit'>
                                 {initialData && id ? 'Lưu thông tin' : 'Thêm'}
                             </Button>
-                            {isGuid(id) && (
+                            {id !== "new" && (
                                 <Button type='button' onClick={handleDelete}>Xóa</Button>
                             )}
                         </div>

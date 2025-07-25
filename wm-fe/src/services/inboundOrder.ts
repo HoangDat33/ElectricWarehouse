@@ -168,3 +168,15 @@ export const createInboundOrderItemFromFile = async (params: CreateInboundOrderI
     throw new Error("Lỗi khi thêm mới đơn nhập hàng: " + (error?.message || String(error)));
   }
 };
+
+export const getInboundOrderForSupplier = async (supplierId: string, query: string) => {
+  try {
+    const prefix = query.startsWith('?') ? '' : '?';
+    const url = `${API_ENDPOINTS.INBOUND_ORDER_FOR_SUPPLIER_LIST}/${supplierId}${prefix}${query}`;
+    const response = await get(url);
+    return response.data;
+  } catch (error: any) {
+    throw new Error("Lỗi khi lấy danh sách đơn nhập hàng theo nhà cung cấp: " + (error?.message || String(error)));
+  }
+};
+

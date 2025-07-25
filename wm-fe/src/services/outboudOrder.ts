@@ -168,3 +168,14 @@ export const createOutboundOrderItemFromFile = async (params: CreateOutboundOrde
     throw new Error("Lỗi khi thêm mới đơn xuất hàng: " + (error?.message || String(error)));
   }
 };
+
+export const getOutboundOrderForCustomer = async (customerId: string, query: string) => {
+  try {
+    const prefix = query.startsWith('?') ? '' : '?';
+    const url = `${API_ENDPOINTS.OUTBOUND_ORDER_FOR_CUSTOMER_LIST}/${customerId}${prefix}${query}`;
+    const response = await get(url);
+    return response.data;
+  } catch (error: any) {
+    throw new Error("Lỗi khi lấy danh sách đơn xuất hàng theo khách hàng: " + (error?.message || String(error)));
+  }
+};

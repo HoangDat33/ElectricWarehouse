@@ -90,6 +90,7 @@ export const columns: ColumnDef<Supplier>[] = [
   },
   {
     accessorKey: 'status',
+    id: 'status',
     header: 'Trạng thái',
     cell: ({ cell }) => {
       const status = cell.getValue<Supplier['status']>(); // 0 | 1

@@ -49,6 +49,7 @@ export const API_ENDPOINTS = {
     ROLE_LIST: '/roles',
 
     INBOUND_ORDER_LIST: '/inbound-order',
+    INBOUND_ORDER_FOR_SUPPLIER_LIST: '/inbound-order/for-supplier',
     INBOUND_ORDER_DETAIL: '/inbound-order',
     INBOUND_ORDER_CREATE: '/inbound-order/create',
     INBOUND_ORDER_UPDATE: '/inbound-order/update',
@@ -63,6 +64,7 @@ export const API_ENDPOINTS = {
 
 
     OUTBOUND_ORDER_LIST: '/outbound-order',
+    OUTBOUND_ORDER_FOR_CUSTOMER_LIST: '/outbound-order/for-customer',
     OUTBOUND_ORDER_DETAIL: '/outbound-order',
     OUTBOUND_ORDER_CREATE: '/outbound-order/create',
     OUTBOUND_ORDER_UPDATE: '/outbound-order/update',

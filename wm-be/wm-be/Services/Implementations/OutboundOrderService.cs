@@ -34,6 +34,11 @@ namespace wm_be.Services.Implementations
             return await _repo.GetByIdAsync(id);
         }
 
+        public async Task<IQueryable<OutboundOrder>> GetForCustomerAsync(Guid customerId)
+        {
+            return await _repo.GetForCustomerAsync(customerId);
+        }
+
         public async Task<bool> UpdateAsync(UpdateOutboundOrderDto dto)
         {
             return await _repo.UpdateAsync(dto);

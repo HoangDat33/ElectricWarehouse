@@ -54,6 +54,15 @@ namespace wm_be.Repositories.Implementations
                 .Include(o => o.Customer)
                 .FirstOrDefaultAsync(i => i.Id == id);
         }
+
+        public Task<IQueryable<OutboundOrder>> GetForCustomerAsync(Guid customerId)
+        {
+            var query = _context.OutboundOrders
+                .Include(i => i.Customer)
+                .Where(i => i.CustomerId == customerId);
+            return Task.FromResult(query);
+        }
+
         public async Task<bool> UpdateAsync(UpdateOutboundOrderDto dto)
         {
             var ouboundOrder = await _context.OutboundOrders.FindAsync(dto.Id);

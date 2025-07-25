@@ -29,6 +29,11 @@ namespace wm_be.Services.Implementations
             return await _repo.GetAllAsync();
         }
 
+        public async Task<IQueryable<InboundOrder>> GetAllForSupplierAsync(Guid supplierId)
+        {
+            return await _repo.GetAllForSupplierAsync(supplierId);
+        }
+
         public async Task<InboundOrder> GetByIdAsync(Guid id)
         {
             return await _repo.GetByIdAsync(id);

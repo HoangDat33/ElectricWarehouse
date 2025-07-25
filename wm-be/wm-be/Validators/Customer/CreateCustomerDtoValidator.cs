@@ -12,8 +12,9 @@ namespace wm_be.Validators.Customer
                 .MaximumLength(100).WithMessage("Tên không được dài quá 100 ký tự.");
 
             RuleFor(x => x.Phone)
-                .NotEmpty().WithMessage("Số điện thoại không được để trống.")
-                .Matches(@"^\+?\d{9,15}$").WithMessage("Số điện thoại không hợp lệ.");
+             .NotEmpty().WithMessage("Số điện thoại không được để trống.")
+             .Matches(@"^(\+?\d{9,15}|0\d{9})$").WithMessage("Số điện thoại không hợp lệ.");
+
 
             RuleFor(x => x.Email)
                 .NotEmpty().WithMessage("Email không được để trống.")

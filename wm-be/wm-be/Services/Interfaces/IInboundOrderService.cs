@@ -7,6 +7,7 @@ namespace wm_be.Services.Interfaces
     public interface IInboundOrderService
     {
         Task<IQueryable<InboundOrder>> GetAllAsync();
+        Task<IQueryable<InboundOrder>> GetAllForSupplierAsync(Guid supplierId);
         Task<InboundOrder> GetByIdAsync(Guid id);
         Task<InboundOrder> CreateAsync(CreateInboundOrderDto dto);
         Task<bool> UpdateAsync(UpdateInboundOrderDto dto);

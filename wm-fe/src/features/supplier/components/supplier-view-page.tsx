@@ -1,10 +1,10 @@
 'use client'
 
 import SupplierForm from './supplier-form';
-import { getUser } from '@/services/user';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { SupplierFormValues } from '@/lib/validations/supplier.schema';
+import { getSupplier } from '@/services/supplier';
 
 type TUserViewPageProps = {
   supplierId: string;
@@ -23,9 +23,10 @@ export default function SupplierViewPage({
     const fetchCategory = async () => {
       if (supplierId !== 'new') {
         try {
-          const data = await getUser(supplierId);
-          if (data && data.data) {
-            setData(data.data);
+          const data = await getSupplier(supplierId);
+          console.log(data)
+          if (data) {
+            setData(data);
           }
         } catch (error) {
           console.error('Error fetching category:', error);

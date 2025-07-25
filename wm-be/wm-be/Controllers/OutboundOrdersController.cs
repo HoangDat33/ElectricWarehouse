@@ -44,6 +44,13 @@ namespace wm_be.Controllers
             return await _service.GetAllAsync();
         }
 
+        [HttpGet("for-customer/{customerId}")]
+        [EnableQuery(PageSize = 20, MaxTop = 100)]
+        public async Task<IQueryable<OutboundOrder>> GetInboundOrdersForCustomer(Guid customerId)
+        {
+            return await _service.GetForCustomerAsync(customerId);
+        }
+
         [HttpGet("{id}")]
         public async Task<IActionResult> GetOutboundOrder(Guid id)
         {
