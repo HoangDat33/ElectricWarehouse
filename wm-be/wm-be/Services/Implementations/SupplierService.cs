@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using wm_be.Databases.Models;
+using wm_be.DTOs.Suppliers;
 using wm_be.Repositories.Interfaces;
 
 namespace wm_be.Services.Suppliers
@@ -22,14 +23,14 @@ namespace wm_be.Services.Suppliers
             return await _repo.GetByIdAsync(id);
         }
 
-        public async Task<Supplier> CreateAsync(Supplier supplier)
+        public async Task<Supplier> CreateAsync(CreateSupplierDto dto)
         {
-            return await _repo.CreateAsync(supplier);
+            return await _repo.CreateAsync(dto);
         }
 
-        public async Task<bool> UpdateAsync(Supplier supplier)
+        public async Task<bool> UpdateAsync(UpdateSupplierDto dto)
         {
-            return await _repo.UpdateAsync(supplier);
+            return await _repo.UpdateAsync(dto);
         }
 
         public async Task<bool> DeleteAsync(Guid id)

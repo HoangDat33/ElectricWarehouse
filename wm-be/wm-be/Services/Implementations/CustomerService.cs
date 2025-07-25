@@ -24,14 +24,14 @@ namespace wm_be.Services.Customers
             return await _repo.GetByIdAsync(id);
         }
 
-        public async Task<Customer> CreateAsync(Customer customer)
+        public async Task<Customer> CreateAsync(CreateCustomerDto dto)
         {
-            return await _repo.CreateAsync(customer);
+            return await _repo.CreateAsync(dto);
         }
 
-        public async Task<bool> UpdateAsync(Customer customer)
+        public async Task<bool> UpdateAsync(UpdateCustomerDto dto)
         {
-            return await _repo.UpdateAsync(customer);
+            return await _repo.UpdateAsync(dto);
         }
 
         public async Task<bool> DeleteAsync(Guid id)
