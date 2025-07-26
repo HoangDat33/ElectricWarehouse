@@ -34,6 +34,7 @@ namespace wm_be.Controllers
             _logger = logger;
         }
 
+        [Authorize(Policy = "StaffOrManager")]
         [HttpGet]
         [EnableQuery(PageSize = 20, MaxTop = 100)]
         public async Task<IQueryable<InboundOrder>> GetInboundOrders()
@@ -41,6 +42,7 @@ namespace wm_be.Controllers
             return await _service.GetAllAsync();
         }
 
+        [Authorize(Policy = "StaffOrManager")]
         [HttpGet("for-supplier/{supplierId}")]
         [EnableQuery(PageSize = 20, MaxTop = 100)]
         public async Task<IQueryable<InboundOrder>> GetInboundOrdersForSupplier(Guid supplierId)
@@ -48,6 +50,8 @@ namespace wm_be.Controllers
             return await _service.GetAllForSupplierAsync(supplierId);
         }
 
+
+        [Authorize(Policy = "StaffOrManager")]
         [HttpGet("{id}")]
         public async Task<IActionResult> GetInboundOrder(Guid id)
         {
@@ -64,8 +68,8 @@ namespace wm_be.Controllers
             return ApiResponse<InboundOrder>.ApiOk(inboundOrder, "Lấy thông tin đơn nhập hàng thành công");
         }
 
+        [Authorize(Policy = "StaffOrManager")]
         [HttpPut("update")]
-        // [Authorize(Policy = "Staff,Manager")]
         public async Task<IActionResult> PutInboundOrder([FromBody] UpdateInboundOrderDto dto)
         {
             var validator = new UpdateInboundOrderDtoValidator();
@@ -92,8 +96,8 @@ namespace wm_be.Controllers
             return ApiResponse<string>.ApiOk<string>(null, "Cập nhật đơn nhập hàng thành công");
         }
 
+        [Authorize(Policy = "StaffOrManager")]
         [HttpPost("create")]
-        //      [Authorize(Policy = "Staff,Manager")]
         public async Task<IActionResult> PostInboundOrder([FromBody] CreateInboundOrderDto dto)
         {
             var validator = new CreateInboundOrderDtoValidator();
@@ -151,9 +155,9 @@ namespace wm_be.Controllers
         }
 
 
+        [Authorize(Policy = "StaffOrManager")]
         [HttpPost("create-from-file")]
         [Consumes("multipart/form-data")]
-        //      [Authorize(Policy = "Staff,Manager")]
         public async Task<IActionResult> PostInboundOrderWithFile([FromForm] CreateInboundOrderWithFileDto dto)
         {
             var validator = new CreateInboundOrderFromFileDtoValidator();
@@ -206,8 +210,9 @@ namespace wm_be.Controllers
             var inboundOrderDto = _mapper.Map<InboundOrderDto>(inboundOrder);
             return ApiResponse<InboundOrderDto>.ApiOk(inboundOrderDto, "Thêm mới đơn nhập hàng thành công");
         }
+
+        [Authorize(Policy = "StaffOrManager")]
         [HttpDelete("delete/{id}")]
-        // [Authorize(Policy = "Staff,Manager")]
         public async Task<IActionResult> DeleteInboundOrder(Guid id)
         {
             var result = await _service.DeleteAsync(id);

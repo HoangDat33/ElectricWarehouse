@@ -7,6 +7,12 @@ export const getInboundOrders = async (query: string) => {
         const response = await get(API_ENDPOINTS.INBOUND_ORDER_LIST + prefix + query);
         return response.data;
     } catch (error: any) {
+      if (error.response?.status === 401) {
+        throw new Error('Bạn không có quyền truy cập. Vui lòng đăng nhập lại.');
+      }
+      if (error.response?.status === 403) {
+        throw new Error('Bạn không được phép thực hiện hành động này.');
+      }
         throw new Error("Lỗi khi lấy danh sách đơn nhập hàng: " + (error?.message || String(error)));
     }
 };
@@ -16,6 +22,12 @@ export const getInboundOrder = async (guid: string) => {
         const response = await get(API_ENDPOINTS.INBOUND_ORDER_DETAIL +  '/' + guid);
         return response.data;
     } catch (error: any) {
+      if (error.response?.status === 401) {
+        throw new Error('Bạn không có quyền truy cập. Vui lòng đăng nhập lại.');
+      }
+      if (error.response?.status === 403) {
+        throw new Error('Bạn không được phép thực hiện hành động này.');
+      }
         throw new Error("Lỗi khi lấy thông tin đơn nhập hàng: " + (error?.message || String(error)));
     }
 };
@@ -26,7 +38,13 @@ export const getInboundOrderItems = async (query: string) => {
         const response = await get(API_ENDPOINTS.INBOUND_ORDER_ITEM_LIST + prefix + query);
         return response.data;
     } catch (error: any) {
-        throw new Error("Lỗi khi lấy danh sách item đơn nhập hàng: " + (error?.message || String(error)));
+      if (error.response?.status === 401) {
+        throw new Error('Bạn không có quyền truy cập. Vui lòng đăng nhập lại.');
+      }
+      if (error.response?.status === 403) {
+        throw new Error('Bạn không được phép thực hiện hành động này.');
+      }
+      throw new Error("Lỗi khi lấy danh sách item đơn nhập hàng: " + (error?.message || String(error)));
     }
 };
 
@@ -50,6 +68,12 @@ export interface CreateInboundOrderParams {
       const response = await post(API_ENDPOINTS.INBOUND_ORDER_CREATE, params);
       return response.data;
     } catch (error: any) {
+      if (error.response?.status === 401) {
+        throw new Error('Bạn không có quyền truy cập. Vui lòng đăng nhập lại.');
+      }
+      if (error.response?.status === 403) {
+        throw new Error('Bạn không được phép thực hiện hành động này.');
+      }
       throw new Error("Lỗi khi thêm mới đơn nhập hàng: " + (error?.message || String(error)));
     }
   };
@@ -92,6 +116,12 @@ export interface CreateInboundOrderParams {
       const response = await postFormData(API_ENDPOINTS.INBOUND_ORDER_CREATE_FROM_FILE, formData);
       return response.data;
     } catch (error: any) {
+      if (error.response?.status === 401) {
+        throw new Error('Bạn không có quyền truy cập. Vui lòng đăng nhập lại.');
+      }
+      if (error.response?.status === 403) {
+        throw new Error('Bạn không được phép thực hiện hành động này.');
+      }
       throw new Error("Lỗi khi thêm mới đơn nhập hàng: " + (error?.message || String(error)));
     }
   };
@@ -113,6 +143,12 @@ export interface CreateInboundOrderParams {
       const response = await put(API_ENDPOINTS.INBOUND_ORDER_UPDATE, params);
       return response.data;
     } catch (error: any) {
+      if (error.response?.status === 401) {
+        throw new Error('Bạn không có quyền truy cập. Vui lòng đăng nhập lại.');
+      }
+      if (error.response?.status === 403) {
+        throw new Error('Bạn không được phép thực hiện hành động này.');
+      }
       throw new Error("Lỗi khi cập nhật đơn nhập hàng: " + (error?.message || String(error)));
     }
   };
@@ -138,6 +174,12 @@ export const addNewInboundItem = async ( params: CreateInboundOrderItemParams ) 
         const response = await post(API_ENDPOINTS.INBOUND_ORDER_ITEM_CREATE, params);
         return response.data;
     } catch (error: any) {
+      if (error.response?.status === 401) {
+        throw new Error('Bạn không có quyền truy cập. Vui lòng đăng nhập lại.');
+      }
+      if (error.response?.status === 403) {
+        throw new Error('Bạn không được phép thực hiện hành động này.');
+      }
         throw new Error("Lỗi khi thêm thành phần đơn nhập hàng: " + (error?.message || String(error)));
     }
 }
@@ -147,6 +189,12 @@ export const removeInboundOrderItem = async (id: string) => {
         const response = await del(API_ENDPOINTS.INBOUND_ORDER_ITEM_DELETE + '/' + id);
         return response.data;
     } catch (error: any) {
+      if (error.response?.status === 401) {
+        throw new Error('Bạn không có quyền truy cập. Vui lòng đăng nhập lại.');
+      }
+      if (error.response?.status === 403) {
+        throw new Error('Bạn không được phép thực hiện hành động này.');
+      }
         throw new Error("Lỗi khi xóa thành phần đơn nhập hàng: " + (error?.message || String(error)));
     }
 }
@@ -165,6 +213,12 @@ export const createInboundOrderItemFromFile = async (params: CreateInboundOrderI
     const response = await postFormData(API_ENDPOINTS.INBOUND_ORDER_ITEM_CREATE_FROM_FILE, formData);
     return response.data;
   } catch (error: any) {
+    if (error.response?.status === 401) {
+      throw new Error('Bạn không có quyền truy cập. Vui lòng đăng nhập lại.');
+    }
+    if (error.response?.status === 403) {
+      throw new Error('Bạn không được phép thực hiện hành động này.');
+    }
     throw new Error("Lỗi khi thêm mới đơn nhập hàng: " + (error?.message || String(error)));
   }
 };
@@ -176,6 +230,12 @@ export const getInboundOrderForSupplier = async (supplierId: string, query: stri
     const response = await get(url);
     return response.data;
   } catch (error: any) {
+    if (error.response?.status === 401) {
+      throw new Error('Bạn không có quyền truy cập. Vui lòng đăng nhập lại.');
+    }
+    if (error.response?.status === 403) {
+      throw new Error('Bạn không được phép thực hiện hành động này.');
+    }
     throw new Error("Lỗi khi lấy danh sách đơn nhập hàng theo nhà cung cấp: " + (error?.message || String(error)));
   }
 };

@@ -31,6 +31,7 @@ namespace wm_be.Controllers
             return await _service.GetAllAsync();
         }
 
+        [Authorize(Policy = "ManagerOrAdmin")]
         [HttpGet("{id}")]
         public async Task<IActionResult> GetUser(Guid id)
         {
@@ -73,6 +74,7 @@ namespace wm_be.Controllers
             return ApiResponse<bool>.ApiOk(result, "Cập nhật thông tin cá nhân thành công");
         }
 
+        [Authorize(Policy = "ManagerOrAdmin")]
         [HttpPost("UpdateUser")]
         public async Task<IActionResult> PostUpdateUser([FromBody] UpdateUserDto dto)
         {
@@ -93,6 +95,7 @@ namespace wm_be.Controllers
             return ApiResponse<bool>.ApiOk(result, "Cập nhật người dùng thành công");
         }
 
+        [Authorize(Policy = "ManagerOrAdmin")]
         [HttpPost("CreateUser")]
         public async Task<IActionResult> PostCreateUser([FromBody] CreateUserForAdminDto dto)
         {
@@ -109,8 +112,8 @@ namespace wm_be.Controllers
             return ApiResponse<bool>.ApiOk(result, "Thêm mới người dùng thành công");
         }
 
+        [Authorize(Policy = "ManagerOrAdmin")]
         [HttpPost("AssignmentUser")]
-        [Authorize(Policy = "Manager")]
         public async Task<IActionResult> PostUserZoneAssignment([FromBody] ZoneAssignmentDto dto)
         {
             var validator = new ZoneAssignmentDtoValidator();
@@ -137,6 +140,7 @@ namespace wm_be.Controllers
             return ApiResponse<bool>.ApiOk(result, "Phân công người dùng thành công");
         }
 
+        [Authorize(Policy = "ManagerOrAdmin")]
         [HttpPut("UnAssignmentUser")]
         public async Task<IActionResult> PostUserZoneUnAssignment([FromBody] ZoneUnassignmentDto dto)
         {

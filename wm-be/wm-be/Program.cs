@@ -128,7 +128,8 @@ namespace wm_be
             {
                 options.AddPolicy("AdminOnly", policy => policy.RequireRole("Admin"));
                 options.AddPolicy("ManagerOnly", policy => policy.RequireRole("Manager"));
-                options.AddPolicy("Staff", policy => policy.RequireRole("Staff", "Manager"));
+                options.AddPolicy("ManagerOrAdmin", policy => policy.RequireRole("Manager", "Admin"));
+                options.AddPolicy("StaffOrManager", policy => policy.RequireRole("Staff", "Manager"));
             });
 
             // Build app

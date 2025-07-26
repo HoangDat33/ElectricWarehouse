@@ -1,6 +1,7 @@
 ﻿using System;
 using Microsoft.EntityFrameworkCore;
 using wm_be.Databases.Models;
+using wm_be.DTOs.InternalTransfer;
 using wm_be.Repositories.Interfaces;
 
 namespace wm_be.Services.InternalTransfers
@@ -14,7 +15,7 @@ namespace wm_be.Services.InternalTransfers
             _repo = repo;
         }
 
-        public async Task<IEnumerable<InternalTransfer>> GetAllAsync()
+        public async Task<IQueryable<InternalTransfer>> GetAllAsync()
         {
             return await _repo.GetAllAsync();
         }
@@ -24,14 +25,14 @@ namespace wm_be.Services.InternalTransfers
             return await _repo.GetByIdAsync(id);
         }
 
-        public async Task<InternalTransfer> CreateAsync(InternalTransfer transfer)
+        public async Task<InternalTransfer> CreateAsync(CreateInternalTransferDto dto)
         {
-            return await _repo.CreateAsync(transfer);
+            return await _repo.CreateAsync(dto);
         }
 
-        public async Task<InternalTransfer?> UpdateAsync(Guid id, InternalTransfer updated)
+        public async Task<InternalTransfer?> UpdateAsync(UpdateInternalTransferDto dto)
         {
-            return await _repo.UpdateAsync(id, updated);
+            return await _repo.UpdateAsync(dto);
         }
 
         public async Task<bool> DeleteAsync(Guid id)
