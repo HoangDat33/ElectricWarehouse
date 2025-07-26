@@ -335,3 +335,61 @@ export function buildODataCategoriesQuery({
   return params.join('&');
 }
 
+export function buildODataInternalTransferQuery({ page, limit, status, search }: { page: string; limit: string; status?: string; search?: string; }) {
+  const params: string[] = [];
+
+  // Phân trang
+  const skip = (parseInt(page) - 1) * parseInt(limit);
+  params.push(`$top=${limit}`);
+  params.push(`$skip=${skip}`);
+
+  // Lọc status
+  let filter = '';
+  if (status) {
+    filter += `Status eq ${status}`;
+  }
+
+  // Lọc theo code
+  if (search) {
+    const searchFilter = `contains(code,'${search}')`;
+    filter += filter ? ` and ${searchFilter}` : searchFilter;
+  }
+
+  if (filter) {
+    params.push(`$filter=${encodeURIComponent(filter)}`);
+  }
+
+  // Thêm sắp xếp nếu cần
+  // params.push(`$orderby=CreatedAt desc`);
+
+  return params.join('&');
+}
+
+export function buildODataInternalTransferItemQuery({ page, limit, status, search, internalTransferId }: { page: string; limit: string; status?: string; search?: string; internalTransferId: string }) {
+  const params: string[] = [];
+
+  // Phân trang
+  const skip = (parseInt(page) - 1) * parseInt(limit);
+  params.push(`$top=${limit}`);
+  params.push(`$skip=${skip}`);
+
+  // Lọc theo internalTransferId
+  let filter = `InternalTransferId eq ${internalTransferId}`;
+
+  // Lọc status
+  if (status) {
+    filter += ` and Status eq ${status}`;
+  }
+
+  // Lọc theo product serial number
+  if (search) {
+    const searchFilter = `contains(productSerialNumber,'${search}')`;
+    filter += ` and ${searchFilter}`;
+  }
+
+  if (filter) {
+    params.push(`$filter=${encodeURIComponent(filter)}`);
+  }
+
+  return params.join('&');
+}

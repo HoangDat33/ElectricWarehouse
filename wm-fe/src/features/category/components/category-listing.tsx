@@ -42,7 +42,7 @@ export default function CategoryListingPage() {
 
   return (
     <CategoryTable
-      data={categories}
+      data={categories || []}
       totalItems={totalItem}
       columns={columns}
     />

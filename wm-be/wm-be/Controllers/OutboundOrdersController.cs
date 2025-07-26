@@ -37,6 +37,7 @@ namespace wm_be.Controllers
             _logger = logger;
         }
 
+        [Authorize(Policy = "StaffOrManager")]
         [HttpGet]
         [EnableQuery(PageSize = 20, MaxTop = 100)]
         public async Task<IQueryable<OutboundOrder>> GetInboundOrders()
@@ -44,6 +45,7 @@ namespace wm_be.Controllers
             return await _service.GetAllAsync();
         }
 
+        [Authorize(Policy = "StaffOrManager")]
         [HttpGet("for-customer/{customerId}")]
         [EnableQuery(PageSize = 20, MaxTop = 100)]
         public async Task<IQueryable<OutboundOrder>> GetInboundOrdersForCustomer(Guid customerId)
@@ -51,6 +53,7 @@ namespace wm_be.Controllers
             return await _service.GetForCustomerAsync(customerId);
         }
 
+        [Authorize(Policy = "StaffOrManager")]
         [HttpGet("{id}")]
         public async Task<IActionResult> GetOutboundOrder(Guid id)
         {
@@ -67,8 +70,8 @@ namespace wm_be.Controllers
             return ApiResponse<OutboundOrder>.ApiOk(outboundOrder, "Lấy thông tin đơn xuất hàng thành công");
         }
 
+        [Authorize(Policy = "StaffOrManager")]
         [HttpPut("update")]
-       // [Authorize(Policy = "Staff,Manager")]
         public async Task<IActionResult> PutOutboundOrder([FromBody] UpdateOutboundOrderDto dto)
         {
             var validator = new UpdateOutboundOrderDtoValidator();
@@ -95,8 +98,8 @@ namespace wm_be.Controllers
             return ApiResponse<string>.ApiOk<string>(null, "Cập nhật đơn nhập hàng thành công");
         }
 
+        [Authorize(Policy = "StaffOrManager")]
         [HttpPost("create")]
-       // [Authorize(Policy = "Staff,Manager")]
         public async Task<IActionResult> PostOutboundOrder([FromBody] CreateOutboundOrderDto dto)
         {
             var validator = new CreateOutboundOrderDtoValidator();
@@ -154,9 +157,9 @@ namespace wm_be.Controllers
             return ApiResponse<OutboundOrder>.ApiOk(outboundOrderDto, "Thêm mới đơn xuất hàng thành công");
         }
 
+        [Authorize(Policy = "StaffOrManager")]
         [HttpPost("create-from-file")]
         [Consumes("multipart/form-data")]
-        //      [Authorize(Policy = "Staff,Manager")]
         public async Task<IActionResult> PostOutboundOrderWithFile([FromForm] CreateOutboundOrderWithFileDto dto)
         {
             var validator = new CreateOutboundOrderWithFileDtoValidator();
@@ -210,8 +213,8 @@ namespace wm_be.Controllers
         }
 
 
+        [Authorize(Policy = "StaffOrManager")]
         [HttpDelete("delete/{id}")]
-       // [Authorize(Policy = "Staff,Manager")]
         public async Task<IActionResult> DeleteOutboundOrder(Guid id)
         {
             var result = await _service.DeleteAsync(id);

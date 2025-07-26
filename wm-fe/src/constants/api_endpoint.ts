@@ -77,5 +77,16 @@ export const API_ENDPOINTS = {
     OUTBOUND_ORDER_ITEM_UPDATE: '/outbound-order-item/update',
     OUTBOUND_ORDER_ITEM_DELETE: '/outbound-order-item/delete',
 
+    INTERNAL_TRANSFER_LIST: '/internal-transfer',
+    INTERNAL_TRANSFER_DETAIL: '/internal-transfer',
+    INTERNAL_TRANSFER_CREATE: '/internal-transfer/create',
+    INTERNAL_TRANSFER_UPDATE: '/internal-transfer/update',
+    INTERNAL_TRANSFER_DELETE: '/internal-transfer/delete',
+
+    INTERNAL_TRANSFER_ITEM_LIST: '/internal-transfer-item',
+    INTERNAL_TRANSFER_ITEM_DETAIL: '/internal-transfer-item',
+    INTERNAL_TRANSFER_ITEM_CREATE: '/internal-transfer-item/create',
+    INTERNAL_TRANSFER_ITEM_UPDATE: '/internal-transfer-item/update',
+    INTERNAL_TRANSFER_ITEM_DELETE: '//internal-transfer-item/delete',
   };
   

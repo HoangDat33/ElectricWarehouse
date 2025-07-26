@@ -7,6 +7,12 @@ export const getUsers = async (query: string) => {
         const response = await get(API_ENDPOINTS.USER_LIST + prefix + query);
         return response.data;
     } catch (error: any) {
+      if (error.response?.status === 401) {
+        throw new Error('Bạn không có quyền truy cập. Vui lòng đăng nhập lại.');
+      }
+      if (error.response?.status === 403) {
+        throw new Error('Bạn không được phép thực hiện hành động này.');
+      }
         throw new Error("Lỗi khi lấy danh sách người dùng: " + (error?.message || String(error)));
     }
 };
@@ -17,6 +23,12 @@ export const getUser = async (guid : string) => {
         const response = await get(API_ENDPOINTS.USER_DETAIL + '/' + guid);
         return response.data;
     } catch (error: any) {
+      if (error.response?.status === 401) {
+        throw new Error('Bạn không có quyền truy cập. Vui lòng đăng nhập lại.');
+      }
+      if (error.response?.status === 403) {
+        throw new Error('Bạn không được phép thực hiện hành động này.');
+      }
         throw new Error("Lỗi khi lấy thông tin người dùng: " + (error?.message || String(error)));
     }
 }
@@ -31,6 +43,12 @@ export const updateProfile = async (fullname: string, email: string, phone: stri
         });
         return response.data;
     } catch (error: any) {
+      if (error.response?.status === 401) {
+        throw new Error('Bạn không có quyền truy cập. Vui lòng đăng nhập lại.');
+      }
+      if (error.response?.status === 403) {
+        throw new Error('Bạn không được phép thực hiện hành động này.');
+      }
         throw new Error("Lỗi khi lấy thông tin người dùng: " + (error?.message || String(error)));
     }
 }
@@ -56,6 +74,12 @@ export const updateUser = async (
     });
     return response.data;
   } catch (error: any) {
+    if (error.response?.status === 401) {
+      throw new Error('Bạn không có quyền truy cập. Vui lòng đăng nhập lại.');
+    }
+    if (error.response?.status === 403) {
+      throw new Error('Bạn không được phép thực hiện hành động này.');
+    }
     throw new Error("Lỗi khi cập nhật người dùng: " + (error?.message || String(error)));
   }
 }
@@ -81,6 +105,12 @@ export const createUser = async (
       });
       return response.data;
     } catch (error: any) {
+      if (error.response?.status === 401) {
+        throw new Error('Bạn không có quyền truy cập. Vui lòng đăng nhập lại.');
+      }
+      if (error.response?.status === 403) {
+        throw new Error('Bạn không được phép thực hiện hành động này.');
+      }
       throw new Error("Lỗi khi thêm mới người dùng: " + (error?.message || String(error)));
     }
   }

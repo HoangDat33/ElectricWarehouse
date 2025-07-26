@@ -5,6 +5,8 @@ using wm_be.Services.InternalTransfers;
 using wm_be.Helpers;
 using wm_be.Constants;
 using wm_be.Validators.InternalTransfer;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.OData.Query;
 
 namespace wm_be.Controllers
 {
@@ -20,6 +22,7 @@ namespace wm_be.Controllers
         }
 
         [HttpGet]
+        [EnableQuery(PageSize = 20, MaxTop = 100)]
         public async Task<IActionResult> GetAll()
         {
             var transfers = await _service.GetAllAsync();
@@ -42,6 +45,7 @@ namespace wm_be.Controllers
             return ApiResponse<InternalTransferDto>.ApiOk(transfer, "Lấy thông tin phiếu chuyển nội bộ thành công");
         }
 
+        [Authorize(Policy = "StaffOrManager")]
         [HttpPost("create")]
         public async Task<IActionResult> Create([FromBody] CreateInternalTransferDto dto)
         {
@@ -70,6 +74,7 @@ namespace wm_be.Controllers
             return ApiResponse<InternalTransferDto>.ApiOk(result, "Tạo phiếu chuyển nội bộ thành công");
         }
 
+        [Authorize(Policy = "StaffOrManager")]
         [HttpPut("update")]
         public async Task<IActionResult> Update([FromBody] UpdateInternalTransferDto dto)
         {
@@ -98,6 +103,7 @@ namespace wm_be.Controllers
             return ApiResponse<InternalTransferDto>.ApiOk(result, "Cập nhật phiếu chuyển nội bộ thành công");
         }
 
+        [Authorize(Policy = "StaffOrManager")]
         [HttpDelete("delete/{id}")]
         public async Task<IActionResult> Delete(Guid id)
         {

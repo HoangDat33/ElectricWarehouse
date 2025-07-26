@@ -7,6 +7,12 @@ export const getSuppliers = async (query: string) => {
         const response = await get(API_ENDPOINTS.SUPPLIER_LIST + prefix + query);
         return response.data;
     } catch (error: any) {
+        if (error.response?.status === 401) {
+            throw new Error('Bạn không có quyền truy cập. Vui lòng đăng nhập lại.');
+          }
+          if (error.response?.status === 403) {
+            throw new Error('Bạn không được phép thực hiện hành động này.');
+          }
         throw new Error("Lỗi khi lấy danh sách nhà cung cấp: " + (error?.message || String(error)));
     }
 };
@@ -17,6 +23,12 @@ export const getSupplier = async (guid : string) => {
         const response = await get(API_ENDPOINTS.SUPPLIER_DETAIL + '/' + guid);
         return response.data;
     } catch (error: any) {
+        if (error.response?.status === 401) {
+            throw new Error('Bạn không có quyền truy cập. Vui lòng đăng nhập lại.');
+          }
+          if (error.response?.status === 403) {
+            throw new Error('Bạn không được phép thực hiện hành động này.');
+          }
         throw new Error("Lỗi khi lấy thông tin nhà cung cấp: " + (error?.message || String(error)));
     }
 }
@@ -40,6 +52,12 @@ export const createSupplier = async (data: CreateSupplierParams) => {
         const response = await post(API_ENDPOINTS.SUPPLIER_CREATE, data);
         return response.data;
     } catch (error: any) {
+        if (error.response?.status === 401) {
+            throw new Error('Bạn không có quyền truy cập. Vui lòng đăng nhập lại.');
+          }
+          if (error.response?.status === 403) {
+            throw new Error('Bạn không được phép thực hiện hành động này.');
+          }
         throw new Error("Lỗi khi tạo nhà cung cấp: " + (error?.message || String(error)));
     }
 };
@@ -63,6 +81,12 @@ export const updateSupplier = async (data: UpdateSupplierParams) => {
         const response = await put(API_ENDPOINTS.SUPPLIER_UPDATE, data);
         return response.data;
     } catch (error: any) {
+        if (error.response?.status === 401) {
+            throw new Error('Bạn không có quyền truy cập. Vui lòng đăng nhập lại.');
+          }
+          if (error.response?.status === 403) {
+            throw new Error('Bạn không được phép thực hiện hành động này.');
+          }
         throw new Error("Lỗi khi cập nhật nhà cung cấp: " + (error?.message || String(error)));
     }
 };
@@ -72,6 +96,12 @@ export const deleteSupplier = async (guid: string) => {
         const response = await del(API_ENDPOINTS.SUPPLIER_DELETE + "/" + guid);
         return response.data;
     } catch (error: any) {
+        if (error.response?.status === 401) {
+            throw new Error('Bạn không có quyền truy cập. Vui lòng đăng nhập lại.');
+          }
+          if (error.response?.status === 403) {
+            throw new Error('Bạn không được phép thực hiện hành động này.');
+          }
         throw new Error("Lỗi khi xóa nhà cung cấp: " + (error?.message || String(error)));
     }
 }

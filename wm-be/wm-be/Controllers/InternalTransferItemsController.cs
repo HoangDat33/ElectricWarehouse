@@ -6,6 +6,8 @@ using wm_be.Constants;
 using wm_be.Validators.InternalTransfer;
 using wm_be.DTOs.InboundOrder;
 using wm_be.Validators.InboundOrderItem;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.OData.Query;
 
 namespace wm_be.Controllers
 {
@@ -21,6 +23,7 @@ namespace wm_be.Controllers
         }
 
         [HttpGet]
+        [EnableQuery(PageSize = 20, MaxTop = 100)]
         public async Task<IActionResult> GetAll()
         {
             var items = await _service.GetAllAsync();
@@ -79,7 +82,6 @@ namespace wm_be.Controllers
 
         [HttpPost("create-from-file")]
         [Consumes("multipart/form-data")]
-        //  [Authorize(Policy = "Staff,Manager")]
         public async Task<IActionResult> PostInboundOrderItemWithFile([FromForm] CreateInternalTransferItemWithFileDto dto)
         {
             var validator = new CreateInternalTransferWithFileDtoValidator();

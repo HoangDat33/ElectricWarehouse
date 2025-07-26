@@ -176,3 +176,29 @@ export type InboundOrderItem = {
     updatedAt: string;
     outboundOrderItems: OutboundOrderItem[];
   };
+
+  export type InternalTransfer = {
+    id: string;
+    code: string;
+    status: number;
+    transferDate: string;
+    createdByID: string;
+    approvedBy: string | null;
+    note: string;
+    approvedAt: string | null;
+    createdAt: string;
+    updatedAt: string;
+  };
+  
+  export type InternalTransferItem = {
+    id: string;
+    internalTransferId: string;
+    internalTransfer: any | null; // Có thể thay 'any' bằng kiểu InternalTransfer nếu đã định nghĩa quan hệ
+    productID: string;
+    formZoneID: string;
+    toZoneID: string;
+    itemNote: string;
+    status: number; // 0 = Chờ duyệt, 1 = Đã duyệt, ...
+    quantity: number;
+  };
+  

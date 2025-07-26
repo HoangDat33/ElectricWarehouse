@@ -29,6 +29,7 @@ namespace wm_be.Controllers
             _service = service;
         }
 
+        [Authorize(Policy = "StaffOrManager")]
         [HttpGet]
         [EnableQuery(PageSize = 20, MaxTop = 100)]
         public async Task<List<OutboundOrderItemDto>> GetInboundOrderItems()
@@ -36,6 +37,7 @@ namespace wm_be.Controllers
             return await _service.GetAllAsync();
         }
 
+        [Authorize(Policy = "StaffOrManager")]
         [HttpGet("{id}")]
         public async Task<IActionResult> GetOutboundOrderItem(Guid id)
         {
@@ -52,8 +54,8 @@ namespace wm_be.Controllers
             return ApiResponse<OutboundOrderItem>.ApiOk(outboundOrderItem, "Lấy thông tin item đơn xuất hàng thành công");
         }
 
+        [Authorize(Policy = "StaffOrManager")]
         [HttpPut("update")]
-      //  [Authorize(Policy = "Staff,Manager")]
         public async Task<IActionResult> PutOutboundOrderItem([FromBody] UpdateOutboundOrderItemDto dto)
         {
             var validator = new UpdateOutboundOrderItemDtoValidator();
@@ -80,8 +82,8 @@ namespace wm_be.Controllers
             return ApiResponse<string>.ApiOk<string>(null, "Cập nhật item đơn xuất hàng thành công");
         }
 
+        [Authorize(Policy = "StaffOrManager")]
         [HttpPost("create")]
-      //  [Authorize(Policy = "Staff,Manager")]
         public async Task<IActionResult> PostInboundOrderItem([FromBody] CreateOutboundOrderItemDto dto)
         {
             var validator = new CreateOutboundOrderItemDtoValidator();
@@ -108,9 +110,9 @@ namespace wm_be.Controllers
             return ApiResponse<InboundOrder>.ApiOk(inboundOrder, "Thêm mới item đơn xuất hàng thành công");
         }
 
+        [Authorize(Policy = "StaffOrManager")]
         [HttpPost("create-from-file")]
         [Consumes("multipart/form-data")]
-        //  [Authorize(Policy = "Staff,Manager")]
         public async Task<IActionResult> PostOutboundOrderItemWithFile([FromForm] CreateOutboundOrderItemWithFileDto dto)
         {
             var validator = new CreateOutboundOrderItemFromFileDtoValidator();
@@ -142,8 +144,8 @@ namespace wm_be.Controllers
             return ApiResponse<bool>.ApiOk(inboundOrder, "Thêm mới item đơn xuất hàng thành công");
         }
 
+        [Authorize(Policy = "StaffOrManager")]
         [HttpDelete("delete/{id}")]
-      //  [Authorize(Policy = "Staff,Manager")]
         public async Task<IActionResult> DeleteOutboundOrderItem(Guid id)
         {
             var result = await _service.DeleteAsync(id);

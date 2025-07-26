@@ -15,14 +15,75 @@ namespace wm_be.Databases
             // Seed Roles
             modelBuilder.Entity<Role>().HasData(
                 new Role { Id = Guid.Parse("99999999-9999-9999-9999-999999999999"), Name = "Admin", Description = "Quản trị hệ thống kho điện tử", CreatedAt = baseDate, UpdatedAt = baseDate },
-                new Role { Id = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"), Name = "Manager", Description = "Quản lý kho hàng điện tử", CreatedAt = baseDate, UpdatedAt = baseDate }
+                new Role { Id = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"), Name = "Manager", Description = "Quản lý kho hàng điện tử", CreatedAt = baseDate, UpdatedAt = baseDate },
+                new Role { Id = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"), Name = "Staff", Description = "Nhân viên kho điện tử", CreatedAt = baseDate, UpdatedAt = baseDate }
             );
+
 
             // Seed Users
             modelBuilder.Entity<User>().HasData(
-                new User { Id = Guid.Parse("00000001-0001-0000-0000-000000000001"), Username = "admin", Email = "admin@mail.com", Password = "$2a$11$zz64FtulBbQQZLEPGD6JSuOwUL/0QUezTkSzSyDCQvwVem8FQkjou", FullName = "Lê Minh Tuấn", RoleID = Guid.Parse("99999999-9999-9999-9999-999999999999"), Status = UserStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate },
-                new User { Id = Guid.Parse("00000001-0001-0000-0000-000000000002"), Username = "manager", Email = "manager@mail.com", Password = "$2a$11$zz64FtulBbQQZLEPGD6JSuOwUL/0QUezTkSzSyDCQvwVem8FQkjou", FullName = "Nguyễn Thị Hồng", RoleID = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"), Status = UserStatus.Active, CreatedAt = baseDate, UpdatedAt = baseDate }
+                new User
+                {
+                    Id = Guid.Parse("00000001-0001-0000-0000-000000000001"),
+                    Username = "admin",
+                    Email = "admin@mail.com",
+                    Password = "$2a$11$zz64FtulBbQQZLEPGD6JSuOwUL/0QUezTkSzSyDCQvwVem8FQkjou",
+                    FullName = "Lê Minh Tuấn",
+                    RoleID = Guid.Parse("99999999-9999-9999-9999-999999999999"),
+                    Status = UserStatus.Active,
+                    CreatedAt = baseDate,
+                    UpdatedAt = baseDate
+                },
+                new User
+                {
+                    Id = Guid.Parse("00000001-0001-0000-0000-000000000002"),
+                    Username = "manager",
+                    Email = "manager@mail.com",
+                    Password = "$2a$11$zz64FtulBbQQZLEPGD6JSuOwUL/0QUezTkSzSyDCQvwVem8FQkjou",
+                    FullName = "Nguyễn Thị Hồng",
+                    RoleID = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
+                    Status = UserStatus.Active,
+                    CreatedAt = baseDate,
+                    UpdatedAt = baseDate
+                },
+                new User
+                {
+                    Id = Guid.Parse("00000001-0001-0000-0000-000000000003"),
+                    Username = "staff1",
+                    Email = "staff1@mail.com",
+                    Password = "$2a$11$zz64FtulBbQQZLEPGD6JSuOwUL/0QUezTkSzSyDCQvwVem8FQkjou",
+                    FullName = "Trần Văn An",
+                    RoleID = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                    Status = UserStatus.Active,
+                    CreatedAt = baseDate,
+                    UpdatedAt = baseDate
+                },
+                new User
+                {
+                    Id = Guid.Parse("00000001-0001-0000-0000-000000000004"),
+                    Username = "staff2",
+                    Email = "staff2@mail.com",
+                    Password = "$2a$11$zz64FtulBbQQZLEPGD6JSuOwUL/0QUezTkSzSyDCQvwVem8FQkjou",
+                    FullName = "Phạm Thị Lan",
+                    RoleID = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                    Status = UserStatus.Active,
+                    CreatedAt = baseDate,
+                    UpdatedAt = baseDate
+                },
+                new User
+                {
+                    Id = Guid.Parse("00000001-0001-0000-0000-000000000005"),
+                    Username = "staff3",
+                    Email = "staff3@mail.com",
+                    Password = "$2a$11$zz64FtulBbQQZLEPGD6JSuOwUL/0QUezTkSzSyDCQvwVem8FQkjou",
+                    FullName = "Đỗ Minh Khoa",
+                    RoleID = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                    Status = UserStatus.Active,
+                    CreatedAt = baseDate,
+                    UpdatedAt = baseDate
+                }
             );
+
 
             // Seed Categories
             modelBuilder.Entity<Category>().HasData(
@@ -258,7 +319,6 @@ namespace wm_be.Databases
                     UnitPrice = 700,
                 }
             );
-
 
             // Seed Internal Transfers
             modelBuilder.Entity<InternalTransfer>().HasData(
