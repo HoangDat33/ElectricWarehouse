@@ -24,6 +24,7 @@ namespace wm_be.Controllers
             _service = service;
         }
 
+        [Authorize(Policy = "StaffOrManager")]
         [HttpGet]
         [EnableQuery(PageSize = 20, MaxTop = 100)]
         public async Task<List<UserResp>> GetUsers()

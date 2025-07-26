@@ -20,7 +20,8 @@ namespace wm_be.Controllers
         {
             _service = service;
         }
-
+        [Authorize(Policy = "StaffOrManager")]
+        [Authorize(Policy = "StaffOrManager")]
         [HttpGet]
         [EnableQuery(PageSize = 20, MaxTop = 100)]
         public async Task<IActionResult> GetAll()
@@ -29,6 +30,7 @@ namespace wm_be.Controllers
             return Ok(transfers);
         }
 
+        [Authorize(Policy = "StaffOrManager")]
         [HttpGet("{id}")]
         public async Task<IActionResult> GetById(Guid id)
         {
