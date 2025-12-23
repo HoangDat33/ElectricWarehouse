@@ -58,7 +58,7 @@ Hệ thống Quản lý Kho hiện đại, đơn giản, sử dụng **ASP.NET C
 
 ```bash
 # 1. Clone project
-git clone https://github.com/PhamAnhDungdev/WarehouseManagement.git
+git clone https://github.com/HoangDat33/ElectricWarehouse.git
 cd WarehouseManagement/wm-be
 
 # 2. Cấu hình chuỗi kết nối CSDL (appsettings.json)
